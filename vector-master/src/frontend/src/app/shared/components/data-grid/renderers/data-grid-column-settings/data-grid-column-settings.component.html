@@ -1,0 +1,26 @@
+<button mat-icon-button cdkOverlayOrigin #trigger="cdkOverlayOrigin" (click)="open()">
+  <mat-icon>settings</mat-icon>
+</button>
+
+<ng-template
+  cdkConnectedOverlay
+  (backdropClick)="close()"
+  (detach)="onOverlayDetach()"
+  [cdkConnectedOverlayHasBackdrop]="true"
+  [cdkConnectedOverlayOrigin]="trigger"
+  [cdkConnectedOverlayOpen]="isOpen"
+  [cdkConnectedOverlayBackdropClass]="'cdk-overlay-transparent-backdrop'"
+  [cdkConnectedOverlayViewportMargin]="20"
+>
+  <div class="settings-container">
+    <mat-checkbox
+      *ngFor="let setting of settings$ | async; trackBy: trackByColId"
+      class="controls__item"
+      [value]="setting.isVisible"
+      [disabled]="!setting.isAvailable"
+      (change)="updateSettingsState(setting, $event)"
+    >
+      {{ setting.headerName }}
+    </mat-checkbox>
+  </div>
+</ng-template>

@@ -1,0 +1,53 @@
+:host {
+  display: block;
+  background: #f0f0f0;
+  border-bottom: 1px solid lightgrey;
+  padding: 16px;
+}
+
+section {
+  display: flex;
+  flex-flow: row wrap;
+  justify-content: flex-start;
+  min-width: 1px;
+
+  &:last-child {
+    margin-bottom: -16px;
+  }
+
+  mat-card {
+    margin-bottom: 16px;
+    min-width: 1px;
+
+    mat-card-title {
+      font-size: 18px;
+      font-weight: 400;
+    }
+
+    mat-card-subtitle {
+      opacity: 0.8;
+    }
+
+    margin-right: 16px;
+
+    &:last-child {
+      margin-right: 0;
+    }
+  }
+}
+
+section:first-child {
+  flex-flow: row nowrap;
+}
+
+.stretch mat-card {
+  flex: 1 !important;
+}
+
+mat-card.stretch {
+  flex: 1;
+}
+
+.allowed-users {
+  max-width: 40%;
+}

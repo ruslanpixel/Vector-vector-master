@@ -1,0 +1,12 @@
+:host {
+  display: flex;
+  flex-flow: column nowrap;
+  align-items: stretch;
+  justify-content: flex-start;
+}
+
+mat-list {
+  flex: 2;
+  overflow: auto;
+  overflow-x: hidden;
+}

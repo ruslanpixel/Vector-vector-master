@@ -1,0 +1,19 @@
+.skeleton {
+  height: 14px;
+  width: 75%;
+}
+
+.empty-placeholder {
+  display: flex;
+  flex-flow: row nowrap;
+  justify-content: center;
+  align-items: center;
+
+  height: 250px;
+  background: white;
+}
+
+table {
+  width: 100%;
+  box-shadow: none;
+}

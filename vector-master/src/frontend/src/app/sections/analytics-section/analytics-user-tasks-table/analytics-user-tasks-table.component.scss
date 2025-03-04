@@ -1,0 +1,98 @@
+@import 'functions';
+
+$border-color: #d2d2d2;
+
+:host {
+  width: 80%;
+  height: 100%;
+  display: flex;
+  box-sizing: border-box;
+}
+
+.excel-report-button {
+  margin-top: px(15);
+}
+
+ag-grid-angular {
+  overflow: auto;
+  padding: px(16);
+  display: block;
+  box-sizing: border-box;
+}
+
+.content {
+  flex: 1;
+  border-top: 1px solid lightgrey;
+}
+
+::ng-deep {
+  .analytics-page-table {
+    width: 100%;
+    height: 100%;
+    overflow-x: hidden;
+
+    .ag-header-cell {
+      background: #c62828;
+    }
+
+    .ag-cell {
+      outline: none;
+    }
+
+    .ag-body-horizontal-scroll {
+      display: none;
+    }
+
+    .analytics-page-table__header {
+      color: #fff;
+      text-align: start;
+      font-weight: normal;
+
+      .ag-header-cell-text {
+        font-size: px(14);
+        padding-left: px(8);
+      }
+    }
+
+    .analytics-page-table__cell {
+      box-sizing: border-box;
+      padding: px(6) px(8);
+      white-space: normal;
+      border-bottom: 1px solid $border-color;
+      border-right: 1px solid $border-color;
+
+      &:last-child {
+        border-right: none;
+      }
+    }
+
+    .analytics-page-table__row {
+      box-sizing: border-box;
+      border-right: px(1) solid $border-color;
+      border-left: px(1) solid $border-color;
+    }
+
+    .ag-row-last {
+      border-bottom: px(1) solid $border-color;
+
+      .analytics-page-table__cell {
+        border-bottom: none;
+      }
+    }
+    .ag-center-cols-viewport {
+      overflow-x: hidden;
+    }
+
+    .ag-floating-bottom {
+      border-top: px(1) solid $border-color;
+      overflow-y: hidden !important;
+    }
+  }
+
+  app-filter-field {
+    width: px(230);
+  }
+  .mat-icon {
+    font-size: px(18);
+  }
+}

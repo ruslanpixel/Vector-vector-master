@@ -1,0 +1,26 @@
+<mat-card>
+  <mat-card-header>
+    <mat-card-title>
+      {{ contact.fullName }}
+    </mat-card-title>
+
+    <mat-card-subtitle>{{ contact?.position | unsetFieldPlaceholder }}</mat-card-subtitle>
+  </mat-card-header>
+
+  <mat-card-content>
+    <div class="line">
+      <mat-icon>phone</mat-icon>
+      <span>{{ contact?.workPhone | unsetFieldPlaceholder }}</span>
+    </div>
+
+    <div class="line">
+      <mat-icon>smartphone</mat-icon>
+      <span>{{ contact?.mobilePhone | unsetFieldPlaceholder }}</span>
+    </div>
+
+    <div class="line">
+      <mat-icon>email</mat-icon>
+      <span>{{ contact?.email | unsetFieldPlaceholder }}</span>
+    </div>
+  </mat-card-content>
+</mat-card>

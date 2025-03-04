@@ -1,0 +1,25 @@
+@import 'variables-old.scss';
+
+:host {
+  display: inline;
+}
+
+.user-picture {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: $color_userpic-default-background;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.name {
+  text-shadow: $color_black 0 0 1rem;
+  line-height: 100%;
+  text-transform: uppercase;
+  color: $color_grey-light;
+  font-size: 90%;
+  font-weight: 500;
+}

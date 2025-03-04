@@ -1,0 +1,31 @@
+.service-task-form {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+
+.service-task-form__input {
+  box-sizing: border-box;
+  padding: 0.5rem;
+  width: 80%;
+
+  &_short {
+    width: 20%;
+  }
+}
+
+.service-task-form__textarea {
+  box-sizing: border-box;
+  padding: 0.5rem;
+  width: 100%;
+}
+
+button {
+  margin: 0 8px 0 0;
+}
+
+:host {
+  max-height: 80vh;
+}

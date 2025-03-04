@@ -1,0 +1,22 @@
+<mat-icon cdkOverlayOrigin #trigger="cdkOverlayOrigin" class="settings-button" (click)="openHintDialog()"
+  >help_outline</mat-icon
+>
+
+<ng-template
+  cdkConnectedOverlay
+  (backdropClick)="hintOverlayVisible = false"
+  (detach)="onOverlayDetach()"
+  [cdkConnectedOverlayHasBackdrop]="true"
+  [cdkConnectedOverlayOrigin]="trigger"
+  [cdkConnectedOverlayOpen]="hintOverlayVisible"
+  [cdkConnectedOverlayBackdropClass]="'cdk-overlay-transparent-backdrop'"
+  ><div class="hint-info">
+    <span class="hint-info__text">Пример ячейки таблицы:</span>
+    <div class="cell">
+      <span>5:30</span>
+      <span>0:00</span>
+    </div>
+    <span class="hint-info__text">5:30 - запланированное время на выполнение задачи на день.</span>
+    <span class="hint-info__text">0:00 - фактическое время, списанное по задаче за день.</span>
+  </div>
+</ng-template>

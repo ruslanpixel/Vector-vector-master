@@ -1,0 +1,27 @@
+:host {
+  display: block;
+  height: 100%;
+  overflow: hidden;
+}
+
+.tree-container {
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.selected {
+  background: lightyellow;
+}
+
+mat-tree-node {
+  cursor: pointer;
+}
+
+.tree-node-container {
+  width: 100%;
+}
+
+.selector-checkbox {
+  margin-right: 8px;
+}

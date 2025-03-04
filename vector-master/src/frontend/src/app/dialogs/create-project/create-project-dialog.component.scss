@@ -1,0 +1,21 @@
+@import 'functions';
+
+.document-loader-container {
+  margin-left: px(18);
+  min-width: px(420);
+}
+
+app-documents-uploader {
+  width: 100%;
+  max-height: px(550);
+}
+
+.row {
+  display: grid;
+  grid-column-gap: px(16);
+  grid-template-columns: 1fr 1fr;
+}
+
+.allowed-users {
+  margin-bottom: px(16);
+}

@@ -1,0 +1,37 @@
+import { StateOperator } from '@ngxs/store';
+
+import { isNullOrUndefined } from '../is-null-or-undefined.function';
+
+export const replaceOrAddItemByProperty: <T extends object>(
+  newItem: T,
+  propertyName: keyof T,
+  type?: 'new-to-start' | 'new-to-end'
+) => StateOperator<T[]> = <T extends object>(
+  newItem: T,
+  propertyName: keyof T,
+  type: 'new-to-start' | 'new-to-end' = 'new-to-start'
+): StateOperator<T[]> => {
+  return (state: Readonly<T[]>): T[] => {
+    const incomingDataIsEmpty: boolean = isNullOrUndefined(newItem) || isNullOrUndefined(propertyName);
+    if (incomingDataIsEmpty) {
+      return [...state];
+    }
+
+    const stateIsEmpty: boolean = !Array.isArray(state) || Object.is(state.length, 0);
+    if (stateIsEmpty) {
+      return [newItem];
+    }
+
+    const existingItemIndex: number = state.findIndex((item: T) => item[propertyName] === newItem[propertyName]);
+
+    const itemDoesNotExistInState: boolean = Object.is(existingItemIndex, -1);
+    if (itemDoesNotExistInState) {
+      return type === 'new-to-start' ? [newItem, ...state] : [...state, newItem];
+    }
+
+    return state.map((item: T, index: number) => {
+      const isTargetIndex: boolean = Object.is(existingItemIndex, index);
+      return isTargetIndex ? newItem : item;
+    });
+  };
+};

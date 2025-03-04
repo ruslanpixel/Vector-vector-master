@@ -1,0 +1,69 @@
+@import 'functions';
+
+:host {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.messages-container {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-right: px(4);
+  box-sizing: border-box;
+}
+
+.message {
+  margin-top: px(10);
+  max-width: 90%;
+  display: flex;
+  justify-content: flex-start;
+
+  .message-content {
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    flex-direction: column;
+    margin-left: px(8);
+
+    .text {
+      padding: px(4) px(8);
+      border-radius: px(16);
+      background-color: color(light);
+      font-size: px(14);
+    }
+
+    .date {
+      font-size: px(11);
+      color: color(text);
+      opacity: 0.8;
+      margin-left: px(4);
+    }
+  }
+
+  &.is-mine {
+    flex-direction: row-reverse;
+    align-self: flex-end;
+    justify-content: flex-end;
+
+    .message-content {
+      margin-left: 0;
+      margin-right: px(8);
+      align-items: flex-end;
+
+      .text {
+        background-color: color(accent);
+        color: color(white);
+      }
+
+      .date {
+        margin-left: 0;
+        margin-right: px(4);
+      }
+    }
+  }
+}

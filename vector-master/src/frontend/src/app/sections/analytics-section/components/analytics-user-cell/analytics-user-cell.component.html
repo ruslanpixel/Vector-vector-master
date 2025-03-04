@@ -1,0 +1,8 @@
+<ng-container [ngSwitch]="value === null || rowData === null">
+  <span *ngSwitchCase="false" appTextOverflow
+    ><a [routerLink]="['users', rowData.userId]" [class.disabled]="rowData.userId === '' ? true : null">{{
+      value
+    }}</a></span
+  >
+  <span *ngSwitchCase="true">-</span>
+</ng-container>

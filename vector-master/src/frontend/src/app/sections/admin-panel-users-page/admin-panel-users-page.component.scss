@@ -1,0 +1,25 @@
+@import 'functions';
+
+.content {
+  width: calc(100% - #{px(32)});
+  height: calc(100% - #{px(82)});
+  padding: px(16);
+  margin: 0 auto;
+}
+
+.users-grid {
+  padding-top: px(12);
+  height: calc(100% - #{px(36)});
+}
+
+.roles-cell {
+  width: 100%;
+}
+
+::ng-deep {
+  .users-grid-cell {
+    display: flex;
+    align-items: center;
+    font-size: px(14);
+  }
+}

@@ -1,0 +1,25 @@
+@import 'functions';
+
+:host {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.tabs-container {
+  flex-shrink: 0;
+  width: 100%;
+  box-sizing: border-box;
+  padding: rems(1);
+}
+
+.chip-tab {
+  outline: none;
+}
+
+.page-content {
+  height: 100%;
+  overflow: hidden;
+}

@@ -1,0 +1,158 @@
+<div class="card-container" *ngIf="task$ | async as task">
+  <form class="form" [formGroup]="form">
+    <app-entity-selector-universal
+      *ngIf="(isEditingMode$ | async) === EditingMode.New && (areAvailableTemplateTasksExists$ | async)"
+      placeholder="Выбрать из справочника"
+      [entities]="templateTaskPairs$ | async"
+      (valueChange)="handleTemplateSelect($event)"
+    ></app-entity-selector-universal>
+    <div class="task-name" [ngSwitch]="isEditingMode$ | async">
+      <h3>
+        <pre *ngSwitchCase="EditingMode.Disabled" class="pre-wrap">{{ task.taskName }}</pre>
+      </h3>
+
+      <mat-form-field class="form-field" *ngSwitchDefault>
+        <mat-hint *ngIf="formTaskNameTrimmedLength > 0">
+          <span [class.task-name-length-max]="formTaskNameTrimmedLength > titleMaxLength">
+            {{ formTaskNameTrimmedLength }}
+          </span>
+          / {{ titleMaxLength }}
+        </mat-hint>
+        <textarea matInput cdkTextareaAutosize placeholder="Название" formControlName="taskName" #taskName></textarea>
+      </mat-form-field>
+      <mat-error *ngIf="form.controls['taskName'].errors?.taskNameExsists">
+        Задача с таким названием уже существует в рамках марки
+      </mat-error>
+    </div>
+    <table>
+      <tr>
+        <td class="data-cell"><span class="task-property-name">Статус:</span></td>
+        <td class="data-cell">
+          <app-task-status-old [status]="task.taskAggregateStatus"></app-task-status-old>
+        </td>
+      </tr>
+      <tr>
+        <td class="data-cell"><span class="task-property-name">Проект:</span></td>
+        <td class="data-cell">
+          <span class="task-property">{{ task.projectName }}</span>
+        </td>
+      </tr>
+      <tr>
+        <td class="data-cell"><span class="task-property-name">Этап:</span></td>
+        <td class="data-cell">
+          <span class="task-property">{{ task.path.join(' > ') }}</span>
+        </td>
+      </tr>
+      <tr>
+        <td class="data-cell"><span class="task-property-name">Марка:</span></td>
+        <td class="data-cell">
+          <span class="task-property" [matTooltip]="task.markDescription">{{ task.stageMarkName }}</span>
+        </td>
+      </tr>
+      <tr>
+        <td class="data-cell performer-name"><span class="task-property-name">Исполнитель:</span></td>
+        <td class="data-cell performer-cell">
+          <ng-container [ngSwitch]="isEditingMode$ | async">
+            <div class="task-property" *ngSwitchCase="EditingMode.Disabled">
+              {{ task.performer ? (task.performer.userId | userAsync) : 'Исполнитель не назначен' }}
+              <app-user-picture
+                class="user-picture"
+                *ngIf="task.performer"
+                [user]="task.performer.userId | userDisplayDataAsync"
+              ></app-user-picture>
+            </div>
+            <ng-container *ngSwitchDefault>
+              <div class="task-property">
+                {{ task.performer ? (task.performer.userId | userAsync) : 'Исполнитель не назначен' }}
+                <app-user-picture
+                  *ngIf="task.performer"
+                  [user]="task.performer.userId | userDisplayDataAsync"
+                ></app-user-picture>
+              </div>
+              <div class="performer-cell__buttons" *appPermissionAccess="['TaskPerformer.Edit']">
+                <pupa-button
+                  class="button"
+                  (onclick)="openPerformerSelect()"
+                  size="medium"
+                  color="normal-light"
+                  [icon]="{ name: 'repeat', position: 'left' }"
+                >
+                  Изменить</pupa-button
+                >
+
+                <pupa-button
+                  *ngIf="
+                    (isEditingMode$ | async) !== EditingMode.Disabled && task.taskAggregateStatus === TaskStatus.New
+                  "
+                  class="button"
+                  (onclick)="setEmptyPerformer()"
+                  size="medium"
+                  color="normal-light"
+                  [icon]="{ name: 'trash', position: 'left' }"
+                >
+                  Удалить</pupa-button
+                >
+              </div>
+            </ng-container>
+          </ng-container>
+        </td>
+      </tr>
+      <tr *ngIf="task.createdById">
+        <td class="data-cell"><span class="task-property-name">Создатель:</span></td>
+        <td class="data-cell">
+          <span class="task-property">
+            {{ task.createdById | userAsync }}
+            <app-user-picture [user]="task.createdById | userDisplayDataAsync"></app-user-picture>
+          </span>
+        </td>
+      </tr>
+      <tr>
+        <td class="data-cell"><span class="task-property-name">Срок выполнения:</span></td>
+        <td class="data-cell">
+          <ng-container [ngSwitch]="isEditingMode$ | async">
+            <span *ngSwitchCase="EditingMode.Disabled" class="task-property">
+              <app-duration [duration]="task.taskDuration" [fontSize]="14"></app-duration>
+            </span>
+            <div class="duration-selector-container" *ngSwitchDefault>
+              <app-duration-selector
+                class="duration-selector"
+                formControlName="taskDuration"
+                [limitations]="task.stageMarkDuration"
+              >
+              </app-duration-selector>
+            </div>
+          </ng-container>
+        </td>
+      </tr>
+    </table>
+
+    <div class="task-description" [ngSwitch]="isEditingMode$ | async">
+      <ng-container *ngSwitchCase="EditingMode.Disabled">
+        <span class="task-property-name">Описание:</span>
+        <app-description class="description" [value]="task.taskDescription ? task.taskDescription : 'Без описания'">
+        </app-description>
+      </ng-container>
+      <mat-form-field class="form-field" *ngSwitchDefault>
+        <textarea matInput placeholder="Описание" formControlName="taskDescription"></textarea>
+      </mat-form-field>
+    </div>
+  </form>
+  <div class="button-box" *ngIf="canGlobalEdit && task.isEditable">
+    <ng-container [ngSwitch]="isEditingMode$ | async">
+      <button color="primary" *ngSwitchCase="EditingMode.Disabled" mat-button (click)="edit()">
+        <mat-icon>edit</mat-icon>
+        Редактировать
+      </button>
+
+      <button color="primary" *ngSwitchCase="EditingMode.Enabled" mat-button (click)="save()" [disabled]="form.invalid">
+        <mat-icon>save</mat-icon>
+        Сохранить
+      </button>
+
+      <button color="primary" *ngSwitchCase="EditingMode.New" mat-button (click)="create()" [disabled]="form.invalid">
+        <mat-icon>save</mat-icon>
+        Создать
+      </button>
+    </ng-container>
+  </div>
+</div>

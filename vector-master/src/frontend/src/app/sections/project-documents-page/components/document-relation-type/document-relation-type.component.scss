@@ -1,0 +1,30 @@
+.type {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.type-badge {
+  padding: 4px 8px;
+  border-radius: 4px;
+  background-color: #000;
+  font-size: 12px;
+  color: #fff;
+  white-space: nowrap;
+
+  &.Project {
+    background-color: #01579b;
+  }
+
+  &.Stage {
+    background-color: #e65100;
+  }
+
+  &.Income {
+    background-color: #1b5e20;
+  }
+
+  &.Expense {
+    background-color: #b71c1c;
+  }
+}

@@ -1,0 +1,8 @@
+<app-layout
+  [appLinks]="appLinks"
+  [additionalButtons]="additionslButtons"
+  [currentUser]="currentUser$ | async"
+  (logoutClick)="logout()"
+>
+  <router-outlet></router-outlet>
+</app-layout>

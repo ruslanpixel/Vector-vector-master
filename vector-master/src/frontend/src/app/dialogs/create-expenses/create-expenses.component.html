@@ -1,0 +1,36 @@
+<ng-container [ngSwitch]="isEditing">
+  <h2 mat-dialog-title *ngSwitchCase="false">Добавление расхода</h2>
+  <h2 mat-dialog-title *ngSwitchCase="true">Изменение расхода</h2>
+</ng-container>
+<mat-dialog-content [formGroup]="form">
+  <div fxLayout="column" class="form-expense column">
+    <mat-form-field appearance="outline">
+      <mat-label>Наименование</mat-label>
+      <input formControlName="name" type="text" matInput />
+    </mat-form-field>
+
+    <app-counter-parties-selector formControlName="counterparty" [multiple]="false" label="Контрагент">
+    </app-counter-parties-selector>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Сумма</mat-label>
+      <input formControlName="amount" type="number" matInput />
+    </mat-form-field>
+
+    <app-document-attacher
+      formControlName="documentsAttacher"
+      [documents]="data.projectDocuments"
+    ></app-document-attacher>
+  </div>
+
+  <app-documents-uploader
+    class="column"
+    formControlName="documentsUploader"
+    (changed)="uploadingStatusChangedHandler($event)"
+  >
+  </app-documents-uploader>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close (click)="closeWithoutSaving()">Отмена</button>
+  <button mat-button [disabled]="form.invalid || !allDocumentsUploaded" (click)="closeWithData()">Сохранить</button>
+</mat-dialog-actions>

@@ -1,0 +1,20 @@
+<div class="buttons-container">
+  <div
+    class="button button-top"
+    [class.undo]="(lastSelectedStatus$ | async) === acceptStatus.Accepted"
+    (click)="dateStatusSelectedHandler(acceptStatus.Accepted)"
+  >
+    <ion-icon
+      [name]="(lastSelectedStatus$ | async) === acceptStatus.Accepted ? 'arrow-undo-sharp' : 'thumbs-up-sharp'"
+    ></ion-icon>
+  </div>
+  <div
+    class="button button-bottom"
+    [class.undo]="(lastSelectedStatus$ | async) === acceptStatus.Declined"
+    (click)="dateStatusSelectedHandler(acceptStatus.Declined)"
+  >
+    <ion-icon
+      [name]="(lastSelectedStatus$ | async) === acceptStatus.Declined ? 'arrow-undo-sharp' : 'thumbs-down-sharp'"
+    ></ion-icon>
+  </div>
+</div>

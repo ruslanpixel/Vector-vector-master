@@ -1,0 +1,46 @@
+<div class="card-wrapper" [class.wrapper-has-new-acceptance]="hasNewAcceptance$ | async" *ngIf="row$ | async as row">
+  <div
+    class="alert-icon-container"
+    [class.clickable]="hasTasksReadPermission$ | async"
+    *ngIf="hasNewAcceptance$ | async"
+    (click)="openTaskDetailsTaskDates()"
+  >
+    <ion-icon
+      name="alert"
+      matTooltip="Количество необработанных дней - {{ row.data.datesInNewStatusCount }}"
+    ></ion-icon>
+  </div>
+  <div
+    class="card legend-card"
+    [class.card-has-new-acceptance]="hasNewAcceptance$ | async"
+    [class.clickable]="hasTasksReadPermission$ | async"
+    (click)="openTaskDetails()"
+  >
+    <div class="user-task-actions">
+      <pupa-icon-button
+        class="delete-button"
+        color="dark"
+        [disabled]="!(canDeleteTask$ | async)"
+        (click)="removeUserTask(); $event.stopPropagation()"
+      >
+        <ion-icon name="trash"></ion-icon>
+      </pupa-icon-button>
+    </div>
+    <div class="user-task-info">
+      <div class="user-task-name">
+        {{ row.data.taskName }}
+      </div>
+      <div class="user-task-info__bottom">
+        <div class="employee">
+          <ion-icon class="employee__icon" name="person-circle"></ion-icon>
+          <span class="employee__name">{{
+            row.data.userId ? (row.data.userId | userAsync) : 'Исполнитель не назначен'
+          }}</span>
+        </div>
+        <app-duration class="duration" [duration]="row.data.duration"></app-duration>
+      </div>
+
+      <app-task-status class="status" [status]="row.data.userTaskStatus"></app-task-status>
+    </div>
+  </div>
+</div>

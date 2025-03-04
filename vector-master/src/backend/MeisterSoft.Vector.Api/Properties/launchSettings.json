@@ -1,0 +1,85 @@
+{
+  "$schema": "http://json.schemastore.org/launchsettings.json",
+  "profiles": {
+    "LOCAL": {
+      "commandName": "Project",
+      "launchBrowser": false,
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "API_MINIO_BUCKET_NAME": "files",
+        "API_MINIO_URL": "http://localhost:9001",
+        "API_MINIO_ACCESS_KEY": "apiAccessKey",
+        "API_MINIO_SECRET_KEY": "apiSecretKey",
+        "IMAGES_HOST": "http://localhost:5008",
+        "DB_CONNECTION_STRING": "User ID=zeus;Password=Zaq123456;Server=localhost;Port=5432;Database=vectordb;Integrated Security=true; Pooling=true",
+        "LICENSING_SERVER_URL": "http://localhost:5501",
+        "AUTH_URL": "http://localhost:5000"
+      },
+      "applicationUrl": "http://0.0.0.0:5001/"
+    },
+    "DEV": {
+      "commandName": "Project",
+      "launchBrowser": false,
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "API_MINIO_BUCKET_NAME": "files",
+        "API_MINIO_URL": "http://vector-dev.meistersoft.ru:9001",
+        "API_MINIO_ACCESS_KEY": "apiAccessKey",
+        "API_MINIO_SECRET_KEY": "apiSecretKey",
+        "IMAGES_HOST": "http://vector-dev.meistersoft.ru:5008",
+        "DB_CONNECTION_STRING": "User ID=zeus;Password=Zaq123456;Server=vector-dev.meistersoft.ru;Port=5432;Database=vectordb;Integrated Security=true; Pooling=true",
+        "LICENSING_SERVER_URL": "http://vector-dev.meistersoft.ru:5501",
+        "AUTH_URL": "http://vector-dev.meistersoft.ru:5000"
+      },
+      "applicationUrl": "http://0.0.0.0:5001/"
+    },
+    "TEST": {
+      "commandName": "Project",
+      "launchBrowser": false,
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "API_MINIO_BUCKET_NAME": "files",
+        "API_MINIO_URL": "http://vector-test.meistersoft.ru:9001",
+        "API_MINIO_ACCESS_KEY": "apiAccessKey",
+        "API_MINIO_SECRET_KEY": "apiSecretKey",
+        "IMAGES_HOST": "http://vector-test.meistersoft.ru:5008",
+        "DB_CONNECTION_STRING": "User ID=zeus;Password=Zaq123456;Server=vector-test.meistersoft.ru;Port=5432;Database=vectordb;Integrated Security=true; Pooling=true",
+        "LICENSING_SERVER_URL": "http://vector-test.meistersoft.ru:5501",
+        "AUTH_URL": "http://vector-test.meistersoft.ru:5000"
+      },
+      "applicationUrl": "http://0.0.0.0:5001/"
+    },
+    "SB01": {
+      "commandName": "Project",
+      "launchBrowser": false,
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "API_MINIO_BUCKET_NAME": "files",
+        "API_MINIO_URL": "http://vector-sb01.meistersoft.ru:9001",
+        "API_MINIO_ACCESS_KEY": "apiAccessKey",
+        "API_MINIO_SECRET_KEY": "apiSecretKey",
+        "IMAGES_HOST": "http://vector-sb01.meistersoft.ru:5008",
+        "DB_CONNECTION_STRING": "User ID=zeus;Password=Zaq123456;Server=vector-sb01.meistersoft.ru;Port=5432;Database=vectordb;Integrated Security=true; Pooling=true",
+        "LICENSING_SERVER_URL": "http://vector-sb01.meistersoft.ru:5501",
+        "AUTH_URL": "http://vector-sb01.meistersoft.ru:5000"
+      },
+      "applicationUrl": "http://0.0.0.0:5001/"
+    },
+    "SB02": {
+      "commandName": "Project",
+      "launchBrowser": false,
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "API_MINIO_BUCKET_NAME": "files",
+        "API_MINIO_URL": "http://vector-sb02.meistersoft.ru:9001",
+        "API_MINIO_ACCESS_KEY": "apiAccessKey",
+        "API_MINIO_SECRET_KEY": "apiSecretKey",
+        "IMAGES_HOST": "http://vector-sb02.meistersoft.ru:5008",
+        "DB_CONNECTION_STRING": "User ID=zeus;Password=Zaq123456;Server=vector-sb02.meistersoft.ru;Port=5432;Database=vectordb;Integrated Security=true; Pooling=true",
+        "LICENSING_SERVER_URL": "http://vector-sb02.meistersoft.ru:5501",
+        "AUTH_URL": "http://vector-sb02.meistersoft.ru:5000"
+      },
+      "applicationUrl": "http://0.0.0.0:5001/"
+    }
+  }
+}

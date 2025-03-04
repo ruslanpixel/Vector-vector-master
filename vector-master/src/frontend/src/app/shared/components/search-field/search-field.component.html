@@ -1,0 +1,5 @@
+<mat-form-field class="search-field" appearance="outline">
+  <mat-label *ngIf="label !== undefined">{{ label }}</mat-label>
+  <input [formControl]="valueControl" matInput [placeholder]="placeholder" autocomplete="off" />
+  <mat-icon matSuffix>search</mat-icon>
+</mat-form-field>

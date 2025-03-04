@@ -1,0 +1,37 @@
+<div class="timesheet-header">
+  <h1 class="title">Учёт трудозатрат</h1>
+  <app-filters class="filters"></app-filters>
+</div>
+<app-empty *ngIf="isEmptySortedCards$ | async" label="Нет данных для отображения"></app-empty>
+<div class="timesheet-content" *ngIf="!(isEmptySortedCards$ | async) && sortedTaskCards$ | async as taskCards">
+  <div class="hidden-scroll-wrapper-markup">
+    <div class="columns-markup timesheet-columns-container">
+      <div class="column-paceholder" *ngFor="let taskStatus of taskStatuses">
+        <app-column-placeholder [taskStatus]="taskStatus.status"></app-column-placeholder>
+      </div>
+    </div>
+    <div class="hidden-scroll-wrapper-markup__container"></div>
+  </div>
+  <div class="hidden-scroll-wrapper-header">
+    <div class="columns-header timesheet-columns-container">
+      <div class="column-header" *ngFor="let taskStatus of taskStatuses">
+        <div class="column-status" [ngClass]="taskStatus.status">
+          <ion-icon class="column-status-icon" [name]="taskStatus.iconName"></ion-icon>
+          <span class="status-name">{{ taskStatus.label }}</span>
+          <span class="tasks-count">
+            {{ taskCards.get(taskStatus.status).length }}
+          </span>
+        </div>
+      </div>
+    </div>
+    <div class="hidden-scroll-wrapper-header__container"></div>
+  </div>
+
+  <cdk-virtual-scroll-viewport class="virtual-scroll-viewport" [itemSize]="200">
+    <div class="cards-row timesheet-columns-container" *cdkVirtualFor="let taskCards of taskCardsRows$ | async">
+      <div *ngFor="let taskCard of taskCards">
+        <app-task-card *ngIf="taskCard" [task]="taskCard"></app-task-card>
+      </div>
+    </div>
+  </cdk-virtual-scroll-viewport>
+</div>

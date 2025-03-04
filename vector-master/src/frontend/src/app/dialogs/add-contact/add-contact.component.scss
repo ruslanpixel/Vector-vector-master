@@ -1,0 +1,19 @@
+:host {
+  display: block;
+
+  width: 30vw;
+  max-width: 800px;
+}
+
+mat-dialog-content {
+  display: flex;
+  flex-flow: column nowrap;
+
+  mat-form-field {
+    margin-bottom: 16px;
+  }
+}
+
+button {
+  margin-right: 16px;
+}

@@ -1,0 +1,164 @@
+:host {
+  display: block;
+  height: 100%;
+}
+
+.info-box {
+  display: flex;
+  flex-flow: column;
+  height: 100%;
+}
+
+app-loader {
+  background-color: transparent;
+}
+
+section {
+  position: relative;
+  margin-bottom: 16px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  h4 {
+    font-weight: 500;
+  }
+}
+
+.common-info {
+  display: flex;
+  flex-flow: row nowrap;
+  align-items: flex-start;
+
+  .title {
+    flex: 1;
+    margin-left: 16px;
+    word-break: break-all;
+
+    mat-icon {
+      cursor: pointer;
+    }
+  }
+
+  .duration {
+    font-size: 16px;
+    color: rgba(0, 0, 0, 0.54);
+  }
+
+  h2 {
+    font-weight: 400;
+    font-size: 32px;
+    margin: 0 0 4px 0;
+  }
+
+  h3 {
+    font-weight: 300;
+    font-size: 16px;
+    margin: 0;
+    color: rgba(0, 0, 0, 0.54);
+  }
+}
+
+.cards {
+  display: grid;
+  grid-gap: 16px;
+  grid-template-columns: repeat(3, 1fr);
+
+  .income {
+    color: #7ba955;
+  }
+
+  .expense {
+    color: #d14150;
+  }
+}
+
+.content-cards {
+  display: flex;
+  flex-flow: row nowrap;
+  flex: 1;
+  min-height: 1px;
+
+  & > * {
+    flex: 1;
+
+    min-height: 1px;
+    min-width: 1px;
+
+    margin-right: 16px;
+    &:last-child {
+      margin-right: 0;
+    }
+  }
+
+  .card-wrapper {
+    mat-card {
+      display: flex;
+      flex-flow: column;
+
+      width: 100%;
+      height: 100%;
+      box-sizing: border-box;
+
+      mat-card-content {
+        position: relative;
+        min-height: 1px;
+        display: flex;
+        flex: 1;
+
+        app-empty {
+          font-size: 16px !important;
+        }
+
+        mat-list {
+          overflow-y: auto;
+          width: 100%;
+          flex: 1;
+        }
+      }
+
+      .edit-button {
+        cursor: pointer;
+        width: 25px;
+        height: 25px;
+      }
+
+      .doc-link {
+        color: #3f51b5;
+        cursor: pointer;
+      }
+
+      .additional {
+        color: #d8d8d8;
+      }
+
+      .amount {
+        color: #79c773;
+      }
+    }
+  }
+}
+
+.divisions {
+  min-height: 100px;
+}
+
+.section-container {
+  display: grid;
+  grid-gap: 16px;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.center {
+  display: flex;
+  flex-flow: row nowrap;
+  align-items: center;
+}
+
+.document-item {
+  display: flex;
+  flex-flow: row nowrap;
+  justify-content: space-between;
+  align-items: center;
+}

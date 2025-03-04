@@ -1,0 +1,16 @@
+<app-document-viewer [documentId]="selectedFileId$ | async">
+  <app-document-viewer-header>
+    <ng-container leftPanel>
+      <app-document-viewer-pagination-control></app-document-viewer-pagination-control>
+    </ng-container>
+
+    <ng-container rightPanel>
+      <app-document-viewer-hand-control></app-document-viewer-hand-control>
+      <app-document-viewer-scale-control></app-document-viewer-scale-control>
+    </ng-container>
+  </app-document-viewer-header>
+
+  <app-document-viewer-body>
+    <app-document-viewer-view-block></app-document-viewer-view-block>
+  </app-document-viewer-body>
+</app-document-viewer>

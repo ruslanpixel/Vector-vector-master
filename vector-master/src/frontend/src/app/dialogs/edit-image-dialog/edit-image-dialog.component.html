@@ -1,0 +1,11 @@
+<mat-dialog-content>
+  <app-image-uploader
+    [uploaderImageCallback]="uploaderImageCallback"
+    (uploading)="onUploadingHandler()"
+    (uploaded)="onUploadedHandler()"
+    (error)="onErrorHandler($event)"
+  ></app-image-uploader>
+</mat-dialog-content>
+<mat-dialog-actions *ngIf="!uploadingStatus">
+  <button mat-button (click)="close()">Закрыть</button>
+</mat-dialog-actions>

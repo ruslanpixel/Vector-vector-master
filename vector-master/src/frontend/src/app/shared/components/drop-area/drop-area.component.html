@@ -1,0 +1,11 @@
+<div class="files-drop-area" (click)="fileInput.click()">
+  <input
+    type="file"
+    #fileInput
+    (change)="dropped.emit($event.target.files); fileInput.value = ''"
+    [multiple]="multiple"
+    [accept]="accept"
+  />
+  <mat-icon class="files-drop-area-icon">{{ matIcon }}</mat-icon>
+  <div class="mat-caption">{{ text }}</div>
+</div>

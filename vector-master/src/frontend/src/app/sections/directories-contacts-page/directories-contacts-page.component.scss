@@ -1,0 +1,79 @@
+@import 'functions';
+
+:host {
+  flex: 1;
+  display: flex;
+  flex-flow: row nowrap !important;
+  height: 100%;
+
+  overflow: auto;
+}
+
+.sidebar {
+  display: flex;
+  flex-flow: column nowrap;
+  box-sizing: border-box;
+  position: relative;
+  width: px(400);
+  height: 100%;
+  background: white;
+  z-index: 120;
+  box-shadow: 0 px(2) px(4) 0 rgba(0, 0, 0, 0.1);
+
+  &__header {
+    z-index: 100;
+    border-bottom: px(1) solid lightgray;
+
+    .filter {
+      padding: px(16) px(16) 0 px(16);
+      width: 100%;
+      box-sizing: border-box;
+    }
+  }
+
+  .list {
+    flex: 1;
+    overflow: auto;
+    padding: 0;
+  }
+
+  .mat-list-item {
+    position: relative;
+    cursor: pointer;
+    border-bottom: px(1) solid lightgrey;
+
+    .search-result {
+      width: 100%;
+    }
+  }
+
+  .mat-list-item:hover,
+  .selected {
+    background: lightyellow;
+  }
+}
+
+.cards-container {
+  position: relative;
+  flex: 1;
+  width: calc(100% - #{px(400)});
+  padding: px(16);
+  overflow: auto;
+
+  app-counterparty-info {
+    position: relative;
+    width: 100%;
+    height: px(180);
+    overflow: hidden;
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-gap: px(16);
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+::ng-deep .mat-list-item-content {
+  white-space: nowrap;
+}

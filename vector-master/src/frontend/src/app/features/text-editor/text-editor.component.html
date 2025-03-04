@@ -1,0 +1,11 @@
+<quill-editor
+  [formControl]="control"
+  [modules]="editorToolbar"
+  [styles]="{ height: height + 'px' }"
+  [maxLength]="maxLength"
+  [theme]="theme"
+  format="json"
+  [placeholder]="placeholder"
+  (onContentChanged)="deleteExceedingText($event)"
+>
+</quill-editor>

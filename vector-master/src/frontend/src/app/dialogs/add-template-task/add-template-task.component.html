@@ -1,0 +1,22 @@
+<h1 mat-dialog-title>{{ isEditing ? 'Редактирование задачи' : 'Новая задача' }}</h1>
+
+<mat-dialog-content [formGroup]="form">
+  <mat-form-field>
+    <textarea rows="1" matInput formControlName="name" placeholder="Наименование"></textarea>
+  </mat-form-field>
+
+  <mat-form-field>
+    <input matInput type="number" formControlName="completionPercentage" placeholder="Процент завершения" />
+  </mat-form-field>
+
+  <mat-form-field>
+    <input matInput type="number" formControlName="manHours" placeholder="Человеко часы" />
+  </mat-form-field>
+</mat-dialog-content>
+
+<mat-dialog-actions>
+  <button mat-stroked-button color="warn" [mat-dialog-close]="null">Отмена</button>
+  <button mat-flat-button color="accent" [mat-dialog-close]="getResult()" [disabled]="form.invalid">
+    Сохранить
+  </button>
+</mat-dialog-actions>

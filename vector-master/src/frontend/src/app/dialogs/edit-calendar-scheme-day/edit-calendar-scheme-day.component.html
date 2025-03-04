@@ -1,0 +1,35 @@
+<h1 mat-dialog-title>Изменение рабочего графика для {{ data.date | date: 'd MMMM yyyy' }}</h1>
+
+<form class="calendar-scheme-form" [formGroup]="calendarSchemeDayForm">
+  <mat-checkbox class="calendar-scheme-form__checkbox" formControlName="isHoliday">Праздничный день</mat-checkbox>
+  <mat-checkbox class="calendar-scheme-form__checkbox" formControlName="isWeekend">Выходной день</mat-checkbox>
+  <div class="short-day-group">
+    <mat-checkbox class="calendar-scheme-form__checkbox" formControlName="isShortDay">Сокращенный день</mat-checkbox>
+    <mat-form-field class="short-day-hours">
+      <input
+        matInput
+        formControlName="shortDayHours"
+        type="number"
+        maxlength="2"
+        [min]="minShortDayHours"
+        [max]="maxShortDayHours"
+      />
+    </mat-form-field>
+    <span>ч.</span>
+  </div>
+  <mat-form-field class="calendar-scheme-form__textarea">
+    <textarea matInput formControlName="description" placeholder="Описание"></textarea>
+  </mat-form-field>
+</form>
+
+<div mat-dialog-actions>
+  <button mat-stroked-button color="warn" (click)="closeDialog()">Отмена</button>
+  <button
+    mat-flat-button
+    color="accent"
+    [mat-dialog-close]="handleUpdatedData()"
+    [disabled]="calendarSchemeDayForm.invalid"
+  >
+    Сохранить
+  </button>
+</div>

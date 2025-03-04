@@ -1,0 +1,4 @@
+<div class="user-container" *ngIf="oldPerformerDisplayName$ | async">
+  <app-user-picture [user]="oldPerformer$ | async"></app-user-picture>
+  <div appTextOverflow>{{ oldPerformerDisplayName$ | async }}</div>
+</div>

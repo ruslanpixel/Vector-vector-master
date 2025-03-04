@@ -1,0 +1,28 @@
+<div class="tree-container" #treeContainer>
+  <div
+    class="node"
+    [class.selected]="isNodeSelected(node) | async"
+    *ngFor="let node of dataSource.getExpandedData() | async; trackBy: trackById"
+    [style.padding-left.px]="node.level * nodePaddingLeftPx"
+  >
+    <div class="node-content" (click)="treeControl.toggle(node)" [class.expandable]="node.hasChildren">
+      <div class="node-button-container">
+        <pupa-icon-button *ngIf="node.hasChildren">
+          <ion-icon
+            [name]="treeControl.isExpanded(node) ? 'chevron-down-outline' : 'chevron-forward-outline'"
+          ></ion-icon>
+        </pupa-icon-button>
+      </div>
+      <div class="node-template">
+        <ng-container
+          [ngTemplateOutlet]="treeNodeTemplateRef ? treeNodeTemplateRef : defaultTemplateRef"
+          [ngTemplateOutletContext]="{ $implicit: node.data, node: node }"
+        ></ng-container>
+      </div>
+    </div>
+  </div>
+</div>
+
+<ng-template #defaultTemplateRef let-node="node">
+  {{ node.name }}
+</ng-template>

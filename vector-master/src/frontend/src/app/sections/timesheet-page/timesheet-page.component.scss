@@ -1,0 +1,224 @@
+@import 'functions';
+
+:host {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  overflow: hidden;
+  box-sizing: border-box;
+  padding: px(9) 0 0 0;
+}
+
+.title {
+  font-size: px(32);
+  font-weight: bold;
+  line-height: px(40);
+  color: color(text);
+  margin: px(9) 0 px(3) 0;
+}
+
+.filters {
+  margin-bottom: px(28);
+}
+
+.timesheet-columns-container {
+  display: grid;
+  grid-template-rows: 1fr;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-column-gap: px(16);
+}
+
+.timesheet-header {
+  flex-shrink: 0;
+  box-sizing: border-box;
+  padding: 0 px(32);
+}
+
+.timesheet-content {
+  height: 100%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.columns-markup {
+  width: 100%;
+}
+
+.column-paceholder {
+  width: 100%;
+  height: 100%;
+  position: relative;
+
+  &::after {
+    content: '';
+    width: 0;
+    height: calc(100% + #{px(48)});
+    display: block;
+    position: absolute;
+    bottom: 0;
+    right: px(-9);
+    border-right: px(2) dashed #cbcbcb;
+  }
+
+  &:last-child {
+    &::after {
+      display: none;
+    }
+  }
+}
+
+.virtual-scroll-viewport {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  z-index: 2;
+  box-sizing: border-box;
+  overflow-y: scroll;
+
+  &.hidden {
+    display: none;
+  }
+}
+
+.columns-header {
+  width: 100%;
+
+  .column-header {
+    position: relative;
+    height: px(48);
+    overflow: hidden;
+  }
+}
+
+.column-status {
+  box-sizing: border-box;
+  padding: px(5) px(12);
+  background-color: color(black);
+  border-radius: px(24);
+  width: fit-content;
+  height: px(34);
+  display: flex;
+  align-items: center;
+  margin-bottom: px(14);
+  max-width: 100%;
+  color: color(white);
+
+  &.New {
+    background-color: color(task-status-color-new);
+
+    .column-status-icon {
+      margin-right: px(7);
+      font-size: px(14);
+    }
+  }
+
+  &.InProgress {
+    background-color: color(task-status-color-in-progress);
+
+    .column-status-icon {
+      margin-right: px(8);
+      font-size: px(16);
+    }
+  }
+
+  &.Paused {
+    background-color: color(task-status-color-paused);
+
+    .column-status-icon {
+      margin-right: px(7);
+      font-size: px(15);
+    }
+  }
+
+  &.Decline {
+    background-color: color(task-status-color-decline);
+
+    .column-status-icon {
+      margin-right: px(5);
+      font-size: px(17);
+    }
+  }
+
+  &.InReview {
+    background-color: color(task-status-color-in-review);
+
+    .column-status-icon {
+      margin-right: px(4);
+      font-size: px(14);
+    }
+  }
+
+  &.Done {
+    background-color: color(task-status-color-done);
+
+    .column-status-icon {
+      margin-right: px(6);
+      font-size: px(17);
+    }
+  }
+
+  .column-status-icon {
+    margin-right: px(7);
+    font-size: px(14);
+    flex-shrink: 0;
+  }
+
+  .status-name {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: px(18);
+    font-weight: bold;
+  }
+
+  .tasks-count {
+    background-color: color(white);
+    color: color(text);
+    font-size: px(14);
+    margin-left: px(20);
+    box-sizing: border-box;
+    border-radius: px(16);
+    flex-shrink: 0;
+    width: px(38);
+    height: px(24);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+.cards-row {
+  margin-bottom: px(8);
+  padding: 0 px(32);
+  position: relative;
+  z-index: 2;
+}
+
+.hidden-scroll-wrapper-markup,
+.hidden-scroll-wrapper-header {
+  display: flex;
+  padding: 0 px(32);
+  overflow-y: hidden;
+  box-sizing: border-box;
+
+  &__container {
+    overflow-y: scroll;
+    visibility: hidden;
+  }
+}
+
+.hidden-scroll-wrapper-markup {
+  height: 100%;
+  width: 100%;
+  position: absolute;
+  z-index: 1;
+}
+
+.hidden-scroll-wrapper-header {
+  flex-shrink: 0;
+  position: relative;
+  z-index: 3;
+}

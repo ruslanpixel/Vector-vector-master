@@ -1,0 +1,64 @@
+@import 'functions';
+
+:host {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.form-container {
+  width: px(382);
+  box-sizing: border-box;
+  padding: rems(1) rems(4) rems(2);
+  border-radius: rems(1);
+  background-color: color(white);
+}
+
+.logo-container {
+  width: 100%;
+  text-align: center;
+  padding: px(60) 0;
+}
+
+.logo {
+  width: px(200);
+  height: px(200);
+  margin-left: px(16);
+}
+
+.title {
+  text-align: center;
+  color: color(active);
+}
+
+.provider-select {
+  display: block;
+  margin-bottom: px(20);
+}
+
+.form-control {
+  display: block;
+  margin-bottom: px(10);
+
+  &__title {
+    opacity: 0.8;
+    font-size: px(14);
+    margin-bottom: px(4);
+    flex-shrink: 0;
+  }
+}
+
+.error-message {
+  text-align: center;
+  color: color(error);
+  font-size: px(12);
+  height: px(15);
+  margin-bottom: px(10);
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+}

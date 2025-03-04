@@ -1,0 +1,152 @@
+@import 'functions';
+
+:host {
+  flex: 1;
+  display: flex;
+  flex-flow: row nowrap !important;
+
+  height: 100%;
+}
+
+app-layout {
+  height: 100%;
+  display: flex;
+  flex-flow: row nowrap;
+  width: 100%;
+}
+
+aside {
+  display: flex;
+  flex-flow: column nowrap;
+  box-sizing: border-box;
+  position: relative;
+  min-width: px(400);
+  max-width: 50%;
+  height: 100%;
+  background: white;
+  z-index: 120;
+  box-shadow: 0 px(2) px(4) 0 rgba(0, 0, 0, 0.1);
+
+  header {
+    z-index: 100;
+    border-bottom: 1px solid lightgray;
+
+    app-filter-field {
+      padding: px(16) px(16) 0 px(16);
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .checkbox {
+      padding: 0 calc(16px) calc(16px) calc(16px);
+    }
+
+    .buttons {
+      padding: 0 px(16) px(16) px(16);
+
+      button {
+        width: 100%;
+      }
+    }
+  }
+
+  .tree-content {
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .resize-handle {
+    position: absolute;
+    right: px(-4);
+    width: px(8);
+    height: 100%;
+    cursor: col-resize;
+    z-index: 999;
+  }
+
+  .tree-node-folder {
+    display: flex;
+    overflow: hidden;
+    align-items: flex-start;
+    box-sizing: border-box;
+    padding: px(6);
+
+    .folder-name {
+      display: flex;
+      align-items: center;
+      font-size: px(14);
+      width: 100%;
+      overflow: hidden;
+    }
+  }
+
+  .tree-node-mark {
+    display: flex;
+    overflow: hidden;
+    align-items: flex-start;
+    cursor: pointer;
+    box-sizing: border-box;
+    padding: px(6);
+
+    .mark-meta {
+      font-size: px(14);
+      width: 100%;
+      overflow: hidden;
+
+      .mark-description {
+        margin-top: px(2);
+        color: color(grey-ivory);
+        font-size: px(12);
+        width: 100%;
+        height: px(28);
+        word-wrap: break-word;
+      }
+    }
+  }
+
+  .tree-node-park-mark {
+    display: flex;
+    overflow: hidden;
+    align-items: flex-start;
+    cursor: pointer;
+    box-sizing: border-box;
+    padding: px(6);
+
+    .part-mark-name {
+      font-size: px(14);
+      width: 100%;
+      overflow: hidden;
+      align-items: center;
+    }
+  }
+
+  .node-menu-button {
+    width: px(24);
+    height: px(24);
+    line-height: px(14);
+    flex-shrink: 0;
+  }
+
+  .node-menu-button-icon {
+    font-size: px(14);
+  }
+}
+
+.selected-mark-container {
+  position: relative;
+  flex: 1;
+  min-width: 1px;
+}
+
+.node-icon {
+  font-size: 13px;
+  height: auto;
+  color: color(active);
+  margin-right: px(7);
+  margin-top: px(3);
+}
+
+.loader {
+  background-color: color(body-background) !important;
+}

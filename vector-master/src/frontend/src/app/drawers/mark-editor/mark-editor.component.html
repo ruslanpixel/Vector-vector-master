@@ -1,0 +1,36 @@
+<app-drawer-layout [drawerTitle]="isCreateMode ? 'Создать марку' : 'Изменить марку'" (closeClick)="close()">
+  <div class="mark-form" [formGroup]="form">
+    <label class="form-control" *appPermissionAccess="['Marks.Edit']">
+      <div class="form-control__title">Обозначение:</div>
+      <pupa-input id="mark-editor-title" formControlName="title"></pupa-input>
+    </label>
+    <label class="form-control" *appPermissionAccess="['Marks.Edit']">
+      <div class="form-control__title">Наименование:</div>
+      <pupa-input id="mark-editor-description" formControlName="description"></pupa-input>
+    </label>
+    <div class="form-control teams-control" *appPermissionAccess="['MarkTeams.Edit']">
+      <div class="form-control__title">Подразделения:</div>
+      <div class="teams-toolbar">
+        <span>Выбрано: {{ selectedTeamsCount }}</span>
+        <pupa-search-field placeholder="Поиск" (valueChange)="setFilterValue($event)"></pupa-search-field>
+      </div>
+      <pupa-multiselection-list formControlName="teamIds" class="team-list">
+        <pupa-multiselection-list-item [value]="team.id" *ngFor="let team of filteredTeams$ | async">
+          <div class="team-list-item" [class.selected]="isTeamSelected(team.id)">
+            <div class="team">
+              <pupa-checkbox [value]="isTeamSelected(team.id)" class="team__checkbox"></pupa-checkbox>
+              <ion-icon class="team__icon" name="people"></ion-icon>
+              <div class="team__name" appTextOverflow>{{ team.name }}</div>
+            </div>
+          </div>
+        </pupa-multiselection-list-item>
+      </pupa-multiselection-list>
+    </div>
+    <div class="actions">
+      <pupa-button color="normal-light" class="action-button" (click)="close()">Отмена</pupa-button>
+      <pupa-button [disabled]="form.invalid" class="action-button" (click)="save()">
+        {{ isCreateMode ? 'Создать марку' : 'Изменить марку' }}
+      </pupa-button>
+    </div>
+  </div>
+</app-drawer-layout>

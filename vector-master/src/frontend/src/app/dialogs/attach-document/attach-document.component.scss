@@ -1,0 +1,35 @@
+mat-dialog-content {
+  display: flex;
+  flex-flow: row nowrap;
+}
+
+mat-dialog-content .project-files {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  overflow: scroll;
+  overflow-x: hidden;
+  height: 400px;
+
+  border: 2px dashed rgba(0, 0, 0, 0.24);
+  border-radius: 5px;
+
+  mat-selection-list {
+    flex: 1;
+  }
+}
+
+mat-dialog-content > .column {
+  min-width: 400px;
+  margin-left: 20px;
+}
+
+mat-dialog-content > .column:first-child {
+  margin-left: 0;
+}
+
+mat-selection-list {
+  height: 100%;
+  box-sizing: border-box;
+}

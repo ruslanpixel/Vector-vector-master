@@ -1,0 +1,27 @@
+@import 'styles';
+
+.kpi-layout {
+  @extend .section-content-card;
+  padding: 0;
+
+  display: flex;
+  flex-flow: row wrap;
+  justify-content: flex-start;
+
+  app-card-stats {
+    width: 350px;
+    margin-right: 16px;
+
+    &:last-child {
+      margin-right: 0;
+    }
+  }
+}
+
+mat-card-header {
+  padding: 2px 0 12px 0;
+
+  mat-card-title {
+    margin: 0;
+  }
+}

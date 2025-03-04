@@ -1,0 +1,5 @@
+<mat-card>
+  <span>Валовая прибыль по этапу:</span> {{ grossProfit$ | async | currencyFormat: (currency$ | async) }}
+</mat-card>
+
+<mat-card> <span>Рентабельность по этапу:</span> {{ profitability$ | async | percent }} </mat-card>

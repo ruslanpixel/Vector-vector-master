@@ -1,0 +1,12 @@
+<h1 mat-dialog-title>Загрузка файла Excel</h1>
+<mat-dialog-content>
+  <app-excel-drop-area [loading]="loading" (setFile)="setFile($event)" (clear)="clear()"> </app-excel-drop-area>
+</mat-dialog-content>
+<mat-dialog-actions>
+  <button mat-stroked-button color="warn" [mat-dialog-close]="null" [disabled]="loading">
+    Отмена
+  </button>
+  <button mat-flat-button color="accent" (click)="loadFile()" [disabled]="!file || loading">
+    Загрузить
+  </button>
+</mat-dialog-actions>

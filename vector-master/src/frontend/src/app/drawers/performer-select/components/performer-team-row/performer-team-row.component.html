@@ -1,0 +1,23 @@
+<div class="title">
+  <pupa-icon-button color="light" class="expand-button" (click)="expansionToggle()">
+    <ion-icon [name]="isExpanded ? 'chevron-down-outline' : 'chevron-forward-outline'"></ion-icon>
+  </pupa-icon-button>
+  <ion-icon name="people" class="team-icon"></ion-icon>
+  <div class="team-name" appTextOverflow>
+    {{ team.teamId | teamAsync }}
+  </div>
+</div>
+
+<ng-container *ngIf="isExpanded">
+  <div
+    class="performer"
+    *ngFor="let user of team.users"
+    [ngClass]="{ performer__disabled: !(user.userId | userRolePresenceAsync) }"
+  >
+    <app-performer-user-row
+      (selectPerformer)="setPerformer(user.userId, team.teamId)"
+      [performer]="user"
+      [canSelect]="user.userId | userRolePresenceAsync"
+    ></app-performer-user-row>
+  </div>
+</ng-container>

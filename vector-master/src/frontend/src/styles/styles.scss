@@ -1,0 +1,147 @@
+@import '~quill/dist/quill.snow.css';
+@import '~quill/dist/quill.core.css';
+@import '~@meistersoft/pupakit/styles/styles';
+@import '~saturn-datepicker/theming';
+@import 'theme';
+@import 'typography';
+@import 'mixins';
+
+/** @todo support typography themes in pupakit */
+* {
+  font-family: PTRootUI, sans-serif !important;
+}
+
+.material-icons {
+  font-family: 'Material Icons' !important;
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-flex !important;
+  justify-content: center;
+  align-items: center;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+.mat-button-wrapper {
+  line-height: 1 !important;
+}
+
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  background: color(body-background);
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.layout-container {
+  padding: 16px;
+}
+
+@import '~@angular/material/theming';
+// Plus imports for other components in your app.
+
+// Include the common styles for Angular Material. We include this here so that you only
+// have to load a single css file for Angular Material in your app.
+// **Be sure that you only ever include this mixin once!**
+@include mat-core();
+
+// Define the default theme (same as the example above).
+$primary: mat-palette($mat-red, 800);
+$accent: mat-palette($mat-indigo, 800);
+$theme: mat-light-theme($primary, $accent);
+
+// theme
+@include angular-material-theme($theme);
+@include sat-datepicker-theme($theme);
+
+.section-content-card {
+  margin: 16px;
+  padding: 10px;
+}
+
+@import 'variables-old';
+
+@keyframes skeleton-animation {
+  0% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0 50%;
+  }
+}
+
+.skeleton {
+  background: $skeleton_gradient;
+  background-clip: padding-box;
+  background-size: 400% 100%;
+
+  animation: 1s infinite skeleton-animation;
+}
+
+.skeleton.circle {
+  border-radius: 50%;
+  background: $skeleton_gradient;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.pre-wrap {
+  margin: 0;
+  white-space: pre-wrap;
+  font-family: PTRootUIWebVF, sans-serif;
+}
+
+.ellipsis-text-tooltip {
+  width: fit-content !important;
+  max-width: 90vw !important;
+}
+
+.ellipsis-text {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.ellipsis-text_multiline-2 {
+  @include multiline-ellipsis(2);
+}
+
+.ellipsis-text_multiline-3 {
+  @include multiline-ellipsis(3);
+}
+
+.ellipsis-text_multiline-4 {
+  @include multiline-ellipsis(4);
+}
+
+.mat-tooltip {
+  overflow: visible !important;
+  overflow-wrap: break-word !important;
+  max-width: 20vw !important;
+}
+
+.clickable {
+  cursor: pointer;
+}
+
+.separator {
+  width: 1px;
+  height: calc(100% - 10px);
+  background: lightgray;
+}

@@ -1,0 +1,31 @@
+<table>
+  <thead>
+    <tr>
+      <th *ngFor="let cell of header" class="calendar-header-cell" [class.day-off]="cell.isDayOff">
+        <div class="header-wrapper">
+          <div class="week-day">{{ cell.date | formattedDate: 'EEEEEE' }}</div>
+          <div class="day">{{ cell.date | formattedDate: 'dd' }}</div>
+          <div class="month">{{ cell.date | formattedDate: 'MMM' }}</div>
+        </div>
+      </th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let row of dynamicData" (click)="openTaskInfo(row.taskId)">
+      <ng-container *ngFor="let cell of row.cells; index as index">
+        <td [className]="getColorClassName(cell, row, index) | async">
+          <ng-container
+            *ngIf="(cell.plannedMinutes || cell.actualMinutes) && !cell.serviceTaskShortName; else taskShortName"
+          >
+            <div>{{ cell.plannedMinutes | minutesToHours }}</div>
+            <div>{{ cell.actualMinutes | minutesToHours }}</div>
+          </ng-container>
+          <ng-template #taskShortName>
+            <ng-container *ngIf="cell.isInTaskRange"> {{ cell.serviceTaskShortName }}</ng-container>
+          </ng-template>
+        </td></ng-container
+      >
+    </tr>
+  </tbody>
+</table>

@@ -1,0 +1,17 @@
+@import 'functions';
+
+:host {
+  display: block;
+  width: fit-content;
+  height: fit-content;
+}
+
+.document {
+  display: block;
+  width: 0;
+  height: 0;
+  padding: 0;
+  border: 1px solid color(grey-apple);
+  background-color: color(white);
+  border-radius: px(4);
+}

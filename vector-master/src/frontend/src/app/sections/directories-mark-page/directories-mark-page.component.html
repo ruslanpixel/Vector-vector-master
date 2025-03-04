@@ -1,0 +1,19 @@
+<mat-tab-group animationDuration="0ms">
+  <mat-tab label="Чеклист" *appPermissionAccess="['MarkCheckLists.Read']">
+    <mat-card>
+      <app-checklist></app-checklist>
+    </mat-card>
+  </mat-tab>
+
+  <mat-tab label="Задачи" *appPermissionAccess="['MarkTemplateTasks.Read']">
+    <app-tasks></app-tasks>
+  </mat-tab>
+
+  <mat-tab label="Подразделения" *appPermissionAccess="['MarkTeams.Read']">
+    <app-directories-teams-list></app-directories-teams-list>
+  </mat-tab>
+
+  <mat-tab label="Параметры" *appPermissionAccess="['MarkParameters.Read']">
+    <app-mark-parameters></app-mark-parameters>
+  </mat-tab>
+</mat-tab-group>

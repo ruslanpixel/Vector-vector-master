@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>netcoreapp2.2</TargetFramework>
+    <LangVersion>7.1</LangVersion>
+    <RestoreAdditionalProjectSources>
+      https://api.nuget.org/v3/index.json;
+      $(MSBuildThisFileDirectory)/../../../packages/nuget
+    </RestoreAdditionalProjectSources>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+    <CodeAnalysisRuleSet />
+    <DebugSymbols>false</DebugSymbols>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AutoMapper.Extensions.Microsoft.DependencyInjection" Version="6.1.1" />
+    <PackageReference Include="MeisterSoft.Common.Transactions" Version="1.0.0-alpha.6bd4468" />
+    <PackageReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="2.2.4" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="2.2.4" />
+    <PackageReference Include="Serilog.AspNetCore" Version="3.2.0" />
+    <PackageReference Include="Serilog.Sinks.Console" Version="3.1.1" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Api.Analyzers" Version="2.2.6" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\MeisterSoft.Common\MeisterSoft.Common.csproj" />
+    <ProjectReference Include="..\MeisterSoft.Vector.Application\MeisterSoft.Vector.Application.csproj" />
+    <ProjectReference Include="..\MeisterSoft.Vector.Infrastructure\MeisterSoft.Vector.Infrastructure.csproj" />
+    <ProjectReference Include="..\MeisterSoft.Vector.Shared\MeisterSoft.Vector.Shared.csproj" />
+    <ProjectReference Include="..\MeisterSoft.Vector.TemplateTasksFileParsing\MeisterSoft.Vector.TemplateTasksFileParsing.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="obfuscator.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+</Project>

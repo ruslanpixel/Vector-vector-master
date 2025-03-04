@@ -1,0 +1,26 @@
+@import 'functions';
+
+.team {
+  display: flex;
+  align-items: center;
+  padding: px(16) px(16) 0 px(24);
+
+  &__icon {
+    font-size: px(22);
+  }
+
+  &__info {
+    display: flex;
+    flex-direction: column;
+    padding-left: px(12);
+  }
+
+  .name {
+    font-size: px(18);
+    font-weight: 500;
+  }
+
+  .count {
+    font-size: px(12);
+  }
+}

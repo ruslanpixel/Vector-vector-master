@@ -1,0 +1,47 @@
+@import 'functions';
+
+:host {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  padding: calc(6px) calc(7px);
+}
+
+.droppable,
+.droppable-trigger {
+  width: 100%;
+}
+
+.value-container {
+  width: 100%;
+  height: px(38);
+  background-color: color(white);
+  border-radius: px(16);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: color(text);
+  font-size: px(14);
+  box-sizing: border-box;
+
+  &.has-planned-time {
+    background-color: color(service-task);
+    color: color(white);
+  }
+
+  &.is-day-off {
+    opacity: 0.75;
+  }
+}
+
+.value-container {
+  &:hover,
+  &.is-selected {
+    background-color: color(active) !important;
+    color: color(white) !important;
+    cursor: pointer;
+  }
+}

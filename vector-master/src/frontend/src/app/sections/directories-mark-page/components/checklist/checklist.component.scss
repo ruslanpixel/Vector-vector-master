@@ -1,0 +1,63 @@
+:host,
+.grid-container,
+ag-grid-angular {
+  width: 100%;
+  height: 100%;
+  display: block;
+  box-sizing: border-box;
+}
+
+ag-grid-angular {
+  overflow: hidden;
+}
+
+:host {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: stretch;
+}
+
+.buttons {
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 16px;
+
+  button {
+    margin-right: 8px;
+  }
+
+  .add-button {
+    margin-left: auto;
+    margin-right: 0;
+  }
+}
+
+.grid-container {
+  position: relative;
+
+  &.is-loading {
+    position: static;
+  }
+}
+
+app-empty {
+  background: #fff;
+  border-radius: 4px;
+
+  &.editing-mode {
+    top: auto;
+    bottom: 0;
+    height: calc(100% - 40px); // 40px - Height of table header
+  }
+}
+
+app-fixed-add-button {
+  z-index: 101;
+}
+
+::ng-deep {
+  .ag-cell-wrapper {
+    width: 100%;
+  }
+}

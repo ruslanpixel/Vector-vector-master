@@ -1,0 +1,20 @@
+:host {
+  width: 100%;
+}
+
+.content {
+  flex: 1;
+  border-top: 1px solid lightgrey;
+  padding: 0 16px 16px 16px;
+}
+
+canvas {
+  width: 70%;
+  height: 250px;
+}
+
+.graph-header {
+  font-size: 20px;
+  font-weight: 500;
+  padding: 16px 0 8px 0;
+}

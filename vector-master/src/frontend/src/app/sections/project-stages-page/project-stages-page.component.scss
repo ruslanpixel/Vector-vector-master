@@ -1,0 +1,71 @@
+:host {
+  display: flex;
+  flex-flow: row nowrap;
+  height: 100%;
+}
+
+aside {
+  display: flex;
+  flex-flow: column nowrap;
+  box-sizing: border-box;
+  position: relative;
+  min-width: 520px;
+  max-width: 50%;
+  height: 100%;
+  background: white;
+  z-index: 120;
+  box-shadow: 0 2px 4px -1px rgba(0, 0, 0, 0.2), 0px 4px 5px 0px rgba(0, 0, 0, 0.14),
+    0px 1px 10px 0px rgba(0, 0, 0, 0.12);
+
+  header {
+    z-index: 100;
+    border-bottom: 1px solid lightgray;
+  }
+
+  app-stage-element {
+    flex: 1;
+  }
+
+  .resize-handle {
+    position: absolute;
+    right: -4px;
+    width: 8px;
+    height: 100%;
+    cursor: col-resize;
+    z-index: 999;
+  }
+
+  .search {
+    padding: 16px 16px 0 16px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .buttons {
+    display: grid;
+    grid-gap: 8px;
+    grid-template-columns: repeat(2, 1fr);
+    padding: 0 16px 16px 16px;
+  }
+}
+
+main {
+  flex: 1;
+  display: flex;
+  flex-flow: column nowrap;
+  min-width: 1px;
+
+  app-stage-editor {
+    flex: 1;
+  }
+}
+
+.page-container {
+  position: relative;
+  display: flex;
+  flex-flow: column;
+  padding: 16px;
+  overflow: auto;
+  box-sizing: border-box;
+  height: 100%;
+}

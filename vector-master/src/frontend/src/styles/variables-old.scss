@@ -1,0 +1,44 @@
+$color_error: #f44336;
+$color_warning: #ff8f00;
+$color_success: #7cb342;
+$color_info: #1e88e5;
+$color_subtitle: #9e9e9e;
+$color_button-disabled: rgba(0, 0, 0, 0.26);
+$color_off-day: #f44336;
+$color_short-day: #388e3c;
+$color_black: #212121;
+$color_grey-light: #eeeeee;
+$color_grey-light-2: #dcdcdc;
+$color_userpic-default-background: #9e9e9e;
+$color_message-cloud-background: $color_grey-light;
+$color_message-mine-cloud-background: #ffebee;
+$color_tile-highlighted: #ffebee;
+
+$width_timesheet-sidebar: 30%;
+$width_block-cell: 64px;
+$width_block-cell-wrapper: 100px;
+
+$height_header: 64px;
+$height_header-small: 56px;
+$height_block-cell: 64px;
+$height_block-cell-wrapper: 100px;
+$height_timesheet-project-section-title: 2rem;
+$height_timesheet-stage-section-title: 1.5rem;
+
+$min-width_timesheet-sidebar: 280px;
+
+$max-width_header-small: 599px;
+$max-width_timesheet-sidebar: 400px;
+
+$font-size_cell-title: 1.5rem;
+$font-size_cell-subtitle: 0.7rem;
+
+$padding_timesheet-project-section: $height_timesheet-project-section-title;
+$padding_timesheet-stage-section: $height_timesheet-stage-section-title;
+
+$skeleton_gradient: linear-gradient(
+  90deg,
+  rgba(207, 216, 220, 0.2),
+  rgba(207, 216, 220, 0.4),
+  rgba(207, 216, 220, 0.2)
+);

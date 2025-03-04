@@ -1,0 +1,3 @@
+<button *ngIf="rowData.type === 'mark' && value !== null" class="expand-button" mat-icon-button (click)="expandRow()">
+  <mat-icon>{{ value ? 'expand_less' : 'expand_more' }}</mat-icon>
+</button>

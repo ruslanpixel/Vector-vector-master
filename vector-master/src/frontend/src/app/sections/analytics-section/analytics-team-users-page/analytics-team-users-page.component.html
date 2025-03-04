@@ -1,0 +1,9 @@
+<app-analytics-team-users-graph></app-analytics-team-users-graph>
+<div class="content">
+  <app-analytics-team-users-table></app-analytics-team-users-table>
+  <app-excel-report-button
+    appDownloadReport
+    [downloadReportService]="analyticsTeamUsersExcelReportService"
+    class="excel-report-button"
+  ></app-excel-report-button>
+</div>

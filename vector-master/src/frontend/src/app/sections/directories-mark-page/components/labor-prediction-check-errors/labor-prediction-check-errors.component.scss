@@ -1,0 +1,9 @@
+.more-info {
+  text-decoration: underline;
+  opacity: 0.8;
+  cursor: pointer;
+
+  &:hover {
+    opacity: 1;
+  }
+}

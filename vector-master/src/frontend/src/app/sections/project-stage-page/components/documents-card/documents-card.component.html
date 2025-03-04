@@ -1,0 +1,25 @@
+<mat-card>
+  <mat-card-title>Документы</mat-card-title>
+  <mat-card-content class="fixed-card-container">
+    <app-loader *ngIf="isLoading$ | async"></app-loader>
+    <app-empty *ngIf="isEmpty$ | async" label="Документы отсутствуют"></app-empty>
+
+    <div class="document-list">
+      <ng-container *ngFor="let document of documents$ | async">
+        <app-document-info-row [document]="document"></app-document-info-row>
+      </ng-container>
+    </div>
+  </mat-card-content>
+
+  <mat-card-actions>
+    <button
+      *appPermissionAccess="['StageDocuments.Edit']"
+      mat-button
+      color="primary"
+      [disabled]="isLoading$ | async"
+      (click)="openAttachDocumentsDialog()"
+    >
+      Добавить
+    </button>
+  </mat-card-actions>
+</mat-card>

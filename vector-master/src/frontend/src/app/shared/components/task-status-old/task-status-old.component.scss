@@ -1,0 +1,35 @@
+.status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: fit-content;
+}
+
+.status-badge {
+  padding: 4px 8px;
+  border-radius: 4px;
+  background-color: #000;
+  font-size: 12px;
+  color: #fff;
+  white-space: nowrap;
+
+  &.New {
+    background-color: #757575;
+  }
+
+  &.InProgress {
+    background-color: #388e3c;
+  }
+
+  &.Paused {
+    background-color: #b71c1c;
+  }
+
+  &.InReview {
+    background-color: #6a1b9a;
+  }
+
+  &.Decline {
+    background-color: #0288d1;
+  }
+}

@@ -1,0 +1,20 @@
+<mat-list-item>
+  <div mat-list-icon [ngSwitch]="item.uploadingState">
+    <mat-icon mat-list-icon *ngSwitchCase="uploadState.Finished">attachment</mat-icon>
+    <mat-icon mat-list-icon *ngSwitchCase="uploadState.Failed">error_outline</mat-icon>
+    <mat-progress-spinner
+      *ngSwitchCase="uploadState.NotStarted || uploadState.Started"
+      [diameter]="30"
+      color="primary"
+      mode="indeterminate"
+    >
+    </mat-progress-spinner>
+  </div>
+
+  <h4 mat-line>{{ item.name }}</h4>
+  <p mat-line>{{ item.size | byte }}</p>
+
+  <div>
+    <mat-icon mat-list-icon class="abort-button" (click)="removed.emit()">clear</mat-icon>
+  </div>
+</mat-list-item>

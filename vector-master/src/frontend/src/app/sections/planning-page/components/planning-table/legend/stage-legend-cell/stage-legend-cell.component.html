@@ -1,0 +1,18 @@
+<ng-container *ngIf="row$ | async as row">
+  <pupa-icon-button
+    [disabled]="row.children.length === 0"
+    color="light"
+    class="expand-button"
+    (onclick)="expansionToggle()"
+  >
+    <ion-icon
+      [name]="row.children.length > 0 && row.expanded ? 'chevron-down-outline' : 'chevron-forward-outline'"
+    ></ion-icon>
+  </pupa-icon-button>
+
+  <div class="stage-name" appTextOverflow>
+    {{ row.data.stageName }}
+  </div>
+
+  <app-duration class="stage-duration" [duration]="row.data.duration"></app-duration>
+</ng-container>

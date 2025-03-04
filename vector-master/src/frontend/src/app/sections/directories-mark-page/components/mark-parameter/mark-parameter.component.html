@@ -1,0 +1,159 @@
+<pupa-tile>
+  <div class="mark-parameter-container">
+    <div class="mark-parameter">
+      <div class="mark-parameter-name" *ngIf="!isExpanded" (click)="toggleExpansion()">
+        {{ parameter.name }}
+      </div>
+
+      <div class="mark-parameter-form" *ngIf="isExpanded" [formGroup]="form">
+        <div class="form-control">
+          <div class="form-control-label">Название</div>
+          <ng-container [ngSwitch]="isEditable$ | async">
+            <pupa-input
+              [id]="getParameterInputId('name')"
+              *ngSwitchCase="true"
+              formControlName="name"
+              class="name-control"
+              placeholder="Название"
+            ></pupa-input>
+            <div *ngSwitchCase="false" class="fake-input">
+              {{ form.get('name').value }}
+            </div>
+          </ng-container>
+        </div>
+
+        <div class="form-control">
+          <div class="form-control-label">Описание</div>
+          <ng-container [ngSwitch]="isEditable$ | async">
+            <pupa-textarea
+              [id]="getParameterInputId('description')"
+              *ngSwitchCase="true"
+              formControlName="description"
+              class="description-control"
+              placeholder="Описание"
+              resize="vertical"
+            ></pupa-textarea>
+            <div *ngSwitchCase="false" class="fake-input">
+              {{ form.get('description').value }}
+            </div>
+          </ng-container>
+        </div>
+
+        <div class="form-control-group">
+          <div class="form-control">
+            <div class="form-control-label">Тип</div>
+            <ng-container [ngSwitch]="isEditable$ | async">
+              <pupa-select
+                [id]="getParameterInputId('type')"
+                *ngSwitchCase="true"
+                formControlName="type"
+                [items]="typeOptions"
+                [hasBackdrop]="true"
+              ></pupa-select>
+              <div *ngSwitchCase="false" class="fake-input">
+                {{ getTypeCaptionByData(form.get('type').value) }}
+              </div>
+            </ng-container>
+          </div>
+          <div class="form-control">
+            <div class="form-control-label">Единица измерения</div>
+            <ng-container [ngSwitch]="isEditable$ | async">
+              <pupa-input
+                [id]="getParameterInputId('unit')"
+                *ngSwitchCase="true"
+                formControlName="unit"
+                placeholder="Единица измерения"
+              ></pupa-input>
+              <div *ngSwitchCase="false" class="fake-input">
+                {{ form.get('unit').value }}
+              </div>
+            </ng-container>
+          </div>
+          <div class="form-control">
+            <div class="form-control-label">Имя переменной ({{ form.get('variableName').value.length }}/5)</div>
+            <ng-container [ngSwitch]="isEditable$ | async">
+              <pupa-input
+                [id]="getParameterInputId('variableName')"
+                *ngSwitchCase="true"
+                formControlName="variableName"
+                placeholder="Имя переменной"
+              ></pupa-input>
+              <div *ngSwitchCase="false" class="fake-input">
+                {{ form.get('variableName').value }}
+              </div>
+            </ng-container>
+          </div>
+        </div>
+
+        <div class="form-avalilable-values" *ngIf="currentType === types.Dictionary">
+          <div
+            class="form-avalilable-value"
+            *ngFor="let formGroup of availableValuesFormArray.controls; let i = index"
+            [formGroup]="formGroup"
+          >
+            <ng-container [ngSwitch]="isEditable$ | async">
+              <ng-container *ngSwitchCase="true">
+                <pupa-input
+                  [id]="getParameterInputId('available-value-key-' + i)"
+                  formControlName="key"
+                  placeholder="Наименование"
+                ></pupa-input>
+                <pupa-input
+                  [id]="getParameterInputId('available-value-value-' + i)"
+                  formControlName="value"
+                  type="number"
+                  placeholder="Значение"
+                ></pupa-input>
+                <pupa-icon-button class="add-available-value-button" (click)="removeAvailableValue(i)">
+                  <ion-icon name="close-circle"></ion-icon>
+                </pupa-icon-button>
+              </ng-container>
+
+              <ng-container *ngSwitchCase="false">
+                <div class="fake-input">
+                  {{ formGroup.get('key').value }}
+                </div>
+                <div class="fake-input">
+                  {{ formGroup.get('value').value }}
+                </div>
+              </ng-container>
+            </ng-container>
+          </div>
+
+          <pupa-button
+            *ngIf="isEditable$ | async"
+            size="small"
+            [icon]="{ name: 'add-circle', position: 'left' }"
+            (click)="addAvailableValue()"
+          >
+            Добавить вариант
+          </pupa-button>
+        </div>
+
+        <div class="parameter-actions" *ngIf="isEditable$ | async">
+          <ng-container [ngSwitch]="hasFakeId">
+            <pupa-button class="action-button" *ngSwitchCase="true" color="negative" size="small" (click)="remove()">
+              Отмена
+            </pupa-button>
+            <pupa-button class="action-button" *ngSwitchCase="false" color="negative" size="small" (click)="remove()">
+              Удалить
+            </pupa-button>
+          </ng-container>
+          <pupa-button [disabled]="form.invalid" class="action-button" size="small" (onclick)="save()">
+            Сохранить
+          </pupa-button>
+        </div>
+      </div>
+    </div>
+
+    <pupa-switcher
+      [disabled]="hasFakeId || !(isEditable$ | async)"
+      [value]="parameter.isEnabled"
+      (change)="setEnabled($event)"
+      class="switcher"
+    ></pupa-switcher>
+    <pupa-icon-button color="dark" class="expansion-button" (click)="toggleExpansion()">
+      <ion-icon [name]="isExpanded ? 'close' : 'pencil'"></ion-icon>
+    </pupa-icon-button>
+  </div>
+</pupa-tile>

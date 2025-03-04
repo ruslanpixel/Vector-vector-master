@@ -1,0 +1,4 @@
+<ng-container [ngSwitch]="rowData.type === 'mark'">
+  <app-task-status *ngSwitchCase="false" [status]="value" [isExpanded]="true"></app-task-status>
+  <app-stage-mark-status *ngSwitchCase="true" [status]="value" [isExpanded]="true"></app-stage-mark-status>
+</ng-container>

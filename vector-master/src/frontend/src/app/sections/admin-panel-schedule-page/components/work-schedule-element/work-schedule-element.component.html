@@ -1,0 +1,17 @@
+<button *ngIf="date" class="mat-button">
+  <div
+    class="calendar-date"
+    [class.short-day]="specialDate?.shortDayHours"
+    [class.weekend]="specialDate ? specialDate.isWeekend : isWeekend"
+    [class.holiday]="specialDate ? specialDate.isHoliday : false"
+  >
+    <div class="calendar-date__day">
+      {{ date | date: 'd' }}
+    </div>
+    <div class="calendar-date__month">
+      {{ date | date: 'MMMM' }}
+    </div>
+  </div>
+  <div class="mat-button-ripple mat-ripple" matripple></div>
+  <div class="mat-button-focus-overlay"></div>
+</button>

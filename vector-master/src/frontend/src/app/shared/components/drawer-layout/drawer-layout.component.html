@@ -1,0 +1,9 @@
+<div class="drawer-header">
+  <div class="drawer-title">{{ drawerTitle }}</div>
+  <pupa-icon-button size="medium" class="close-button" (click)="close()"
+    ><ion-icon name="close"></ion-icon
+  ></pupa-icon-button>
+</div>
+<div class="drawer-content" [style.padding.px]="contentPaddingPx">
+  <ng-content></ng-content>
+</div>

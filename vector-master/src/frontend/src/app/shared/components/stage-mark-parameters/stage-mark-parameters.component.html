@@ -1,0 +1,27 @@
+<ng-container *ngIf="markParameters && markParameters.length > 0">
+  <form class="parameters" [formGroup]="stageMarkParametersGroup">
+    <div class="parameter" [class.disabled]="!parameter.isEnabled" *ngFor="let parameter of markParameters">
+      <div class="parameter__label">
+        Название: <span class="parameter__context">{{ parameter.name }}</span>
+      </div>
+      <div class="parameter__label">
+        Описание: <span class="parameter__context">{{ parameter.description }}</span>
+      </div>
+
+      <ng-container [ngSwitch]="parameter.type === 'Number'">
+        <div class="input-box" *ngSwitchCase="true">
+          <pupa-input class="input" [formControlName]="parameter.id" type="number" [id]="parameter.id"></pupa-input>
+          <span class="parameter__context">{{ parameter.unit }}</span>
+        </div>
+        <div class="input-box" *ngSwitchCase="false">
+          <pupa-select
+            class="input"
+            [formControlName]="parameter.id"
+            [items]="optionsMap.get(parameter.id)"
+          ></pupa-select>
+          <span class="parameter__context">{{ parameter.unit }}</span>
+        </div>
+      </ng-container>
+    </div>
+  </form>
+</ng-container>

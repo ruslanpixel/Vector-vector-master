@@ -1,0 +1,27 @@
+<app-loader *ngIf="isLoading && !isNotTeam"></app-loader>
+
+<mat-toolbar>
+  <button
+    mat-icon-button
+    *appPermissionAccess="['Teams.Edit']"
+    color="primary"
+    (click)="openAddEmployeeDialog()"
+    [disabled]="isNotTeam"
+  >
+    <mat-icon mat-list-icon>edit</mat-icon>
+    Изменение состава
+  </button>
+</mat-toolbar>
+
+<mat-action-list class="employees-list">
+  <h2 mat-subheader *ngIf="isNotTeam">Выберите подразделение из списка, или создайте его</h2>
+
+  <mat-list-item *ngFor="let user of employees" [class.disabled]="user.roles.length === 0">
+    <h4 mat-line="">
+      {{ getUserTextRepresentation(user) }}
+    </h4>
+    <p mat-line>{{ user.roles | rolesList }}</p>
+    <p mat-line>{{ user.email }}</p>
+    <app-user-roles-indicator [hasRoles]="user.roles.length > 0"></app-user-roles-indicator>
+  </mat-list-item>
+</mat-action-list>

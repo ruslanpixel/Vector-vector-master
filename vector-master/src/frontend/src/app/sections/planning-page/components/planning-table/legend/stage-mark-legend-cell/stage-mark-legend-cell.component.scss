@@ -1,0 +1,58 @@
+@import 'functions';
+
+:host {
+  display: block;
+  box-sizing: border-box;
+  padding: px(4) px(9) px(4) px(18);
+}
+
+.card {
+  width: 100%;
+  padding: px(14) px(8) px(14) px(9);
+  box-sizing: border-box;
+  background-color: color(white);
+  border-radius: px(8);
+  display: flex;
+  align-items: center;
+  transition: variable(transition-duration_common);
+
+  &.clickable {
+    cursor: pointer;
+  }
+
+  &:hover {
+    box-shadow: 0 px(4) px(12) rgba(0, 0, 0, 0.1);
+  }
+}
+
+.expand-button {
+  margin-right: px(8);
+  flex-shrink: 0;
+}
+
+.stage-mark-name {
+  color: color(text);
+  font-size: px(16);
+  width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.stage-mark-info {
+  margin: 0 0 0 auto;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.add-task-button {
+  position: absolute;
+  right: px(17);
+  z-index: 2;
+  display: none;
+}
+
+.status {
+  padding-right: px(4);
+}

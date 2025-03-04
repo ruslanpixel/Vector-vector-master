@@ -1,0 +1,114 @@
+<a class="project-card-container" [routerLink]="'/projects/' + project.id">
+  <mat-card>
+    <mat-card-content>
+      <div class="mat-title">
+        <div class="title">
+          <app-search-result-highlighter
+            [value]="project.name"
+            [filter]="searchValue$ | async"
+            appTextOverflow
+            linesCount="2"
+          >
+          </app-search-result-highlighter>
+          <mat-icon
+            class="edit-button"
+            *appPermissionAccess="['Projects.Edit']"
+            (click)="edit.emit(); $event.preventDefault(); $event.stopPropagation()"
+          >
+            edit
+          </mat-icon>
+        </div>
+      </div>
+      <div class="content">
+        <app-image-container
+          [imageUrl]="project.imageUrl"
+          [hasImage]="project.hasImage"
+          [editorPermissions]="['Projects.Edit']"
+          (editImage)="editImage.emit()"
+          (deleteImage)="deleteImage.emit()"
+        ></app-image-container>
+        <div class="info-container">
+          <table class="table-info">
+            <tr class="contract-number">
+              <td class="cell-title">Номер договора</td>
+              <td class="cell-value">
+                <div class="ellipsis-overflow">
+                  <app-search-result-highlighter
+                    [value]="project.contractNumber"
+                    [filter]="searchValue$ | async"
+                    appTextOverflow
+                  >
+                  </app-search-result-highlighter>
+                </div>
+              </td>
+            </tr>
+
+            <tr>
+              <td class="cell-title">Заказчик</td>
+              <td class="cell-value">
+                <div class="ellipsis-overflow">
+                  <app-search-result-highlighter [value]="customer" [filter]="searchValue$ | async" appTextOverflow>
+                  </app-search-result-highlighter>
+                </div>
+              </td>
+            </tr>
+          </table>
+
+          <table class="table-info">
+            <tr>
+              <td class="cell-title">Начало</td>
+              <td class="cell-value">
+                <ng-container>
+                  <app-search-result-highlighter
+                    [value]="project.dateRange?.start | formattedDate"
+                    [filter]="searchValue$ | async"
+                  >
+                  </app-search-result-highlighter>
+                </ng-container>
+              </td>
+            </tr>
+
+            <tr>
+              <td class="cell-title">Окончание</td>
+              <td class="cell-value">
+                <app-search-result-highlighter
+                  [value]="project.dateRange?.end | formattedDate"
+                  [filter]="searchValue$ | async"
+                >
+                </app-search-result-highlighter>
+              </td>
+            </tr>
+          </table>
+
+          <table class="table-info">
+            <tr>
+              <td class="cell-title">Создан:</td>
+              <td class="cell-value">
+                <app-search-result-highlighter
+                  [value]="project.createdDate ? (project.createdDate | formattedDate) : ''"
+                  [filter]="searchValue$ | async"
+                >
+                </app-search-result-highlighter>
+              </td>
+            </tr>
+
+            <tr>
+              <td class="cell-title">Кем создан:</td>
+              <td class="cell-value">
+                <app-search-result-highlighter [value]="createdBy" [filter]="searchValue$ | async" appTextOverflow>
+                </app-search-result-highlighter>
+              </td>
+            </tr>
+
+            <tr>
+              <td class="cell-title">ГИП:</td>
+              <td class="cell-value" appTextOverflow>
+                {{ project.projectManagerId | userAsync }}
+              </td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</a>

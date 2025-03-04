@@ -1,0 +1,169 @@
+version: "3.4"
+
+x-logging: &default-logging
+  driver: "json-file"
+  options:
+    max-size: "500m"
+    max-file: "2"
+
+x-network: &default-network
+  vector_network:
+
+x-restart: &default-restart unless-stopped
+
+x-default-function: &default-function
+  logging: *default-logging
+  networks: *default-network
+  restart: *default-restart
+
+services:
+  frontend:
+    image: "${DOCKER_REGISTRY}/frontend:${CONTAINER_VERSION}"
+    <<: *default-function
+    depends_on:
+      - webapi
+
+  webapi:
+    image: "${DOCKER_REGISTRY}/webapi:${CONTAINER_VERSION}"
+    <<: *default-function
+    depends_on:
+      - the1cwebapi
+      - api.db
+      - auth
+      - images-api
+    environment:
+      IMAGES_HOST: "http://images-api:80"
+      API_MINIO_BUCKET_NAME: "files"
+      API_MINIO_URL: "http://api-minio:9000"
+      API_MINIO_ACCESS_KEY: "apiAccessKey"
+      API_MINIO_SECRET_KEY: "apiSecretKey"
+      DB_CONNECTION_STRING: "${DB_CONNECTION_STRING}"
+      LICENSING_SERVER_URL: "${LICENSING_SERVER_URL}"
+      AUTH_URL: "${AUTH_URL}"
+    privileged: true
+
+  api.db:
+    image: postgres:10
+    <<: *default-function
+    environment:
+      POSTGRES_DB: vectordb
+      POSTGRES_USER: zeus
+      POSTGRES_PASSWORD: Zaq123456
+    volumes:
+      - db-volume:/var/lib/postgresql/data
+
+  authdb:
+    image: postgres:10
+    <<: *default-function
+    environment:
+      POSTGRES_DB: authdb
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+    volumes:
+      - authdb-volume:/var/lib/postgresql/data
+
+  auth:
+    image: "docker.meistersoft.ru/auth/authwebapi:feature-permission-with-role-entityid-to-vector-release-1.0.1.d36daf8"
+    <<: *default-function
+    depends_on:
+      - authdb
+      - ldapwebapi
+      - auth-cache
+    environment:
+      CAN_EDIT_SYSTEM_ROLES: "true"
+      JWT_JUST_SYSTEM_ROLES: "false"
+      ASPNETCORE_ENVIRONMENT: DevServer
+      ASPNETCORE_ACCESS_TOKEN_EXPIRATION_MINUTES: "${ASPNETCORE_ACCESS_TOKEN_EXPIRATION_MINUTES}"
+      ASPNETCORE_REFRESH_TOKEN_EXPIRATION_MINUTES: "${ASPNETCORE_REFRESH_TOKEN_EXPIRATION_MINUTES}"
+      AUTH_CONNECTION_STRING: "${AUTH_CONNECTION_STRING}"
+
+  ldapwebapi:
+    image: "docker.meistersoft.ru/ldap/ldapwebapi:master-1.0.0.f81c5e0"
+    <<: *default-function
+    depends_on:
+      - auth-cache
+
+  auth-cache:
+    image: redis
+    <<: *default-function
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - auth-cache-volume:/data
+
+  the1cwebapi:
+    image: "${DOCKER_REGISTRY}/the1cwebapi:${CONTAINER_VERSION}"
+    environment:
+      DB_CONNECTION_STRING: "${DB_CONNECTION_STRING}"
+      LICENSING_SERVER_URL: "${LICENSING_SERVER_URL}"
+      AUTH_URL: "${AUTH_URL}"
+    <<: *default-function
+    depends_on:
+      - api.db
+
+  images-api:
+    image: docker.meistersoft.ru/common/imageservice:master-1.0.0-233446e
+    <<: *default-function
+    depends_on:
+      - images-minio
+      - images-db
+    environment:
+      IMAGES_DB_CONNECTION_STRING: "Host=images-db;Port=5432;Database=imagesdb;Username=postgres;Password=password"
+      IMAGES_MINIO_URL: "http://images-minio:9000"
+      IMAGES_MINIO_ACCESS_KEY: "imagesAccessKey"
+      IMAGES_MINIO_SECRET_KEY: "imagesSecretKey"
+
+  images-minio:
+    image: minio/minio
+    <<: *default-function
+    environment:
+      MINIO_ACCESS_KEY: "imagesAccessKey"
+      MINIO_SECRET_KEY: "imagesSecretKey"
+    command: server /data
+    volumes:
+      - images-minio-export-volume:/export
+      - images-minio-data-volume:/data
+
+  images-db:
+    image: postgres:10
+    <<: *default-function
+    environment:
+      POSTGRES_DB: imagesdb
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+    volumes:
+      - images-db-volume:/var/lib/postgresql/data
+
+  api-minio:
+    image: minio/minio
+    <<: *default-function
+    environment:
+      MINIO_ACCESS_KEY: "apiAccessKey"
+      MINIO_SECRET_KEY: "apiSecretKey"
+    command: server /data
+    volumes:
+      - api-minio-export-volume:/export
+      - api-minio-data-volume:/data
+
+  license-service:
+    image: docker.meistersoft.ru/license/licenseservicewebapi:1.0.0-0038eb0
+    <<: *default-function
+    environment:
+      ASPNETCORE_ENVIRONMENT: "${ASPNETCORE_ENVIRONMENT}"
+    volumes:
+      - license-volume:/var/meistersoft/licensing
+      - license-verification-volume:/var/meistersoft/verification
+
+networks:
+  vector_network:
+
+volumes:
+  auth-cache-volume:
+  authdb-volume:
+  db-volume:
+  images-minio-export-volume:
+  images-minio-data-volume:
+  images-db-volume:
+  api-minio-export-volume:
+  api-minio-data-volume:
+  license-volume:
+  license-verification-volume:

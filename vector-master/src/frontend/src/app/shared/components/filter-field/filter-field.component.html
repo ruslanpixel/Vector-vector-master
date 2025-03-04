@@ -1,0 +1,6 @@
+<mat-form-field floatLabel="never">
+  <input #input matInput [formControl]="formControl" autocomplete="off" placeholder="Поиск" />
+  <button mat-button *ngIf="input.value" matSuffix mat-icon-button [disabled]="disabled" (click)="resetFilter()">
+    <mat-icon>close</mat-icon>
+  </button>
+</mat-form-field>

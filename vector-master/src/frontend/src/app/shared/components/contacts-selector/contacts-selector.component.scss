@@ -1,0 +1,23 @@
+:host {
+  display: block;
+  position: relative;
+}
+
+mat-form-field {
+  width: 100%;
+
+  .hidden {
+    display: none;
+  }
+}
+
+app-contacts-add-form {
+  margin-bottom: 16px;
+}
+
+app-contact-tooltip {
+  position: absolute;
+  top: -195px;
+  left: 0;
+  width: 400px;
+}

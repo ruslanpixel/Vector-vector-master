@@ -1,0 +1,81 @@
+@import 'functions';
+
+:host {
+  display: block;
+}
+
+.card {
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+
+  display: flex;
+  flex-flow: column;
+
+  min-height: px(1);
+  min-width: px(1);
+
+  &__title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    &-icon {
+      cursor: pointer;
+    }
+  }
+
+  .card-content {
+    position: relative;
+    min-height: px(1);
+    display: flex;
+    flex: 1;
+    overflow: auto;
+    flex-flow: column;
+
+    .empty {
+      font-size: px(16) !important;
+    }
+
+    .team {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: stretch;
+      margin-bottom: px(16);
+
+      .left {
+        display: flex;
+        flex-flow: row nowrap;
+        align-items: center;
+        width: 100%;
+        overflow: hidden;
+        padding-right: px(8);
+        cursor: pointer;
+      }
+    }
+
+    .icon {
+      margin-right: px(6);
+    }
+
+    .name,
+    .marks {
+      font-size: px(16);
+      word-break: break-all;
+    }
+
+    .marks {
+      font-weight: 600;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+
+      .mark {
+        white-space: nowrap;
+        cursor: pointer;
+      }
+    }
+  }
+}

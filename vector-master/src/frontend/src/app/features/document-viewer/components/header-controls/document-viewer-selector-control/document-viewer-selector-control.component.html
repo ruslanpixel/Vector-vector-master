@@ -1,0 +1,6 @@
+<pupa-select
+  [items]="options || [{ caption: 'выберите чертеж', data: null }]"
+  [value]="currentId$ | async"
+  (input)="onFileInput($event)"
+  class="document-select"
+></pupa-select>

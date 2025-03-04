@@ -1,0 +1,40 @@
+@import 'functions';
+
+.form {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-control-group {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: 1fr;
+  grid-gap: px(8);
+  flex-shrink: 0;
+}
+
+.form-control {
+  display: block;
+  margin-bottom: px(10);
+  flex-shrink: 0;
+
+  &__title {
+    opacity: 0.8;
+    font-size: px(14);
+    margin-bottom: px(4);
+    flex-shrink: 0;
+  }
+}
+
+.permissions {
+  height: 100%;
+  overflow: auto;
+}
+
+.save-button {
+  position: fixed;
+  bottom: px(30);
+  right: px(60);
+}

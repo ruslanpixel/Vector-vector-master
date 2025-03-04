@@ -1,0 +1,23 @@
+@import 'functions';
+
+:host {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  padding: px(15);
+}
+
+.expand-button {
+  margin-right: px(6);
+}
+
+.stage-name {
+  font-size: px(16);
+  color: color(text);
+  width: 100%;
+  overflow: hidden;
+}
+
+.stage-duration {
+  flex-shrink: 0;
+}

@@ -1,0 +1,52 @@
+@import 'functions';
+
+.schedule-wrapper {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.schedule-wrapper__header {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  padding-bottom: px(20);
+  box-shadow: 0 px(2) px(15) 0 rgba(0, 0, 0, 0.2);
+}
+
+.schedule-wrapper__days {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.schedule-wrapper__item {
+  width: calc(100% / 7 - #{rems(1)});
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0.5rem;
+
+  &_header {
+    font-weight: bold;
+  }
+}
+
+.schedule-wrapper__alert {
+  width: calc(100% - #{rems(1)});
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: rems(0.5);
+}

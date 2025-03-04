@@ -1,0 +1,9 @@
+<ng-container *ngIf="isVisible$ | async">
+  <pupa-icon-button type="button" color="light" size="small-to-medium" (onclick)="zoomOut()" [repeatClick]="true">
+    <ion-icon class="zoom-button-icon" name="remove"></ion-icon>
+  </pupa-icon-button>
+  <div class="percantage-input"><input type="text" [formControl]="control" [maxlength]="3" />%</div>
+  <pupa-icon-button type="button" color="light" size="small-to-medium" (onclick)="zoomIn()" [repeatClick]="true">
+    <ion-icon class="zoom-button-icon" name="add"></ion-icon>
+  </pupa-icon-button>
+</ng-container>

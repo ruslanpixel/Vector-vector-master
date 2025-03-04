@@ -1,0 +1,19 @@
+<div class="image-container">
+  <img *ngIf="imageUrl; else emptyImage" [src]="imageUrl" />
+  <ng-template #emptyImage>
+    <div class="empty-image">
+      <mat-icon>insert_photo</mat-icon>
+    </div>
+  </ng-template>
+  <div class="image-actions" *appPermissionAccess="editorPermissions">
+    <mat-icon class="image-actions__icon" (click)="editImage.emit(); $event.preventDefault(); $event.stopPropagation()"
+      >add_photo_alternate</mat-icon
+    >
+    <mat-icon
+      class="image-actions__icon"
+      (click)="deleteImage.emit(); $event.preventDefault(); $event.stopPropagation()"
+      *ngIf="hasImage"
+      >delete</mat-icon
+    >
+  </div>
+</div>

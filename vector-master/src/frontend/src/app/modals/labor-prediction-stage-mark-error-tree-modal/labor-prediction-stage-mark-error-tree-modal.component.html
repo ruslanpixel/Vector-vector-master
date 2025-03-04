@@ -1,0 +1,23 @@
+<app-modal-layout modalTitle="Задания с ошибками в параметрах" (closeClick)="close()">
+  <div class="tree-container">
+    <app-tree class="tree" [data]="treeDataSource" [treeNodeTemplateRef]="treeNodeTemplateRef"></app-tree>
+  </div>
+</app-modal-layout>
+
+<ng-template #treeNodeTemplateRef let-treeNodeData let-node="node">
+  <ng-container [ngSwitch]="treeNodeData.type">
+    <ng-container *ngSwitchCase="'stageMark'">
+      <div
+        appTextOverflow
+        class="tree-node stage-mark"
+        [class.clickable]="canOpenStageMarkParameters$ | async"
+        (click)="openStageMarkDrawer(treeNodeData.data.stageMarkId)"
+      >
+        {{ node.name }}
+      </div>
+    </ng-container>
+    <ng-container *ngSwitchDefault>
+      <div appTextOverflow class="tree-node">{{ node.name }}</div>
+    </ng-container>
+  </ng-container>
+</ng-template>

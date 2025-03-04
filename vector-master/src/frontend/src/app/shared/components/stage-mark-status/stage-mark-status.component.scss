@@ -1,0 +1,99 @@
+@import 'functions';
+
+// @todo mixins
+:host {
+  display: flex;
+}
+
+.stage-mark-status {
+  position: relative;
+
+  .icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: px(24);
+    height: px(24);
+    border-radius: px(24 / 2);
+    color: color(white);
+    font-size: px(10);
+    position: relative;
+    z-index: 2;
+  }
+
+  .label {
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    right: 0;
+    font-size: px(11);
+    height: px(24);
+    border-radius: px(24 / 2);
+    padding-right: px(24);
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    width: px(24);
+    box-sizing: border-box;
+    transition: variable(transition-duration_common);
+    overflow: hidden;
+  }
+
+  &.New {
+    .icon {
+      background-color: color(task-status-color-new);
+    }
+
+    .label {
+      background-color: color(task-status-color-new);
+      color: color(task-status-color-new);
+    }
+  }
+
+  &.InProgress {
+    .icon {
+      background-color: color(task-status-color-in-progress);
+    }
+
+    .label {
+      background-color: color(task-status-color-in-progress);
+      color: color(task-status-color-in-progress);
+    }
+  }
+
+  &.Done {
+    .icon {
+      background-color: color(task-status-color-done);
+    }
+
+    .label {
+      background-color: color(task-status-color-done);
+      color: color(task-status-color-done);
+    }
+  }
+
+  &:hover {
+    .label {
+      width: auto;
+      padding-left: px(8);
+      color: color(white);
+    }
+  }
+}
+
+.stage-mark-status-expanded {
+  display: flex;
+  flex-wrap: nowrap;
+}
+
+.label-expanded {
+  position: relative !important;
+  width: auto !important;
+  padding-left: px(8);
+  color: color(white) !important;
+}
+
+.icon-expanded {
+  right: 0;
+  position: absolute !important;
+}

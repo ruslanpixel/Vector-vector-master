@@ -1,0 +1,134 @@
+<div
+  class="card"
+  [class.is-dragging]="isDragging$ | async"
+  [class.is-available-task-status-column]="isAvailableTaskStatusColumn$ | async"
+  [class.is-last-used]="(lastUsedUserTaskId$ | async) === task.userTaskId"
+  [class.is-flipped]="isFlipped$ | async"
+  (click)="cardClickHandler()"
+  [@flip]="flipTrigger$ | async"
+>
+  <ng-container *ngIf="(isFlipped$ | async) === false">
+    <div class="card-header">
+      <ng-container *ngIf="task.createdById | userDisplayDataAsync as createdBy">
+        <app-user-picture [user]="createdBy" [sizePx]="21" [matTooltip]="createdBy.displayName"></app-user-picture>
+      </ng-container>
+      <div class="card-header__icon-box">
+        <ng-container *ngIf="task.datesInDeclinedStatusCount > 0">
+          <div
+            class="card-header__icon declined-dates"
+            matTooltip="Количество отклоненных дней - {{ task.datesInDeclinedStatusCount }}"
+            (click)="
+              openTaskDetails(taskDetailTab.TaskDates, defaultDeclinedDatesFilterState); $event.stopPropagation()
+            "
+            *appPermissionAccess="['TaskDates.Read']"
+          >
+            <ion-icon name="alert"></ion-icon>
+          </div>
+        </ng-container>
+        <div *ngIf="task.isDetached" class="card-header__icon" matTooltip="Задача была переназначена">
+          <ion-icon name="repeat"></ion-icon>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="task-info">
+        <div class="task-info__top">
+          <ion-icon class="task-info__icon" name="briefcase"></ion-icon>
+          <div class="task-info__short-name" appTextOverflow>{{ task.projectShortName || '-' }}</div>
+        </div>
+        <div class="task-info__bottom">
+          <div class="task-info__stage" appTextOverflow>Этап: {{ task.stageNumber }}</div>
+          <div class="task-info__stage-mark" appTextOverflow>Марка: {{ task.markId | markTitleAsync }}</div>
+        </div>
+      </div>
+      <div class="task-name" appTextOverflow linesCount="3">
+        {{ task.name }}
+      </div>
+    </div>
+    <div class="card-footer" (click)="toggleFlip(); $event.stopPropagation()">
+      <div class="task-time-indicator">
+        <div class="task-time-indicator__total">
+          <div class="task-time-indicator__actual" [style.width.%]="timeIndicatorPercentage">
+            {{ task.totalActualMinutes | minutesToHours: 'units' }}
+            <div class="task-time-indicator__icon">
+              <ion-icon name="add-circle"></ion-icon>
+            </div>
+          </div>
+        </div>
+        <span class="task-time-indicator__total-planned">
+          {{ task.totalPlannedMinutes | minutesToHours: 'units' }}
+        </span>
+      </div>
+    </div>
+  </ng-container>
+  <ng-container *ngIf="(isFlipped$ | async) === true">
+    <ng-container *ngIf="flippedCardData$ | async as flippedCardData">
+      <div class="card-header card-header__back">
+        <div class="current-date">
+          <ion-icon class="current-date__icon" name="calendar"></ion-icon>
+          <div class="current-date__button previous-button" (click)="previousDay()">
+            <ion-icon name="chevron-back"></ion-icon>
+          </div>
+          <div class="current-date__date">
+            {{ selectedDate$ | async | date: 'dd MMM y' }}
+          </div>
+          <div class="current-date__button next-button" (click)="nextDay()">
+            <ion-icon name="chevron-forward"></ion-icon>
+          </div>
+        </div>
+        <div class="card-header__icon">
+          <pupa-icon-button color="dark" size="small" (click)="toggleFlip(); $event.stopPropagation()">
+            <ion-icon name="close"></ion-icon>
+          </pupa-icon-button>
+        </div>
+      </div>
+      <div class="card-body card-body__back">
+        <div class="loader" [class.is-visible]="isLoading$ | async">
+          <pupa-spinner [size]="'50px'"></pupa-spinner>
+        </div>
+        <div class="planned-time">Запланировано {{ flippedCardData.plannedMinutes | minutesToHours: 'units' }}</div>
+        <ng-container *appPermissionAccess="['TaskActualTime.EditOnlyMine']">
+          <div class="time-picker" *ngIf="isCanSubmitTime$ | async">
+            <div class="time-picker__title">К списанию</div>
+            <div class="time-picker__input-wrapper">
+              <pupa-droppable
+                class="droppable"
+                [hasBackdrop]="true"
+                [offsetYPx]="0"
+                verticalPosition="top"
+                horizontalPosition="start"
+                #droppable
+              >
+                <pupa-droppable-trigger class="value-container">
+                  <div class="time-picker__input">
+                    <ion-icon name="stopwatch-outline" class="time-picker__icon"></ion-icon>
+                    {{ flippedCardData.actualMinutes | minutesToHours: 'units' }}
+                  </div>
+                </pupa-droppable-trigger>
+                <pupa-droppable-native-content>
+                  <app-time-selector
+                    *ngIf="timeSelectorIsOpened$ | async"
+                    [formControl]="timeControl"
+                    [maxMinutes]="maxSelectorMinutes$ | async"
+                  ></app-time-selector>
+                </pupa-droppable-native-content>
+              </pupa-droppable>
+            </div>
+          </div>
+        </ng-container>
+      </div>
+      <div class="card-footer card-footer__back">
+        <div class="task-time-indicator">
+          <div class="task-time-indicator__total">
+            <div class="task-time-indicator__actual" [style.width.%]="timeIndicatorPercentage">
+              {{ task.totalActualMinutes | minutesToHours: 'units' }}
+            </div>
+          </div>
+          <span class="task-time-indicator__total-planned">
+            {{ task.totalPlannedMinutes | minutesToHours: 'units' }}
+          </span>
+        </div>
+      </div>
+    </ng-container>
+  </ng-container>
+</div>

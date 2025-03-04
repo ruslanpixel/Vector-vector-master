@@ -1,0 +1,123 @@
+.project-card-container {
+  text-decoration: none;
+}
+
+.project-card-header {
+  padding: 8px 20px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  color: rgba(0, 0, 0, 0.54);
+  background-color: rgba(0, 0, 0, 0.03);
+  white-space: nowrap;
+  font-weight: 400;
+}
+
+table {
+  margin-bottom: 10px;
+  width: 100%;
+  table-layout: fixed;
+}
+
+tr {
+  vertical-align: top;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.table-info {
+  border-spacing: 0;
+  width: 100%;
+}
+
+.multi-table {
+  width: 50%;
+}
+
+.cell-title {
+  max-width: 200px;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(0, 0, 0, 0.54);
+}
+
+.table-w-500 {
+  width: 500px;
+}
+
+mat-card {
+  cursor: pointer;
+}
+
+.title {
+  display: flex;
+  flex-flow: row nowrap;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.edit-button {
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.ellipsis-overflow {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.content {
+  display: flex;
+  justify-content: stretch;
+}
+
+.info-container {
+  width: 100%;
+}
+
+:host-context(.list) {
+  app-image-container {
+    display: none;
+  }
+
+  .info-container {
+    display: grid;
+    grid-template-columns: 1fr 0.25fr 0.5fr;
+  }
+
+  .table-info {
+    display: flex;
+    width: 100%;
+    overflow: hidden;
+
+    tr {
+      margin-right: 26px;
+      display: block;
+      overflow: hidden;
+      width: 100%;
+
+      &.contract-number {
+        width: 150px;
+      }
+    }
+
+    .cell-value {
+      display: block;
+      overflow: hidden;
+      word-break: break-all;
+    }
+  }
+}
+
+:host-context(.tiles) {
+  .title {
+    min-height: 64px;
+  }
+
+  mat-card {
+    height: 244px;
+  }
+}

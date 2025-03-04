@@ -1,0 +1,10 @@
+<nav mat-tab-nav-bar>
+  <ng-container *ngFor="let link of links">
+    <a mat-tab-link [routerLink]="link.path" routerLinkActive="active-link" *appPermissionAccess="link.permissions">
+      <mat-icon class="tab-icon">{{ link.icon }}</mat-icon> {{ link.label }}
+    </a>
+  </ng-container>
+</nav>
+<div class="container">
+  <router-outlet></router-outlet>
+</div>

@@ -1,0 +1,23 @@
+<div class="wrapper">
+  <div class="input-wrapper">
+    <input
+      class="date-picker"
+      matInput
+      [matDatepickerFilter]="filterDays"
+      [satDatepicker]="picker"
+      [formControl]="durationSelector"
+    />
+    <pupa-icon-button class="icon-button" color="'light'" (click)="picker.open()">
+      <ion-icon name="calendar-outline"></ion-icon>
+    </pupa-icon-button>
+    <sat-datepicker #picker [rangeMode]="true"></sat-datepicker>
+  </div>
+  <div class="error" *ngIf="showErrors">
+    <ng-container *ngIf="ngControl?.errors?.invalid || durationSelector.errors?.invalid">
+      Выбранный диапазон некорректен
+    </ng-container>
+    <ng-container *ngIf="ngControl?.errors?.outerLimitationsError">Выбранный диапазон шире допустимого</ng-container>
+    <ng-container *ngIf="ngControl?.errors?.innerLimitationsError">Выбранный диапазон уже допустимого</ng-container>
+    <ng-container *ngIf="durationSelector.errors?.maxValidDuration">Диапазон слишком широкий</ng-container>
+  </div>
+</div>

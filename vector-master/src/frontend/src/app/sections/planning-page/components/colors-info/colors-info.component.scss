@@ -1,0 +1,123 @@
+@import 'functions';
+
+.info {
+  position: relative;
+  cursor: pointer;
+
+  .icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: px(40);
+    height: px(40);
+    border-radius: px(40 / 2);
+    position: relative;
+    z-index: 2;
+    background-color: color(main);
+    color: color(white);
+    font-size: px(17);
+  }
+
+  .label {
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    right: 0;
+    height: px(40);
+    border-radius: px(40 / 2);
+    padding-right: px(40);
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    width: px(40);
+    box-sizing: border-box;
+    transition: variable(transition-duration_common);
+    overflow: hidden;
+    background-color: color(main);
+    color: color(white);
+
+    .color-item {
+      display: flex;
+      align-items: center;
+      margin-right: px(16);
+
+      .color-circle {
+        width: px(18);
+        height: px(18);
+        border-radius: 50%;
+        flex-shrink: 0;
+        margin-right: px(8);
+
+        &.service-tasks {
+          background-color: color(white);
+          border: px(2) solid color(service-task);
+        }
+
+        &.normal {
+          background-color: color(white);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+
+          &::before {
+            content: '';
+            display: block;
+            background-color: color(planning-cell-normal);
+            width: px(6);
+            height: px(6);
+            border-radius: 50%;
+          }
+        }
+
+        &.free {
+          background-color: color(white);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+
+          &::before {
+            content: '';
+            display: block;
+            background-color: color(planning-cell-free);
+            width: px(6);
+            height: px(6);
+            border-radius: 50%;
+          }
+        }
+
+        &.over {
+          background-color: color(planning-cell-over);
+        }
+
+        &.new {
+          background-color: color(planning-cell-day-new);
+        }
+
+        &.accepted {
+          background-color: color(planning-cell-day-accepted);
+        }
+
+        &.declined {
+          background-color: color(planning-cell-day-declined);
+        }
+
+        &.fixed {
+          background-color: color(planning-cell-day-fixed);
+        }
+      }
+
+      .color-label {
+        flex-shrink: 0;
+        font-size: px(14);
+      }
+    }
+  }
+
+  &.is-opened {
+    .label {
+      width: px(695);
+      padding-left: px(8);
+      color: color(white);
+    }
+  }
+}

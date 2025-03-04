@@ -1,0 +1,5 @@
+<div class="type">
+  <div *ngIf="type !== 'Soft'" class="type-badge" [ngClass]="type">
+    {{ 'DOCUMENT_RELATION_TYPE.' + type | formatTranslationKey | translate }}
+  </div>
+</div>

@@ -1,0 +1,36 @@
+<app-loader *ngIf="isLoading$ | async"></app-loader>
+<div class="filters">
+  <div class="filter-property">
+    <span class="filter-label">
+      Выбор исполнителя
+    </span>
+    <pupa-select
+      [formControl]="taskPerformersUserTaskId"
+      class="filter-select"
+      [items]="detachedPerformerItems$ | async"
+    ></pupa-select>
+  </div>
+</div>
+<div class="filters filters-group" [formGroup]="filterForm">
+  <div class="filter-property">
+    <span class="filter-label">
+      Фильтр по статусу
+    </span>
+    <pupa-select formControlName="status" class="filter-select" [items]="filterStatusItems"></pupa-select>
+  </div>
+  <div class="filter-property">
+    <span class="filter-label">
+      Фильтр по списаниям
+    </span>
+    <pupa-select formControlName="actualTime" class="filter-select" [items]="filterActualTimeItems"></pupa-select>
+  </div>
+</div>
+
+<cdk-virtual-scroll-viewport #virtualScrollViewport class="virtual-scroll-viewport" [itemSize]="itemHeightPx">
+  <div
+    class="task-date"
+    *cdkVirtualFor="let daysOffset of daysOffsetList$ | async; trackBy: trackByDaysOffset; templateCacheSize: 0"
+  >
+    <app-task-date [daysOffset]="daysOffset"></app-task-date>
+  </div>
+</cdk-virtual-scroll-viewport>

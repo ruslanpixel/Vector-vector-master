@@ -1,0 +1,34 @@
+:host {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+mat-list {
+  align-self: stretch;
+  flex: 1 1;
+  padding-top: 0;
+  width: 100%;
+}
+
+.action-element-container {
+  width: 40px;
+  height: 40px;
+}
+
+app-document-relation-type {
+  display: block;
+  margin: 0 10px;
+}
+
+.loading {
+  h4 {
+    width: 70%;
+    height: 19px;
+  }
+
+  p {
+    width: 50%;
+    height: 17px;
+  }
+}

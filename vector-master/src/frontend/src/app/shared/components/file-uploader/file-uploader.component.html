@@ -1,0 +1,26 @@
+<app-drop-area (dropped)="uploadFiles($event)"></app-drop-area>
+
+<div class="uploads-list">
+  <ng-container *ngFor="let upload of uploadsList$ | async">
+    <div class="upload">
+      <div class="upload__item">
+        <div [ngSwitch]="upload.status">
+          <ion-icon name="attach" *ngSwitchCase="uploadStatus.Done"></ion-icon>
+          <ion-icon name="alert" class="alert-icon" *ngSwitchCase="uploadStatus.Error"></ion-icon>
+          <pupa-spinner
+            *ngSwitchCase="uploadStatus.NotStarted || uploadStatus.Uploading"
+            [size]="'30px'"
+          ></pupa-spinner>
+        </div>
+
+        <h4 class="upload__title" appTextOverflow linesCount="2">{{ upload.name }}</h4>
+      </div>
+
+      <div class="upload__button" *ngIf="upload.status === uploadStatus.Done">
+        <pupa-icon-button (onclick)="removeFile(upload)" size="small-to-medium">
+          <ion-icon name="close-circle"></ion-icon>
+        </pupa-icon-button>
+      </div>
+    </div>
+  </ng-container>
+</div>

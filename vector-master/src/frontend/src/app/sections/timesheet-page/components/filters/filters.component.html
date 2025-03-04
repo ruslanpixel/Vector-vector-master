@@ -1,0 +1,97 @@
+<div class="filters" [formGroup]="form">
+  <div class="filter" [class.is-visible]="filtersVisibility.duration">
+    <div class="filter-remove-button" (click)="toggleFilterVisibility('duration')">
+      <ion-icon class="filter-remove-button-icon" name="close-circle"></ion-icon>
+      По дате
+    </div>
+    <app-duration-selector [showErrors]="false" formControlName="duration"></app-duration-selector>
+  </div>
+
+  <ng-container *ngIf="availableFilterValues$ | async as availableFilterValues">
+    <div class="filter" [class.is-visible]="filtersVisibility.authors">
+      <div class="filter-remove-button" (click)="toggleFilterVisibility('authors')">
+        <ion-icon class="filter-remove-button-icon" name="close-circle"></ion-icon>
+        По автору
+      </div>
+      <pupa-select-multiple
+        formControlName="authorIds"
+        [options]="availableFilterValues.authors"
+        [hasBackdrop]="true"
+      ></pupa-select-multiple>
+    </div>
+
+    <div class="filter" [class.is-visible]="filtersVisibility.projects">
+      <div class="filter-remove-button" (click)="toggleFilterVisibility('projects')">
+        <ion-icon class="filter-remove-button-icon" name="close-circle"></ion-icon>
+        По проекту
+      </div>
+      <pupa-select-multiple
+        formControlName="projectIds"
+        [options]="availableFilterValues.projects"
+        [hasBackdrop]="true"
+      ></pupa-select-multiple>
+    </div>
+
+    <div class="filter" [class.is-visible]="filtersVisibility.marks">
+      <div class="filter-remove-button" (click)="toggleFilterVisibility('marks')">
+        <ion-icon class="filter-remove-button-icon" name="close-circle"></ion-icon>
+        По марке
+      </div>
+      <pupa-select-multiple
+        formControlName="markIds"
+        [options]="availableFilterValues.marks"
+        [hasBackdrop]="true"
+      ></pupa-select-multiple>
+    </div>
+  </ng-container>
+</div>
+
+<div class="filter-buttons">
+  <pupa-droppable [hasBackdrop]="true">
+    <pupa-droppable-trigger>
+      <pupa-button [icon]="{ name: 'funnel', position: 'left' }">Фильтры</pupa-button>
+    </pupa-droppable-trigger>
+    <pupa-droppable-content>
+      <div class="filter-settings">
+        <pupa-checkbox class="filter-setting" (click)="toggleFiltersVisibility()" [value]="allFiltersSelected">
+          {{ allFiltersSelected ? 'Скрыть все' : 'Показать все' }}
+        </pupa-checkbox>
+        <pupa-checkbox
+          class="filter-setting"
+          (click)="toggleFilterVisibility('duration')"
+          [value]="filtersVisibility.duration"
+        >
+          По дате
+        </pupa-checkbox>
+        <pupa-checkbox
+          class="filter-setting"
+          (click)="toggleFilterVisibility('authors')"
+          [value]="filtersVisibility.authors"
+        >
+          По автору
+        </pupa-checkbox>
+        <pupa-checkbox
+          class="filter-setting"
+          (click)="toggleFilterVisibility('projects')"
+          [value]="filtersVisibility.projects"
+        >
+          По проекту
+        </pupa-checkbox>
+        <pupa-checkbox
+          class="filter-setting"
+          (click)="toggleFilterVisibility('marks')"
+          [value]="filtersVisibility.marks"
+        >
+          По марке
+        </pupa-checkbox>
+      </div>
+    </pupa-droppable-content>
+  </pupa-droppable>
+
+  <pupa-icon-button class="clear-filters-button" size="small-to-medium" color="dark" (click)="clearFilterValues()">
+    <div class="clear-button-icon">
+      <ion-icon name="funnel"></ion-icon>
+      <ion-icon class="trash-icon" name="trash"></ion-icon>
+    </div>
+  </pupa-icon-button>
+</div>

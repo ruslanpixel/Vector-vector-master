@@ -1,0 +1,59 @@
+<ng-container [ngSwitch]="isEditing">
+  <h2 mat-dialog-title *ngSwitchCase="false">Добавление акта</h2>
+  <h2 mat-dialog-title *ngSwitchCase="true">Изменение акта</h2>
+</ng-container>
+
+<mat-dialog-content [formGroup]="form">
+  <div>
+    <mat-form-field appearance="outline">
+      <mat-label>Наименование акта</mat-label>
+      <input formControlName="name" type="text" matInput />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Номер акта</mat-label>
+      <input formControlName="number" type="text" matInput />
+    </mat-form-field>
+
+    <mat-form-field class="full-input" appearance="outline">
+      <mat-label>Дата акта</mat-label>
+      <input matInput formControlName="date" [matDatepicker]="actDate" />
+      <mat-datepicker-toggle matSuffix [for]="actDate"></mat-datepicker-toggle>
+      <mat-datepicker #actDate></mat-datepicker>
+    </mat-form-field>
+
+    <app-document-attacher
+      formControlName="documentsAttacher"
+      [documents]="data.projectDocuments"
+    ></app-document-attacher>
+  </div>
+
+  <div>
+    <mat-form-field appearance="outline">
+      <mat-label>Стоимость выполнения работ</mat-label>
+      <input formControlName="amount" type="number" matInput #amount />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Аванс</mat-label>
+      <input formControlName="prepayment" type="number" matInput #prepayment />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Сумма к оплате</mat-label>
+      <input disabled type="number" matInput [value]="amount.value - prepayment.value" />
+    </mat-form-field>
+  </div>
+
+  <app-documents-uploader
+    class="file-uploader"
+    formControlName="documentsUploader"
+    (changed)="uploadingStatusChangedHandler($event)"
+  >
+  </app-documents-uploader>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close (click)="closeWithoutSaving()">Отмена</button>
+  <button mat-button [disabled]="form.invalid || !allDocumentsUploaded" (click)="closeWithData()">Сохранить</button>
+</mat-dialog-actions>

@@ -1,0 +1,16 @@
+<mat-toolbar class="drawer-header">
+  <h1>Выбор сотрудника</h1>
+  <div class="close-button-box">
+    <button mat-icon-button (click)="close()"><mat-icon>close</mat-icon></button>
+  </div>
+</mat-toolbar>
+<div class="content">
+  <pupa-search-field
+    (valueChange)="setFilterValue($event)"
+    placeholder="Поиск сотрудника"
+    class="search-field"
+  ></pupa-search-field>
+  <ng-container *ngFor="let team of filteredPerformerTeams$ | async">
+    <app-performer-team-row (close)="close()" [team]="team"></app-performer-team-row>
+  </ng-container>
+</div>

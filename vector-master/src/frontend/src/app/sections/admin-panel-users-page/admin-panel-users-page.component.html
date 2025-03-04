@@ -1,0 +1,12 @@
+<div class="content">
+  <pupa-search-field
+    (valueChange)="setFilterValue($event)"
+    placeholder="Поиск сотрудника"
+    class="search-field"
+  ></pupa-search-field>
+  <pupa-datagrid class="users-grid" [manipulator]="datagridManipulator"></pupa-datagrid>
+</div>
+
+<ng-template #rolesCell let-data>
+  <app-roles-cell class="roles-cell" [rowData]="data" [allRoles]="allRoles$ | async"></app-roles-cell>
+</ng-template>

@@ -1,0 +1,30 @@
+<h1 mat-dialog-title>{{ isEditing ? 'Редактирование контакта' : 'Новый контакт' }}</h1>
+
+<mat-dialog-content [formGroup]="form">
+  <mat-form-field>
+    <input matInput formControlName="fullName" placeholder="ФИО" />
+  </mat-form-field>
+
+  <mat-form-field>
+    <input matInput formControlName="position" placeholder="Должность" />
+  </mat-form-field>
+
+  <mat-form-field>
+    <input matInput formControlName="workPhone" placeholder="Рабочий телефон" />
+  </mat-form-field>
+
+  <mat-form-field>
+    <input matInput formControlName="mobilePhone" placeholder="Мобильный телефон" />
+  </mat-form-field>
+
+  <mat-form-field>
+    <input matInput formControlName="email" placeholder="email" />
+  </mat-form-field>
+</mat-dialog-content>
+
+<mat-dialog-actions>
+  <button mat-stroked-button color="warn" [mat-dialog-close]="null">Отмена</button>
+  <button mat-flat-button color="accent" [mat-dialog-close]="getResult()" [disabled]="form.invalid">
+    Сохранить
+  </button>
+</mat-dialog-actions>

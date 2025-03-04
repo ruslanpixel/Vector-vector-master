@@ -1,0 +1,82 @@
+@import 'functions';
+
+$header_height: px(73);
+
+:host {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.header {
+  width: 100%;
+  height: $header_height;
+  background-color: color(main);
+  flex-shrink: 0;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 0 px(41) 0 px(20);
+  box-sizing: border-box;
+
+  &__logo {
+    width: px(60);
+    height: px(44);
+    object-fit: contain;
+    margin-top: px(-4);
+  }
+
+  &__menu {
+    display: flex;
+    align-items: center;
+    margin-left: 30px;
+
+    &-item {
+      display: block;
+      padding: px(9) px(11) px(10) px(13);
+      color: color(white);
+      font-size: px(14);
+      text-decoration: none;
+      border-radius: px(8);
+
+      &--active {
+        background-color: color(active);
+      }
+    }
+  }
+
+  &__user {
+    margin: 0 0 0 auto;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+
+    &-name {
+      color: color(white);
+      margin-right: px(5);
+      font-size: px(14);
+    }
+
+    &-logout-button {
+      margin-left: px(10);
+    }
+  }
+}
+
+.content-wrapper {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+
+  position: relative;
+}
+
+.additional-button {
+  margin-right: px(12);
+}
+
+.app-loader {
+  z-index: 2000;
+}

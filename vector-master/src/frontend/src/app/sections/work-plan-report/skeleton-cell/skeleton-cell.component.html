@@ -1,0 +1,6 @@
+<ng-container [ngSwitch]="isLoading$ | async">
+  <div class="skeleton-wrapper" *ngSwitchCase="true">
+    <div class="skeleton"></div>
+  </div>
+  <ng-container *ngSwitchCase="false">{{ value }}</ng-container>
+</ng-container>

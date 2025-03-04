@@ -1,0 +1,50 @@
+<ng-container *ngIf="loading; then loadingState; else loadedState"></ng-container>
+
+<ng-template #loadingState>
+  <mat-list>
+    <mat-list-item *ngFor="let i of range(loadingListItemsCount)" class="loading">
+      <mat-icon mat-list-icon class="skeleton circle"></mat-icon>
+      <h4 mat-line class="skeleton"></h4>
+      <p mat-line class="skeleton"></p>
+      <mat-divider></mat-divider>
+    </mat-list-item>
+  </mat-list>
+</ng-template>
+
+<ng-template #loadedState>
+  <ng-container *ngIf="documentsList.length === 0; else content">
+    Нет данных для отображения
+  </ng-container>
+
+  <ng-template #content>
+    <mat-list>
+      <mat-list-item *ngFor="let item of documentsList">
+        <mat-icon mat-list-icon>insert_drive_file</mat-icon>
+
+        <app-document-relation-type [type]="item.type"></app-document-relation-type>
+
+        <div class="action-element-container">
+          <button mat-icon-button *ngIf="canOpenDocument(item)" [appOpenFileInViewer]="item">
+            <mat-icon>visibility</mat-icon>
+          </button>
+        </div>
+
+        <div class="action-element-container">
+          <button mat-icon-button color="primary" [appDownloadFile]="item">
+            <mat-icon>arrow_downward</mat-icon>
+          </button>
+        </div>
+
+        <div class="action-element-container">
+          <button mat-icon-button (click)="delete(item.id)" *ngIf="item.type === 'Soft'">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </div>
+
+        <h4 mat-line appTextOverflow>{{ item.name }}</h4>
+        <p mat-line>{{ item.size | byte }}</p>
+        <mat-divider></mat-divider>
+      </mat-list-item>
+    </mat-list>
+  </ng-template>
+</ng-template>

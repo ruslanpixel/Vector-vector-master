@@ -1,0 +1,22 @@
+<mat-form-field>
+  <mat-select
+    [value]="getEntityTrackedProperty(value)"
+    [disableOptionCentering]="true"
+    [placeholder]="placeholder"
+    (valueChange)="updateValue(select.value)"
+    #select
+  >
+    <mat-form-field *ngIf="useFilter" class="entity-filter">
+      <input matInput [placeholder]="filterPlaceholder" autocomplete="off" [formControl]="filterControl" />
+    </mat-form-field>
+    <mat-option *ngIf="showNullValue" [value]="null">
+      {{ nullValueLabel }}
+    </mat-option>
+    <mat-option
+      *ngFor="let entity of entities | entityFilter: visibleProperty:(filterControl.valueChanges | async)"
+      [value]="getEntityTrackedProperty(entity)"
+    >
+      {{ getEntityVisibleProperty(entity) }}
+    </mat-option>
+  </mat-select>
+</mat-form-field>

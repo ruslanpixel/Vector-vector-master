@@ -1,0 +1,26 @@
+<form class="form-container" [formGroup]="form" (submit)="submitHandler($event)">
+  <div class="logo-container">
+    <img class="logo" src="../assets/logo.png" />
+  </div>
+  <h1 class="title">Вход</h1>
+  <pupa-select formControlName="providerId" class="provider-select" [items]="selectOptions$ | async"> </pupa-select>
+
+  <label class="form-control">
+    <div class="form-control__title">Имя пользователя:</div>
+    <pupa-input formControlName="username" id="username" name="username"></pupa-input>
+  </label>
+  <label class="form-control">
+    <div class="form-control__title">Пароль:</div>
+    <pupa-input formControlName="password" id="password" name="password" type="password"></pupa-input>
+  </label>
+
+  <div class="error-message">
+    {{ errorMessage$ | async }}
+  </div>
+
+  <div class="actions">
+    <pupa-button [disabled]="form.invalid || (isLoading$ | async)" [icon]="{ name: 'enter-sharp', position: 'right' }">
+      {{ (isLoading$ | async) ? 'Загрузка...' : 'Войти' }}
+    </pupa-button>
+  </div>
+</form>

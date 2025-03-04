@@ -1,0 +1,50 @@
+@import 'functions';
+
+.tree-container {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.node {
+  width: 100%;
+  min-height: px(30);
+  margin-bottom: px(3);
+  box-sizing: border-box;
+  display: block;
+
+  &.selected {
+    .node-content {
+      background-color: color(pale-blue);
+    }
+  }
+}
+
+.node-content {
+  width: 100%;
+  display: flex;
+  overflow: hidden;
+  align-items: center;
+  box-sizing: border-box;
+
+  &:hover {
+    background-color: color(pale-blue);
+  }
+
+  &.expandable {
+    cursor: pointer;
+  }
+}
+
+.node-button-container {
+  width: px(24);
+  flex-shrink: 0;
+  margin: px(6);
+}
+
+.node-template {
+  width: 100%;
+  overflow: hidden;
+}

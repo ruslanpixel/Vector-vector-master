@@ -1,0 +1,44 @@
+<ng-container *ngIf="(mode$ | async) === planningPageMode.Plan">
+  <div
+    #cell
+    *ngIf="value$ | async as value"
+    class="period-highlighter data-period-highlighter"
+    [class.is-selected]="isSelected$ | async"
+    [class.is-task-status-abailable]="isSelectable$ | async"
+    [class.is-in-the-duration]="value.isInTheDuration"
+    [class.is-start-of-the-duration]="value.isStartOfTheDuration"
+    [class.is-end-of-the-duration]="value.isEndOfTheDuration"
+    [class.is-day-off]="value.isDayOff"
+  >
+    <div
+      class="value-container"
+      [class.has-service-tasks]="value.plannedServiceTasks.length > 0"
+      [ngClass]="value.type"
+      [matTooltip]="
+        value.plannedServiceTasks.length > 0 ? (getServiceTasksText(value.plannedServiceTasks) | async) : ''
+      "
+    >
+      {{ value.plannedMinutes | minutesToHours }}
+    </div>
+  </div>
+</ng-container>
+
+<ng-container *ngIf="(mode$ | async) === planningPageMode.Fact && (data$ | async).userTaskStatus !== taskStatus.New">
+  <div
+    #cell
+    *ngIf="value$ | async as value"
+    class="period-highlighter data-period-highlighter"
+    [class.is-selected]="isSelected$ | async"
+    [class.is-in-the-duration]="value.isInTheDuration"
+    [class.is-start-of-the-duration]="value.isStartOfTheDuration"
+    [class.is-end-of-the-duration]="value.isEndOfTheDuration"
+    [class.is-day-off]="value.isDayOff"
+  >
+    <div class="value-container" [ngClass]="value.status" [class.has-comments]="value.commentsCount > 0">
+      {{ value.actualMinutes | minutesToHours }}
+      <div class="comments-icon" *appPermissionAccess="['TaskDateStatus.EditOnlyMyTeams']">
+        <ion-icon class="icon" name="chatbox"></ion-icon>
+      </div>
+    </div>
+  </div>
+</ng-container>

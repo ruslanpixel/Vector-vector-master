@@ -1,0 +1,10 @@
+<div class="permission-group" *ngFor="let permissionGroup of permissionGroups">
+  <h2>{{ 'PERMISSION_GROUP.' + permissionGroup.name | formatTranslationKey | translate }}</h2>
+  <div class="permission" *ngFor="let permissionName of permissionGroup.permissionNames">
+    <div class="permission-name">{{ 'PERMISSION_NAME.' + permissionName | formatTranslationKey | translate }}</div>
+    <app-permission-selector
+      [permissionName]="permissionName"
+      [formControl]="formControlsMap.get(permissionName)"
+    ></app-permission-selector>
+  </div>
+</div>

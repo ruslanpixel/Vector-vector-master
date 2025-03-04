@@ -1,0 +1,20 @@
+<pupa-droppable [hasBackdrop]="true" verticalPosition="bottom" [offsetYPx]="4" [viewportMargin]="8">
+  <pupa-droppable-trigger>
+    <pupa-button size="small">{{ filterName }}</pupa-button>
+  </pupa-droppable-trigger>
+  <pupa-droppable-content>
+    <div class="filter-content">
+      <pupa-radio-group [formControl]="formControl">
+        <pupa-radio-control [value]="false" class="filter-item">
+          <pupa-radio-control-marker></pupa-radio-control-marker>
+          <pupa-radio-control-label class="filter-item__label"> Все задачи </pupa-radio-control-label>
+        </pupa-radio-control>
+
+        <pupa-radio-control [value]="true" class="filter-item">
+          <pupa-radio-control-marker></pupa-radio-control-marker>
+          <pupa-radio-control-label class="filter-item__label"> Требует акцептования </pupa-radio-control-label>
+        </pupa-radio-control>
+      </pupa-radio-group>
+    </div>
+  </pupa-droppable-content>
+</pupa-droppable>

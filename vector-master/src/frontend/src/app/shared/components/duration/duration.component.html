@@ -1,0 +1,7 @@
+<div class="duration">
+  <ion-icon class="duration__icon" name="calendar-outline"></ion-icon>
+  <span class="duration__dates" [style.font-size.px]="fontSize">
+    {{ duration.start | formattedDate }} - {{ duration.end | formattedDate }}
+  </span>
+  <span *ngIf="showDays" class="duration__days">{{ daysCount }} {{ dayWordForm }}</span>
+</div>

@@ -1,0 +1,26 @@
+<mat-form-field>
+  <mat-chip-list #chipList>
+    <mat-chip
+      *ngFor="let document of selectedDocuments$ | async"
+      [selectable]="false"
+      [removable]="true"
+      (removed)="remove(document.id)"
+    >
+      <span>{{ document.name }}</span>
+      <mat-icon matChipRemove>cancel</mat-icon>
+    </mat-chip>
+    <input
+      [placeholder]="placeholder"
+      [formControl]="searchInput"
+      [matAutocomplete]="autoComplete"
+      [matChipInputFor]="chipList"
+      [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
+      [matChipInputAddOnBlur]="false"
+    />
+  </mat-chip-list>
+  <mat-autocomplete #autoComplete (optionSelected)="autocompleteOptionSelected($event)">
+    <mat-option *ngFor="let document of filteredDocuments$ | async" [value]="document">
+      {{ document.name }}
+    </mat-option>
+  </mat-autocomplete>
+</mat-form-field>

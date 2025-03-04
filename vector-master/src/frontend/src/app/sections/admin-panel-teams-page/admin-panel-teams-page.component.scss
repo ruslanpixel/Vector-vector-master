@@ -1,0 +1,21 @@
+@import 'functions';
+
+.page-container {
+  background-color: color(white);
+  display: flex;
+  flex-direction: column no-wrap;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  padding: rems(1);
+
+  .teams-list {
+    flex: 1;
+    margin-right: rems(1);
+  }
+
+  .employees-list {
+    flex: 1;
+    margin-left: rems(1);
+  }
+}

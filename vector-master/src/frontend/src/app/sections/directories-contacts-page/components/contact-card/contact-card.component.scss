@@ -1,0 +1,26 @@
+::ng-deep .mat-card-header-text {
+  margin: 0 !important;
+  width: 100%;
+}
+
+mat-card-title {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+mat-card-content {
+  display: flex;
+  flex-flow: column nowrap;
+
+  .line {
+    display: flex;
+    align-items: center;
+    margin-bottom: 4px;
+
+    mat-icon {
+      margin-right: 8px;
+    }
+  }
+}

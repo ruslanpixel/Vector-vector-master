@@ -1,0 +1,19 @@
+<ng-container *ngIf="row$ | async as row">
+  <div class="project-info">
+    <pupa-icon-button
+      [disabled]="row.children.length === 0"
+      color="light"
+      class="expand-button"
+      (onclick)="expansionToggle()"
+    >
+      <ion-icon
+        [name]="row.children.length > 0 && row.expanded ? 'chevron-down-outline' : 'chevron-forward-outline'"
+      ></ion-icon>
+    </pupa-icon-button>
+    <div class="project-number">{{ row.data.projectContractNumber }}</div>
+    <app-duration [duration]="row.data.duration" [showDays]="true"></app-duration>
+  </div>
+  <div class="project-name" appTextOverflow linesCount="3">
+    {{ row.data.projectName }}
+  </div>
+</ng-container>

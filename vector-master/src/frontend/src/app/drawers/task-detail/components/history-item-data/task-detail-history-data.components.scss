@@ -1,0 +1,29 @@
+.task-history-item-arrow {
+  margin: 0 4px;
+  opacity: 0.4;
+}
+
+.text-container {
+  white-space: nowrap;
+  display: block;
+  overflow: hidden;
+  max-width: 100%;
+}
+
+.user-container {
+  display: flex;
+  align-items: center;
+  max-width: 100%;
+  overflow: hidden;
+
+  app-user-picture {
+    margin-right: 6px;
+  }
+
+  & > span {
+    white-space: nowrap;
+    display: block;
+    overflow: hidden;
+    width: 100%;
+  }
+}

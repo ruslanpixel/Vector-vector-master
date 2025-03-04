@@ -1,0 +1,25 @@
+<section>
+  <div class="top-panel">
+    <div class="selector-toggler-wrapper">
+      <app-duration-selector [formControl]="durationSelector"></app-duration-selector>
+      <div class="slide-toggle" *ngIf="isShowSlider$ | async">
+        <span class="slide-toggle__label">Все проекты</span>
+        <mat-slide-toggle
+          class="slider"
+          [disableRipple]="true"
+          (change)="onSliderToggle()"
+          [formControl]="isOnlyByPeriod"
+        >
+        </mat-slide-toggle>
+        <span class="slide-toggle__label">Проекты за выбранный период</span>
+      </div>
+    </div>
+    <app-filter-field
+      class="filter"
+      (filterChanged)="setSearchValue($event)"
+      [formControl]="filterField"
+    ></app-filter-field>
+  </div>
+</section>
+<app-analytics-breadcrumb></app-analytics-breadcrumb>
+<router-outlet></router-outlet>

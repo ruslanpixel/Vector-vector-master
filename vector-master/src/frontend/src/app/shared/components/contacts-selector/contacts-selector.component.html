@@ -1,0 +1,43 @@
+<mat-form-field appearance="outline" (click)="toggleDropdown()">
+  <mat-label>{{ label }}</mat-label>
+
+  <mat-chip-list #chipList [selectable]="false" [compareWith]="comparator">
+    <ng-container *ngFor="let value of selectedElements$ | async">
+      <mat-chip
+        (click)="startContactEditing(value)"
+        (mouseenter)="selectedContact = value"
+        (mouseleave)="selectedContact = null"
+        (removed)="removeElement(value)"
+        removable="true"
+      >
+        {{ value.fullName }}
+        <mat-icon matChipRemove>cancel</mat-icon>
+      </mat-chip>
+    </ng-container>
+  </mat-chip-list>
+
+  <input [matChipInputFor]="chipList" [disabled]="true" [class.hidden]="isHidden() | async" />
+</mat-form-field>
+
+<app-contacts-selector-dropdown
+  *ngIf="dropdownOpened"
+  [multiple]="multiple"
+  appClickOutside
+  [counterPartyId]="counterPartyId"
+  [delayClickOutsideInit]="true"
+  (newContact)="createNewContact()"
+  (clickOutside)="hideDropdown()"
+>
+</app-contacts-selector-dropdown>
+
+<app-contacts-add-form
+  *ngIf="addFormOpened"
+  [contact]="contactToEdit"
+  (save)="processContact($event)"
+  (cancel)="hideAddForm()"
+>
+</app-contacts-add-form>
+
+<ng-container *ngIf="selectedContact">
+  <app-contact-tooltip [contact]="selectedContact"></app-contact-tooltip>
+</ng-container>

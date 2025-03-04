@@ -1,0 +1,50 @@
+@import 'functions';
+
+:host {
+  width: px(143.41);
+  display: flex;
+  align-items: center;
+
+  & > .label {
+    margin-left: px(4);
+  }
+}
+
+.time-indicator {
+  width: 100%;
+  height: px(24);
+  border-radius: px(12);
+  background-color: color(grey-hovered);
+  position: relative;
+  color: color(text);
+  box-sizing: border-box;
+}
+
+.label {
+  font-weight: bold;
+  font-size: px(12);
+  flex-shrink: 0;
+}
+
+.planned-time {
+  height: px(24);
+  border-radius: px(12);
+  display: flex;
+  align-items: center;
+  color: color(white);
+  padding: 0 px(7);
+  box-sizing: border-box;
+  min-width: fit-content;
+
+  &.over {
+    background-color: color(planning-cell-over);
+  }
+
+  &.normal {
+    background-color: color(planning-cell-normal);
+  }
+
+  &.free {
+    background-color: color(planning-cell-free);
+  }
+}

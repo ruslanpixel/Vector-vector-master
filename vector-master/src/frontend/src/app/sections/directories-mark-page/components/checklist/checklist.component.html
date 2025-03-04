@@ -1,0 +1,54 @@
+<div class="grid-container grid-checklists" [class.is-loading]="checklistStorageService.isLoading$ | async">
+  <app-loader *ngIf="checklistStorageService.isLoading$ | async"></app-loader>
+  <app-empty
+    [class.editing-mode]="checklistStorageService.isEditing$ | async"
+    *ngIf="checklistStorageService.isEmpty$ | async"
+  ></app-empty>
+  <app-data-grid
+    [manipulator]="dataGridManipulator"
+    (columnMoved)="columnMovedHandler($event)"
+    (rowDragEnd)="rowDragEndHandler($event)"
+    (rowDragLeave)="rowDragLeaveHandler($event)"
+  >
+  </app-data-grid>
+</div>
+<ng-container *ngIf="selectedMarkService.canEditChecklists$ | async">
+  <div class="buttons" [ngSwitch]="checklistStorageService.isEditing$ | async">
+    <ng-container *ngSwitchCase="false">
+      <button mat-raised-button color="accent" (click)="checklistStorageService.startEditing()">
+        <mat-icon>create</mat-icon>
+        Редактировать
+      </button>
+      <button (click)="checklistStorageService.loadFromExcel()" mat-stroked-button>
+        <mat-icon>note_add</mat-icon>
+        Загрузить из Excel
+      </button>
+    </ng-container>
+    <ng-container *ngSwitchCase="true">
+      <button (click)="checklistStorageService.cancelChanges()" mat-stroked-button color="warn">
+        <mat-icon>cancel</mat-icon>
+        Отменить
+      </button>
+      <button (click)="checklistStorageService.save()" mat-stroked-button color="accept">
+        <mat-icon>save</mat-icon>
+        Сохранить
+      </button>
+      <button class="add-button" (click)="checklistStorageService.addItem()" mat-stroked-button>
+        <mat-icon>add</mat-icon>
+        Добавить строку
+      </button>
+    </ng-container>
+  </div>
+</ng-container>
+
+<ng-template #actionCell let-row>
+  <app-action-cell [itemId]="row.itemId"></app-action-cell>
+</ng-template>
+
+<ng-template #textCell let-params="params">
+  <app-text-cell [rowParams]="params"></app-text-cell>
+</ng-template>
+
+<ng-template #inspectorCell let-params="params">
+  <app-checkbox-cell [rowParams]="params"></app-checkbox-cell>
+</ng-template>

@@ -1,0 +1,43 @@
+<mat-tree #treeContainer class="tree-container" [dataSource]="dataSource" [treeControl]="treeControl">
+  <!-- This is the tree node template for leaf nodes -->
+  <mat-tree-node *matTreeNodeDef="let node" [class.selected]="isSelected(node.id)" matTreeNodePadding>
+    <!-- use a disabled button to provide padding for tree leaf -->
+    <button mat-icon-button disabled></button>
+    <ng-container
+      *ngTemplateOutlet="node.hasCheckbox ? checkboxItem : item; context: { $implicit: node }"
+    ></ng-container>
+  </mat-tree-node>
+
+  <!-- This is the tree node template for expandable nodes -->
+  <mat-tree-node *matTreeNodeDef="let node; when: hasChild" [class.selected]="isSelected(node.id)" matTreeNodePadding>
+    <div class="tree-node-container" matTreeNodeToggle>
+      <button mat-icon-button>
+        <mat-icon class="mat-icon-rtl-mirror">
+          {{ treeControl.isExpanded(node) ? 'expand_more' : 'chevron_right' }}
+        </mat-icon>
+      </button>
+
+      <ng-container
+        *ngTemplateOutlet="node.hasCheckbox ? checkboxItem : item; context: { $implicit: node }"
+      ></ng-container>
+    </div>
+  </mat-tree-node>
+</mat-tree>
+
+<ng-template #checkboxItem let-node>
+  <mat-checkbox
+    class="selector-checkbox"
+    [disabled]="node.isDeactivated"
+    [checked]="node.isDeactivated || isSelected(node.id)"
+    (click)="
+      node.hasCheckbox && !node.isDeactivated && changeSelection(node);
+      $event.stopImmediatePropagation();
+      $event.preventDefault()
+    "
+  ></mat-checkbox>
+  <ng-container *ngTemplateOutlet="itemTemplate; context: { $implicit: node.metadata }"></ng-container>
+</ng-template>
+
+<ng-template #item let-node>
+  <ng-container *ngTemplateOutlet="itemTemplate; context: { $implicit: node.metadata }"></ng-container>
+</ng-template>

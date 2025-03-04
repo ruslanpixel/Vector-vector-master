@@ -1,0 +1,45 @@
+@import 'functions';
+
+:host {
+  display: flex;
+  margin: 0 0 0 px(12);
+  overflow-y: hidden;
+  align-items: center;
+  height: px(54);
+}
+
+.filters-settings {
+  width: fit-content;
+  box-sizing: border-box;
+  padding: px(8);
+  position: relative;
+}
+
+.filter-setting {
+  margin: px(4) 0;
+}
+
+.filters {
+  display: flex;
+  height: 100%;
+  align-items: center;
+  overflow-x: auto;
+}
+
+.filter-item {
+  margin-right: px(8);
+  min-width: fit-content;
+}
+
+.reset-filters-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: color(accent);
+  color: color(white);
+  min-width: px(24);
+  min-height: px(24);
+  border-radius: px(12);
+  margin: 0 px(12) 0 px(4);
+  cursor: pointer;
+}

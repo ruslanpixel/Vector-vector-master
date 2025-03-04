@@ -1,0 +1,119 @@
+<app-loader *ngIf="isLoading$ | async"></app-loader>
+<div class="iterations-select" *ngIf="iterations$ | async">
+  <app-entity-selector-universal
+    [hasUnassignedValue]="false"
+    [formControl]="iterationSelector"
+    [entities]="iterations$ | async"
+  >
+  </app-entity-selector-universal>
+  <div class="current-inspector" *ngIf="currentInspectorRoleName$ | async">
+    Текущий проверяющий: <strong>{{ currentInspectorRoleName$ | async }}</strong>
+  </div>
+</div>
+<div class="container">
+  <div class="container-box">
+    <div class="checklist-table">
+      <app-empty *ngIf="checklistIsEmpty$ | async" label="Чеклист отстутствует"></app-empty>
+      <table>
+        <thead *ngIf="currentIterationStatusIsFinished$ | async">
+          <tr>
+            <th></th>
+            <th class="inspector-cell" *ngFor="let inspector of checklistHeader$ | async">
+              <span appTextOverflow>{{ inspector }}</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of checklist$ | async">
+            <td>{{ item.text }}</td>
+            <td class="checkbox-cell" *ngFor="let value of item.values">
+              <mat-checkbox
+                *ngIf="value !== null"
+                [disabled]="!(canEdit$ | async)"
+                [checked]="value"
+                (change)="setChecklistItemState(item.index, $event.checked)"
+              >
+              </mat-checkbox>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="bottom-bar buttons" *ngIf="canEdit$ | async">
+      <button [disabled]="!(canDecline$ | async)" (click)="decline()" mat-stroked-button color="warn">
+        <mat-icon>cancel</mat-icon> Отклонить
+      </button>
+      <button [disabled]="!(canApprove$ | async)" (click)="approve()" mat-stroked-button color="accent">
+        <mat-icon>done</mat-icon> Принять
+      </button>
+    </div>
+  </div>
+  <div class="separator"></div>
+  <div class="container-box">
+    <div class="comments" #comments>
+      <app-empty *ngIf="commentsIsEmpty$ | async" label="Замечаний нет"></app-empty>
+      <div
+        class="message"
+        [class.message_mine]="comment.isMy"
+        [class.message_service]="comment.isService"
+        *ngFor="let comment of comments$ | async"
+      >
+        <div class="message__cloud cloud">
+          <quill-view format="json" [content]="comment.text"></quill-view>
+          <div class="message__files" *ngIf="comment.attachments.length > 0">
+            <div class="file" *ngFor="let attachment of comment.attachments">
+              <a appTextOverflow href="#" (click)="downloadAttachment(attachment); $event.preventDefault()">
+                {{ attachment.name }} ({{ attachment.size | byte }})
+              </a>
+              <ng-container [ngSwitch]="attachment.uploaded">
+                <ng-container *ngSwitchCase="true">
+                  <mat-icon
+                    (click)="deleteAttachment(attachment.id)"
+                    *ngIf="isFilesUploadMode$ | async"
+                    matTooltip="Удалить файл"
+                  >
+                    close
+                  </mat-icon>
+                </ng-container>
+                <mat-spinner *ngSwitchCase="false" diameter="12"></mat-spinner>
+              </ng-container>
+            </div>
+          </div>
+          <div class="cloud__arrow"></div>
+          <div
+            class="actions"
+            *ngIf="comment.isMy && (canEdit$ | async) && !(isCommentEditMode$ | async) && !(isFilesUploadMode$ | async)"
+          >
+            <mat-icon matTooltip="Редактировать вложения" (click)="uploadFiles(comment.id)">attach_file</mat-icon>
+            <mat-icon matTooltip="Редактировать замечание" (click)="editComment(comment.id)">edit</mat-icon>
+            <mat-icon matTooltip="Удалить замечание" (click)="deleteComment(comment.id)">delete</mat-icon>
+          </div>
+        </div>
+        <app-user-picture [user]="comment.createdBy"></app-user-picture>
+      </div>
+    </div>
+    <div class="bottom-bar" *ngIf="canEdit$ | async">
+      <div class="editor-box">
+        <app-text-editor class="editor" [formControl]="editor" [height]="112" [placeholder]="'Текст замечания'">
+        </app-text-editor>
+        <app-drop-area *ngIf="isFilesUploadMode$ | async" (dropped)="droppedHandler($event)"> </app-drop-area>
+      </div>
+      <ng-container [ngSwitch]="isCommentEditMode$ | async">
+        <ng-container *ngSwitchCase="false" [ngSwitch]="isFilesUploadMode$ | async">
+          <button [disabled]="invalidEditor$ | async" *ngSwitchCase="false" mat-stroked-button (click)="sendComment()">
+            <mat-icon>send</mat-icon> Отправить
+          </button>
+          <button *ngSwitchCase="true" mat-stroked-button (click)="cancelFileUploading()">
+            <mat-icon>cancel</mat-icon> Отменить
+          </button>
+        </ng-container>
+        <div class="buttons" *ngSwitchCase="true">
+          <button mat-stroked-button (click)="cancelEditingComment()"><mat-icon>cancel</mat-icon> Отменить</button>
+          <button [disabled]="invalidEditor$ | async" mat-stroked-button (click)="saveComment()">
+            <mat-icon>save</mat-icon> Сохранить
+          </button>
+        </div>
+      </ng-container>
+    </div>
+  </div>
+</div>

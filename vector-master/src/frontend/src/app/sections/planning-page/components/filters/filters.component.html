@@ -1,0 +1,56 @@
+<div class="filters">
+  <app-projects-filter
+    [filterName]="projectsAndStagesSettings.label"
+    *ngIf="projectsAndStagesSettings.visibility"
+    class="filter-item"
+  ></app-projects-filter>
+  <ng-container *ngFor="let filter of filtersSettings">
+    <app-filter
+      class="filter-item"
+      *ngIf="filter.visibility"
+      [filterName]="filter.label"
+      [valuePairs]="filter.data$ | async"
+      [selectedIds]="filter.selectedValues$ | async"
+      (change)="setFilterValue($event, filter.filterField)"
+    >
+    </app-filter>
+  </ng-container>
+  <app-accepting-filter
+    [filterName]="onlyWithDatesInNewStatusCountSettings.label"
+    *ngIf="onlyWithDatesInNewStatusCountSettings.visibility"
+    class="filter-item"
+  ></app-accepting-filter>
+</div>
+
+<div *ngIf="isResetButtonVisible" class="reset-filters-button" (click)="resetFilters()">
+  <ion-icon [name]="'close'"></ion-icon>
+</div>
+
+<pupa-droppable [hasBackdrop]="true" verticalPosition="bottom" [offsetY]="4" [viewportMargin]="8">
+  <pupa-droppable-trigger>
+    <pupa-button color="normal-light" [icon]="{ position: 'left', name: 'funnel' }">Фильтры</pupa-button>
+  </pupa-droppable-trigger>
+  <pupa-droppable-content>
+    <div class="filters-settings">
+      <div class="filter-setting" (click)="toggleProjectAndStageVisibility()">
+        <pupa-checkbox [value]="projectsAndStagesSettings.visibility">
+          {{ projectsAndStagesSettings.label }}
+        </pupa-checkbox>
+      </div>
+      <div class="filter-setting" (click)="toggleOnlyWithDatesInNewStatusCountVisibility()">
+        <pupa-checkbox [value]="onlyWithDatesInNewStatusCountSettings.visibility">
+          {{ onlyWithDatesInNewStatusCountSettings.label }}
+        </pupa-checkbox>
+      </div>
+      <div
+        class="filter-setting"
+        *ngFor="let filterSetting of filtersSettings"
+        (click)="toggleVisibility(filterSetting)"
+      >
+        <pupa-checkbox [value]="filterSetting.visibility">
+          {{ filterSetting.label }}
+        </pupa-checkbox>
+      </div>
+    </div>
+  </pupa-droppable-content>
+</pupa-droppable>

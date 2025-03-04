@@ -1,0 +1,25 @@
+.columns-selector {
+  max-width: 250px;
+  background-color: #fff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.24);
+  padding: 8px 16px 8px 16px;
+  font-size: 12px;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #b3b3b3;
+}
+
+span {
+  padding: 4px;
+}
+
+.settings-button {
+  font-size: 24px;
+  padding-left: 8px;
+  cursor: pointer;
+}
+
+.mat-stroked-button {
+  margin-top: 6px;
+  line-height: 24px;
+}

@@ -1,0 +1,13 @@
+<pupa-select-multiple
+  *ngIf="hasUsersEditPermission$ | async; else readOnlyList"
+  class="select-multiple"
+  [formControl]="rolesFormControl"
+  [options]="selectOptions"
+  [hasBackdrop]="true"
+></pupa-select-multiple>
+
+<ng-template #readOnlyList>
+  <div appTextOverflow>
+    {{ getRoleNameList() }}
+  </div>
+</ng-template>

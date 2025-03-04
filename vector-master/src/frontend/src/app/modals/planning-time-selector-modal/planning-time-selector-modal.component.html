@@ -1,0 +1,5 @@
+<app-time-selector
+  [formControl]="timeSelectorControl"
+  [maxMinutes]="maxPlannedMinutes$ | async"
+  (saved)="timeSelectorSavedHandler($event)"
+></app-time-selector>

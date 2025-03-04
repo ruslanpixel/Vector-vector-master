@@ -1,0 +1,37 @@
+<div class="breadcrumb-wrapper">
+  <div class="breadcrumb ellipsis-overflow">
+    <a class="link" [routerLink]="'/analytics/teams'">Подразделения</a>
+  </div>
+  <ng-container *ngIf="isOnTeamsPath$ | async">
+    <div *ngIf="teamName$ | async as teamName" class="breadcrumb">
+      <mat-icon>arrow_forward_ios</mat-icon
+      ><a class="link" [routerLink]="['/analytics/teams', teamId$ | async]" appTextOverflow>{{ teamName }}</a>
+    </div>
+    <div *ngIf="userName$ | async as userName" class="breadcrumb" appTextOverflow>
+      <mat-icon>arrow_forward_ios</mat-icon>{{ userName }}
+    </div>
+  </ng-container>
+</div>
+<div class="breadcrumb-wrapper">
+  <div class="breadcrumb ellipsis-overflow">
+    <a class="link" [routerLink]="'/analytics/projects'" appTextOverflow>Все проекты</a>
+  </div>
+  <ng-container *ngIf="!(isOnTeamsPath$ | async)">
+    <div *ngIf="projectName$ | async as projectName" class="breadcrumb">
+      <mat-icon>arrow_forward_ios</mat-icon
+      ><a class="link" [routerLink]="['/analytics/projects', projectId$ | async]" appTextOverflow>{{ projectName }}</a>
+    </div>
+    <div *ngIf="teamName$ | async as teamName" class="breadcrumb">
+      <mat-icon>arrow_forward_ios</mat-icon
+      ><a
+        class="link"
+        [routerLink]="['/analytics/projects', projectId$ | async, 'teams', teamId$ | async]"
+        appTextOverflow
+        >{{ teamName }}</a
+      >
+    </div>
+    <div *ngIf="userName$ | async as userName" class="breadcrumb" appTextOverflow>
+      <mat-icon>arrow_forward_ios</mat-icon>{{ userName }}
+    </div></ng-container
+  >
+</div>

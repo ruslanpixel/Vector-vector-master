@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netcoreapp2.2</TargetFramework>
+    <RestoreAdditionalProjectSources>
+      https://api.nuget.org/v3/index.json;
+      $(MSBuildThisFileDirectory)/../../../packages/nuget
+    </RestoreAdditionalProjectSources>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+    <CodeAnalysisRuleSet />
+    <DebugSymbols>false</DebugSymbols>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="ClosedXML" Version="0.95.3" />
+    <PackageReference Include="Flee" Version="1.2.2" />
+    <PackageReference Include="AutoMapper" Version="8.1.1" />
+    <PackageReference Include="MeisterSoft.Common.Images.Client" Version="1.0.0-alpha.233446e" />
+    <PackageReference Include="MeisterSoft.Common.Pagination" Version="1.0.0-beta.237c6b4" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="2.2.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Http" Version="2.2.2" />
+    <PackageReference Include="Microsoft.ML" Version="1.4.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\MeisterSoft.Common\MeisterSoft.Common.csproj" />
+    <ProjectReference Include="..\MeisterSoft.Vector.Charting\MeisterSoft.Vector.Charting.csproj" />
+    <ProjectReference Include="..\MeisterSoft.Vector.CheckListFileParsing\MeisterSoft.Vector.CheckListFileParsing.csproj" />
+    <ProjectReference Include="..\MeisterSoft.Vector.Domain\MeisterSoft.Vector.Domain.csproj" />
+    <ProjectReference Include="..\MeisterSoft.Vector.Shared\MeisterSoft.Vector.Shared.csproj" />
+    <ProjectReference Include="..\MeisterSoft.Vector.TemplateTasksFileParsing\MeisterSoft.Vector.TemplateTasksFileParsing.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Models\Comments\" />
+  </ItemGroup>
+
+</Project>

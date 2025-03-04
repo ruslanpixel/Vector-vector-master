@@ -1,0 +1,133 @@
+<mat-card class="header-controls">
+  <div class="control-buttons">
+    <app-duration-selector [showErrors]="false" [formControl]="durationSelector"> </app-duration-selector>
+    <app-excel-report-button
+      appDownloadReport
+      [downloadReportService]="workPlanExcelReportService"
+      class="excel-report-button"
+    ></app-excel-report-button>
+  </div>
+
+  <div>
+    <ng-container *ngFor="let column of workPlanColumnsService.columns">
+      <app-header-cell
+        class="header-filters"
+        *ngIf="column.hasFilter"
+        [column]="column"
+        [hasFilter]="true"
+        (sortOrderChanged)="refreshSortOrderForColumn(column)"
+        (filterChanged)="refresh()"
+      >
+      </app-header-cell>
+    </ng-container>
+  </div>
+
+  <div class="control-buttons">
+    <button class="toggle-button" mat-stroked-button color="warn" (click)="resetAllFilters()">
+      Сбросить все фильтры
+    </button>
+
+    <ng-container
+      ><app-table-columns-selector
+        [columns]="workPlanColumnsService.columns"
+        [columnsVisibilityMap]="columnsVisibilityMap"
+        (saveColumnsVisibilityToLocalStorage)="saveColumnsVisibilityToLocalStorage()"
+        (setDefaultColumnsVisibility)="setColumnsVisibility(workPlanColumnsService.columns)"
+      ></app-table-columns-selector
+    ></ng-container>
+
+    <ng-container><app-hint-information></app-hint-information></ng-container>
+  </div>
+</mat-card>
+
+<mat-card class="report-card">
+  <div class="table-wrapper" #wrapper>
+    <app-empty *ngIf="empty$ | async"></app-empty>
+    <app-loader *ngIf="loading$ | async"></app-loader>
+
+    <div class="static-table">
+      <table class="legend-table">
+        <thead>
+          <tr>
+            <ng-container *ngFor="let column of workPlanColumnsService.columns">
+              <app-header-cell
+                *ngIf="columnsVisibilityMap.get(column.entityName)"
+                [column]="column"
+                [hasSorting]="true"
+                (sortOrderChanged)="refreshSortOrderForColumn(column)"
+                (filterChanged)="refresh()"
+              >
+              </app-header-cell>
+            </ng-container>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let row of filteredStaticData$ | async; trackBy: trackByFn" (click)="openTaskInfo(row.taskId)">
+            <td
+              *ngIf="columnsVisibilityMap.get(workPlanColumnsService.projectNameColumn.entityName)"
+              class="fixed-width"
+              appTextOverflow
+            >
+              {{ row.projectName.value }}
+            </td>
+            <td *ngIf="columnsVisibilityMap.get(workPlanColumnsService.projectColumn.entityName)" appTextOverflow>
+              {{ row.project.value }}
+            </td>
+            <td
+              *ngIf="columnsVisibilityMap.get(workPlanColumnsService.stageColumn.entityName)"
+              class="fixed-width"
+              appTextOverflow
+            >
+              {{ row.stage?.value }}
+            </td>
+            <td
+              *ngIf="columnsVisibilityMap.get(workPlanColumnsService.markColumn.entityName)"
+              class="fixed-width"
+              appTextOverflow
+            >
+              {{ row.stageMark?.value }}
+            </td>
+            <td
+              *ngIf="columnsVisibilityMap.get(workPlanColumnsService.taskColumn.entityName)"
+              class="task-column"
+              appTextOverflow
+            >
+              {{ row.task.value }}
+            </td>
+            <td *ngIf="columnsVisibilityMap.get(workPlanColumnsService.userTaskStatusColumn.entityName)">
+              <div class="status-badge" [ngClass]="row.userTaskStatus.value | lowercase">
+                {{ 'TASK_STATUS.' + row.userTaskStatus.value | formatTranslationKey | translate }}
+              </div>
+            </td>
+
+            <app-skeleton-cell
+              *ngIf="columnsVisibilityMap.get(workPlanColumnsService.employeeColumn.entityName)"
+              class="fixed-width"
+              appTextOverflow
+              [value]="getUserRepresentationById(row.userId) | async"
+            >
+            </app-skeleton-cell>
+
+            <td
+              *ngIf="columnsVisibilityMap.get(workPlanColumnsService.teamsColumn.entityName)"
+              class="fixed-width"
+              appTextOverflow
+            >
+              {{ getTeamsRepresentation(row.teams) }}
+            </td>
+            <td *ngIf="columnsVisibilityMap.get(startColumn.entityName)">
+              {{ row.taskDateRange?.start | formattedDate }}
+            </td>
+            <td *ngIf="columnsVisibilityMap.get(endColumn.entityName)">
+              {{ row.taskDateRange?.end | formattedDate }}
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <app-data-view-table #dataView [header]="header$ | async" [dynamicData]="dynamicReportData$ | async">
+    </app-data-view-table>
+  </div>
+</mat-card>

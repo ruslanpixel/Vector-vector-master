@@ -1,0 +1,70 @@
+<div class="content">
+  <app-empty class="empty-placeholder" *ngIf="isEmpty$ | async" label="Параметры отсутствуют"></app-empty>
+
+  <div class="labor-wrapper">
+    <div class="labor-wrapper__label">Трудозатраты (чел.ч.):</div>
+    <div class="labor-wrapper__input-box">
+      <pupa-input
+        class="labor-wrapper__input"
+        [formControl]="laborFormControl"
+        id="labor"
+        [type]="'number'"
+        [size]="'small'"
+      ></pupa-input>
+      <pupa-button
+        class="labor-wrapper__button"
+        *appPermissionAccess="['StageMarkParameterValues.Edit']"
+        (onclick)="setLabor()"
+        kind="outlined"
+        size="small"
+        color="normal"
+      >
+        Установить трудозатраты</pupa-button
+      >
+    </div>
+    <ul class="errors-list">
+      <li class="errors-list__error" *ngFor="let error of checkShortErrorValues$ | async">
+        {{ 'LABOR_PREDICTION_CHECK_SHORT_ERROR_TYPE.' + error | formatTranslationKey | translate }}
+      </li>
+    </ul>
+  </div>
+
+  <div class="parameters" *ngIf="!(isEmpty$ | async)">
+    <ng-container *ngIf="stageMarkParameters$ | async as stageMarkParameters">
+      <ng-container *ngIf="stageMarkParametersValue$ | async as stageMarkParametersValue">
+        <ng-container *ngIf="stageMarkDetail$ | async as stageMarkDetail">
+          <div class="parameters__label">Параметры:</div>
+          <app-stage-mark-parameters
+            [markParameters]="stageMarkParameters"
+            [markParameterValues]="stageMarkParametersValue"
+            [isStageMarkInStatusDone]="stageMarkDetail.status === stageMarkStatus.Done"
+            [canEditStageMarkParameters]="canEditStageMarkParameters$ | async"
+            (markParameterValuesChange)="updateChangedMarkValues($event)"
+          ></app-stage-mark-parameters></ng-container
+      ></ng-container>
+    </ng-container>
+  </div>
+
+  <div class="button-box" *ngIf="!(isEmpty$ | async) && (canEditStageMarkParameters$ | async)">
+    <pupa-button
+      class="button"
+      (onclick)="saveParameters()"
+      kind="outlined"
+      size="medium"
+      color="normal"
+      [icon]="{ name: 'save', position: 'left' }"
+    >
+      Сохранить</pupa-button
+    >
+    <pupa-button
+      class="button"
+      (onclick)="getPrediction()"
+      kind="outlined"
+      size="medium"
+      color="normal"
+      [icon]="{ name: 'calculator', position: 'left' }"
+    >
+      Рассчитать трудозатраты</pupa-button
+    >
+  </div>
+</div>

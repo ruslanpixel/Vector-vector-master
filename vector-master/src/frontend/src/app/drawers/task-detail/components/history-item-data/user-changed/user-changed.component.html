@@ -1,0 +1,9 @@
+<div class="user-container" *ngIf="oldPerformerDisplayName$ | async">
+  <app-user-picture [user]="oldPerformer$ | async"></app-user-picture>
+  <div appTextOverflow>{{ oldPerformerDisplayName$ | async }}</div>
+</div>
+<mat-icon class="task-history-item-arrow">trending_flat</mat-icon>
+<div class="user-container" *ngIf="newPerformerDisplayName$ | async">
+  <app-user-picture [user]="newPerformer$ | async"></app-user-picture>
+  <div appTextOverflow>{{ newPerformerDisplayName$ | async }}</div>
+</div>

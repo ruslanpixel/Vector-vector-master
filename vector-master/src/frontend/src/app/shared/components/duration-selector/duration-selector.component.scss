@@ -1,0 +1,61 @@
+@import 'functions';
+
+:host {
+  display: block;
+  width: px(190);
+}
+
+.input-wrapper {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.date-picker {
+  box-sizing: border-box;
+  border-radius: px(8);
+  background-color: color(white);
+  outline: none;
+  color: color(text);
+  border: px(1) solid color(grey-apple);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  height: px(34);
+  width: px(190);
+  font-size: variable(font-size_base-text);
+  line-height: 1.14;
+  padding: px(4) px(8);
+
+  transition-duration: variable(transition-duration_common);
+  transition-timing-function: variable(transition-timing-function_common);
+  transition-property: background, border;
+
+  &:focus {
+    border: px(1) solid color(active);
+  }
+
+  &:disabled {
+    border: px(1) solid color(grey-apple);
+    color: color(grey-apple);
+    cursor: not-allowed;
+    user-select: none;
+
+    &::selection {
+      background: transparent;
+    }
+  }
+}
+
+.icon-button {
+  position: absolute;
+  top: px(5);
+  right: px(5);
+}
+
+.error {
+  color: color(accent);
+  font-size: px(12);
+  height: px(15);
+}

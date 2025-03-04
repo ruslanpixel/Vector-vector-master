@@ -1,0 +1,23 @@
+<app-drawer-layout drawerTitle="Фонд времени" [contentPaddingPx]="0" (closeClick)="close()">
+  <pupa-datagrid class="time-fund-grid" [manipulator]="datagridManipulator"> </pupa-datagrid>
+</app-drawer-layout>
+
+<ng-template #calendarHeaderCell let-params="params">
+  <app-calendar-header-cell [params]="params"></app-calendar-header-cell>
+</ng-template>
+
+<ng-template #calendarCell let-params="params">
+  <app-time-fund-calendar-cell [params]="params"></app-time-fund-calendar-cell>
+</ng-template>
+
+<ng-template #legendCell let-params="params">
+  <app-time-fund-legend-cell [params]="params"></app-time-fund-legend-cell>
+</ng-template>
+
+<ng-template #searchCell>
+  <pupa-search-field
+    (valueChange)="setFilterValue($event)"
+    placeholder="Поиск сотрудника"
+    class="search-field"
+  ></pupa-search-field>
+</ng-template>

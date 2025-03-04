@@ -1,0 +1,10 @@
+<pupa-icon-button
+  *ngIf="isVisible$ | async"
+  type="button"
+  color="light"
+  size="small-to-medium"
+  [active]="active$ | async"
+  (onclick)="enabled($event)"
+>
+  <ion-icon name="hand-left"></ion-icon>
+</pupa-icon-button>

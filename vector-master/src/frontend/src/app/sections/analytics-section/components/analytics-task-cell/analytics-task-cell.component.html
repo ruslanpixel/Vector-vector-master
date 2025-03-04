@@ -1,0 +1,16 @@
+<ng-container [ngSwitch]="value === null || rowData === null">
+  <span
+    class="task"
+    *ngSwitchCase="false"
+    (click)="openTaskInfo(rowData.taskId)"
+    [class.disabled]="rowData.taskId === '' ? true : null"
+    [class.clickable]="hasTasksReadPermission$ | async"
+    appTextOverflow
+  >
+    <div class="status-badge" [ngClass]="aggregateStatus | lowercase">
+      {{ 'TASK_STATUS.' + aggregateStatus | formatTranslationKey | translate }}
+    </div>
+    {{ value }}</span
+  >
+  <span *ngSwitchCase="true">-</span>
+</ng-container>

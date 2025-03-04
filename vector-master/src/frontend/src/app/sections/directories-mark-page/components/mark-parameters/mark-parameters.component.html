@@ -1,0 +1,50 @@
+<div class="formula-container">
+  <ng-container [ngSwitch]="isEditable$ | async">
+    <ng-container *ngSwitchCase="true">
+      <pupa-checkbox [formControl]="formulaIsEnabledControl" class="formula-avalability-checkbox"
+        >Включить критерий</pupa-checkbox
+      >
+      <pupa-input [formControl]="formulaControl" class="formula-input" placeholder="Формула"></pupa-input>
+      <pupa-button [disabled]="formulaControl.invalid || isFormulaEmpty" (onclick)="saveFormula()">
+        Сохранить
+      </pupa-button>
+    </ng-container>
+
+    <div class="part-mark-formula" *ngSwitchCase="false">
+      <pupa-checkbox [value]="formulaValue.isEnabled" [disabled]="true" class="formula-avalability-checkbox">
+        Включить критерий
+      </pupa-checkbox>
+      <div class="fake-input">
+        {{ !formulaValue.formula ? 'Формула пуста' : formulaValue.formula }}
+      </div>
+    </div>
+  </ng-container>
+
+  <div class="separator"></div>
+  <pupa-button (click)="checkLaborPrediction()">
+    Проверить
+  </pupa-button>
+</div>
+
+<div class="check-result-container" *ngIf="checkResult$ | async as checkResult">
+  <div class="check-result success" *ngIf="checkResult.success">
+    Формула и параметры валидны
+  </div>
+  <div class="check-result error" *ngIf="!checkResult.success">
+    <app-labor-prediction-check-errors [errors]="checkErrors$ | async"></app-labor-prediction-check-errors>
+  </div>
+</div>
+
+<app-mark-parameter
+  *ngFor="let parameter of markParameters$ | async; trackBy: trackById"
+  [parameter]="parameter"
+  [variableNames]="markParameterVariableNames$ | async"
+></app-mark-parameter>
+<pupa-button
+  *ngIf="isEditable$ | async"
+  size="small"
+  (click)="addParameter()"
+  [icon]="{ name: 'add-circle', position: 'left' }"
+>
+  Добавить параметр
+</pupa-button>

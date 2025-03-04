@@ -1,0 +1,23 @@
+@import 'functions';
+
+:host {
+  display: block;
+  background-color: color(white);
+  border-radius: px(16);
+  padding: px(16);
+  max-width: px(300);
+}
+
+.message {
+  margin-bottom: px(16);
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.button-action {
+  margin-right: px(4);
+}

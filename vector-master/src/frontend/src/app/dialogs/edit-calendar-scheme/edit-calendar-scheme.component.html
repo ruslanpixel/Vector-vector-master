@@ -1,0 +1,40 @@
+<h1 mat-dialog-title>Настрока схемы календаря</h1>
+
+<form class="scheme-form" [formGroup]="calendarSchemeForm">
+  <section class="scheme-form__week-days week-days-block">
+    <h4 class="week-days-block__element week-days-block__element_title">
+      Рабочие дни
+    </h4>
+    <mat-checkbox class="week-days-block__element" formControlName="1">Понедельник</mat-checkbox>
+    <mat-checkbox class="week-days-block__element" formControlName="2">Вторник</mat-checkbox>
+    <mat-checkbox class="week-days-block__element" formControlName="3">Среда</mat-checkbox>
+    <mat-checkbox class="week-days-block__element" formControlName="4">Четверг</mat-checkbox>
+    <mat-checkbox class="week-days-block__element" formControlName="5">Пятница</mat-checkbox>
+    <mat-checkbox class="week-days-block__element" formControlName="6">Суббота</mat-checkbox>
+    <mat-checkbox class="week-days-block__element" formControlName="0">Воскресенье</mat-checkbox>
+  </section>
+  <section class="scheme-form__working-hours working-hours-block">
+    <mat-form-field class="working-hours-block__element">
+      <span class="working-hours-block__element_title" matPrefix>Рабочих часов в день: &nbsp;</span>
+      <input
+        formControlName="workingHours"
+        matInput
+        type="number"
+        [min]="workingHoursRange.min"
+        [max]="workingHoursRange.max"
+      />
+    </mat-form-field>
+  </section>
+</form>
+
+<div mat-dialog-actions>
+  <button mat-stroked-button color="warn" (click)="closeDialog()">Отмена</button>
+  <button
+    mat-flat-button
+    color="accent"
+    [mat-dialog-close]="extractResultScheme()"
+    [disabled]="calendarSchemeForm.invalid"
+  >
+    Сохранить
+  </button>
+</div>

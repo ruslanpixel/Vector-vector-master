@@ -1,0 +1,9 @@
+<app-empty *ngIf="empty$ | async"></app-empty>
+
+<div class="team" *ngFor="let team of teams$ | async">
+  <ion-icon class="team__icon" name="people"></ion-icon>
+  <div class="team__info">
+    <div class="name">{{ team.name }}</div>
+    <div class="count">Участников: {{ team.usersCount }}</div>
+  </div>
+</div>

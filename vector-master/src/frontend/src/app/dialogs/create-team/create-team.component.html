@@ -1,0 +1,17 @@
+<ng-container [ngSwitch]="isEditing">
+  <h2 mat-dialog-title *ngSwitchCase="false">Создать подразделение</h2>
+  <h2 mat-dialog-title *ngSwitchCase="true">Изменить подразделение</h2>
+</ng-container>
+
+<mat-dialog-content>
+  <div [formGroup]="form">
+    <mat-form-field>
+      <input matInput type="text" formControlName="name" />
+    </mat-form-field>
+  </div>
+</mat-dialog-content>
+
+<mat-dialog-actions>
+  <button mat-button [mat-dialog-close]="null">Отмена</button>
+  <button mat-button (click)="submitForm()" color="primary" [disabled]="form.invalid">Сохранить</button>
+</mat-dialog-actions>

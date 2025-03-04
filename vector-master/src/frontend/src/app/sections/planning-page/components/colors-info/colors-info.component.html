@@ -1,0 +1,42 @@
+<div class="info" [class.is-opened]="isOpened" (mousedown)="$event.stopPropagation()">
+  <div class="label" *ngIf="(mode$ | async) === planningPageMode.Plan">
+    <div class="color-item">
+      <span class="color-circle service-tasks"></span>
+      <span class="color-label">С общими задачами</span>
+    </div>
+    <div class="color-item">
+      <span class="color-circle normal"></span>
+      <span class="color-label">Норма</span>
+    </div>
+    <div class="color-item">
+      <span class="color-circle free"></span>
+      <span class="color-label">Незапланированное время</span>
+    </div>
+    <div class="color-item">
+      <span class="color-circle over"></span>
+      <span class="color-label">Сверхурочная работа</span>
+    </div>
+  </div>
+  <div class="label" *ngIf="(mode$ | async) === planningPageMode.Fact">
+    <div class="color-item">
+      <span class="color-circle new"></span>
+      <span class="color-label">Ожидает подтверждения</span>
+    </div>
+    <div class="color-item">
+      <span class="color-circle accepted"></span>
+      <span class="color-label">Подтверждено</span>
+    </div>
+    <div class="color-item">
+      <span class="color-circle declined"></span>
+      <span class="color-label">Отклонено</span>
+    </div>
+    <div class="color-item">
+      <span class="color-circle fixed"></span>
+      <span class="color-label">Исправлено</span>
+    </div>
+  </div>
+  <div class="icon" [ngSwitch]="isOpened" (click)="toggle()">
+    <span *ngSwitchCase="false">?</span>
+    <ion-icon *ngSwitchCase="true" name="close"></ion-icon>
+  </div>
+</div>

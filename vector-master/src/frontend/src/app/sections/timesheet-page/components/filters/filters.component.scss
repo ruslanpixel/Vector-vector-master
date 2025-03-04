@@ -1,0 +1,67 @@
+@import 'functions';
+
+:host {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.filters {
+  display: flex;
+  align-items: center;
+  height: px(54);
+}
+
+.filter {
+  margin-right: px(16);
+  display: none;
+
+  &.is-visible {
+    display: block;
+  }
+}
+
+.filter-remove-button {
+  color: color(text);
+  display: flex;
+  align-items: center;
+  font-size: px(14);
+  margin-bottom: px(4);
+  cursor: pointer;
+
+  .filter-remove-button-icon {
+    color: color(grey-ivory);
+    margin-right: px(3);
+  }
+}
+
+.filter-settings {
+  width: px(143);
+  box-sizing: border-box;
+  padding: px(10);
+}
+
+.filter-setting {
+  margin-bottom: px(6);
+}
+
+.filter-buttons {
+  display: flex;
+  align-items: center;
+}
+
+.clear-filters-button {
+  margin-left: px(11);
+}
+
+.clear-button-icon {
+  position: relative;
+  top: px(2);
+
+  .trash-icon {
+    font-size: px(8);
+    position: absolute;
+    bottom: px(1);
+    right: px(-3);
+  }
+}

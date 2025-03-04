@@ -1,0 +1,48 @@
+@import 'functions';
+
+:host {
+  display: flex;
+  align-items: center;
+  margin-left: rems(0.3);
+}
+
+.page-selector {
+  display: inline-flex;
+  align-items: center;
+  height: rems(2);
+  background-color: color(white);
+  border-radius: rems(0.5);
+  border: 1px solid color(grey-ivory);
+  & input {
+    display: flex;
+    align-items: center;
+    background-color: transparent;
+    border: 0;
+    width: rems(1.5);
+    min-width: rems(1.5);
+    max-width: rems(1.5);
+    text-align: right;
+    margin: 0 rems(0.3);
+  }
+  &__next {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: rems(1.8);
+    min-height: rems(1.8);
+    margin: rems(0.1);
+    cursor: pointer;
+    border-radius: rems(0.4);
+    &:hover {
+      background-color: color(grey-apple);
+    }
+  }
+  &__page-number {
+    display: flex;
+    align-items: center;
+    margin-right: rems(0.3);
+    width: rems(2);
+    min-width: rems(2);
+    max-width: rems(2);
+  }
+}

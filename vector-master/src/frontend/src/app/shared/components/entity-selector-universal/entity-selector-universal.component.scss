@@ -1,0 +1,24 @@
+mat-form-field {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+::ng-deep .mat-select-panel {
+  height: 100%;
+}
+
+.dropdown-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: stretch;
+  height: 100%;
+}
+
+.field-container {
+  padding: 16px 16px 0;
+}
+
+.options-container {
+  overflow: auto;
+  overscroll-behavior: contain;
+}

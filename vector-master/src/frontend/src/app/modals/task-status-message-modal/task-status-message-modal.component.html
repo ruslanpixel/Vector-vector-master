@@ -1,0 +1,10 @@
+<div class="title">
+  Сообщение
+</div>
+<pupa-textarea class="textarea" resize="both" [formControl]="formControl"></pupa-textarea>
+<div class="actions">
+  <pupa-button class="button-action" (click)="cancel()">Отмена</pupa-button>
+  <pupa-button [disabled]="formControl.invalid" color="alert" class="button-action" (click)="confirm()">
+    Подтвердить
+  </pupa-button>
+</div>

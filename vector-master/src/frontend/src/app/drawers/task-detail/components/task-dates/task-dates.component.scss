@@ -1,0 +1,42 @@
+@import 'functions';
+
+:host {
+  position: relative;
+  display: flex;
+  width: px(587);
+  height: 100%;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.filters {
+  height: px(70);
+  flex-shrink: 0;
+  padding: 0 px(24);
+  box-sizing: border-box;
+}
+
+.filters-group {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-gap: px(8);
+}
+
+.filter-property {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.filter-label {
+  font-size: px(12);
+  color: color(grey-light);
+  margin-bottom: px(3);
+}
+
+.virtual-scroll-viewport {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow-y: scroll;
+}

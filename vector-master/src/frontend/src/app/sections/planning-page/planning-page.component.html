@@ -1,0 +1,57 @@
+<div class="planning-loader-complex" *ngIf="isLoading$ | async">
+  <div class="planning-legend-loader-placeholder"></div>
+  <app-loader class="app-loader"></app-loader>
+</div>
+<div class="tools">
+  <app-duration-selector class="duration-selector" [formControl]="durationSelector"></app-duration-selector>
+  <div class="header-buttons">
+    <app-filters></app-filters>
+
+    <pupa-chip-tabs class="mode-tabs">
+      <pupa-chip-tabs-item
+        [isActive]="(mode$ | async) === planningPageMode.Plan"
+        (click)="setActiveMode(planningPageMode.Plan)"
+      >
+        План
+      </pupa-chip-tabs-item>
+      <pupa-chip-tabs-item
+        [isActive]="(mode$ | async) === planningPageMode.Fact"
+        (click)="setActiveMode(planningPageMode.Fact)"
+      >
+        Факт
+      </pupa-chip-tabs-item>
+    </pupa-chip-tabs>
+
+    <pupa-button
+      *appPermissionAccess="['TimeFund.ReadOnlyMyTeams']"
+      class="time-fund-button"
+      [icon]="{ name: 'people', position: 'left' }"
+      (click)="openTimeFund()"
+    >
+      Мои сотрудники
+    </pupa-button>
+  </div>
+</div>
+<div class="legend-box-shadow"></div>
+<app-empty class="app-empty" *ngIf="isEmpty$ | async"></app-empty>
+<pupa-datagrid class="planning-grid" [manipulator]="datagridManipulator"> </pupa-datagrid>
+<app-colors-info class="color-info"></app-colors-info>
+<app-excel-report-button
+  class="excel-report-button"
+  appDownloadReport
+  [downloadReportService]="planningExcelReportService"
+  [disabled]="isEmpty$ | async"
+  (mousedown)="$event.stopPropagation()"
+></app-excel-report-button>
+
+<ng-template #calendarHeaderCell let-params="params">
+  <app-calendar-header-cell [params]="params"></app-calendar-header-cell>
+</ng-template>
+
+<ng-template #calendarCell let-params="params">
+  <app-calendar-cell [params]="params"></app-calendar-cell>
+</ng-template>
+
+<ng-template #legendCell let-params="params">
+  <app-legend-cell [params]="params"></app-legend-cell>
+</ng-template>

@@ -1,0 +1,27 @@
+<mat-icon cdkOverlayOrigin #trigger="cdkOverlayOrigin" (click)="openColumnsSelectorDialog()" class="settings-button"
+  >settings</mat-icon
+>
+
+<ng-template
+  cdkConnectedOverlay
+  (backdropClick)="close()"
+  (detach)="onOverlayDetach()"
+  [cdkConnectedOverlayHasBackdrop]="true"
+  [cdkConnectedOverlayOrigin]="trigger"
+  [cdkConnectedOverlayOpen]="tableColumnsSelectorOverlayIsVisible"
+  [cdkConnectedOverlayBackdropClass]="'cdk-overlay-transparent-backdrop'"
+  ><div class="columns-selector">
+    <label *ngFor="let column of columns">
+      <mat-checkbox
+        [disabled]="disabledColumnSelectors.includes(column.entityName)"
+        [checked]="columnsVisibilityMap.get(column.entityName)"
+        (change)="onChangeVisibility(column.entityName, $event.checked)"
+      >
+        {{ column.name }}
+      </mat-checkbox>
+    </label>
+    <button mat-stroked-button color="accent" (click)="resetColumnsVisibility()">
+      Сброс колонок
+    </button>
+  </div>
+</ng-template>

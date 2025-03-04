@@ -1,0 +1,22 @@
+<mat-card class="section-content-card">
+  <app-documents-list
+    [documentsList]="documents$ | async"
+    [loading]="isLoading$ | async"
+    [loadingListItemsCount]="currentPageSize$ | async"
+    (deleteDocument)="deleteDocument($event)"
+  >
+  </app-documents-list>
+  <mat-paginator
+    [length]="totalItemsCount$ | async"
+    [pageSize]="defaultPageSize"
+    [showFirstLastButtons]="true"
+    [disabled]="isLoading$ | async"
+    [pageSizeOptions]="[5, 8, 10, 25, 100]"
+    (page)="refreshDocumentsByPageNumber($event.pageIndex, $event.pageSize)"
+  >
+  </mat-paginator>
+</mat-card>
+
+<ng-container *appPermissionAccess="['Projects.Edit']">
+  <app-fixed-add-button (click)="openAttachDocumentsDialog()"></app-fixed-add-button>
+</ng-container>

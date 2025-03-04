@@ -1,0 +1,69 @@
+import { UserRole } from '@app/declarations/enums/user-role.enum';
+
+export const ROLE_ACCESS_PATHS_MAP_CONST: Map<string, string[]> = new Map([
+  [
+    UserRole.economist,
+    [
+      '/',
+      '/projects',
+      '/projects/*',
+      '/document/',
+      '/document/*',
+      '/work-plan',
+      '/directories',
+      '/directories/*',
+      '/analytics',
+      '/analytics/*'
+    ]
+  ],
+  [
+    UserRole.director,
+    [
+      '/',
+      '/projects',
+      '/projects/*',
+      '/document/',
+      '/document/*',
+      '/work-plan',
+      '/directories',
+      '/directories/*',
+      '/analytics',
+      '/analytics/*'
+    ]
+  ],
+  [UserRole.admin, ['/', '/admin-panel', '/admin-panel/*', '/directories', '/directories/*']],
+  [UserRole.user, ['/', '/timesheet', '/timesheet/*']],
+  [
+    UserRole.projectManager,
+    [
+      '/',
+      '/projects',
+      '/projects/*',
+      '/document/',
+      '/document/*',
+      '/directories',
+      '/directories/*',
+      '/analytics',
+      '/analytics/*'
+    ]
+  ],
+  [
+    UserRole.teamleader,
+    [
+      '/',
+      '/planning',
+      '/planning/*',
+      '/planning-old',
+      '/planning-old/*',
+      '/timesheet',
+      '/timesheet/*',
+      '/directories',
+      '/directories/*',
+      '/analytics',
+      '/analytics/*',
+      '/document/',
+      '/document/*'
+    ]
+  ],
+  [UserRole.accountManager, ['/', '/admin-panel', '/admin-panel/*']]
+]);

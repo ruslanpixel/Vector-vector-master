@@ -1,0 +1,31 @@
+<ul>
+  <ng-container *ngFor="let error of errors" [ngSwitch]="error.type">
+    <ng-container *ngSwitchCase="laborPredictionErrorType.SamplesWithEmptyParameters">
+      <ng-container
+        [ngTemplateOutlet]="stageMarkErrorTree"
+        [ngTemplateOutletContext]="{ $implicit: error }"
+      ></ng-container>
+    </ng-container>
+
+    <ng-container *ngSwitchCase="laborPredictionWrongFormulaErrorType.CannotCalculate">
+      <ng-container
+        [ngTemplateOutlet]="stageMarkErrorTree"
+        [ngTemplateOutletContext]="{ $implicit: error }"
+      ></ng-container>
+    </ng-container>
+
+    <ng-container *ngSwitchDefault>
+      <li>
+        {{ error.text }}
+        <app-labor-prediction-check-errors
+          *ngIf="error.children.length > 0"
+          [errors]="error.children"
+        ></app-labor-prediction-check-errors>
+      </li>
+    </ng-container>
+  </ng-container>
+</ul>
+
+<ng-template #stageMarkErrorTree let-error>
+  <li>{{ error.text }} <span class="more-info" (click)="openStageMarksTree(error.content.tree)">Подробнее</span></li>
+</ng-template>

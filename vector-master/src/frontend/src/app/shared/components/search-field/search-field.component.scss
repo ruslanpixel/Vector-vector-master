@@ -1,0 +1,13 @@
+:host {
+  width: 100%;
+  height: auto;
+}
+
+input.mat-input {
+  width: unset !important;
+  max-width: unset !important;
+}
+
+.search-field {
+  width: 100%;
+}

@@ -1,0 +1,11 @@
+:host {
+  display: block;
+  word-break: break-word;
+}
+
+a,
+a:visited {
+  cursor: pointer;
+  color: blue;
+  text-decoration: none;
+}

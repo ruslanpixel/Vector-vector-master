@@ -1,0 +1,47 @@
+@import 'functions';
+
+:host {
+  display: block;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.loader-container {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1;
+  background: color(white);
+}
+
+.document-message {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: px(30);
+}
+
+.document-wrapper {
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+}
+
+.canvas-wrapper {
+  width: fit-content;
+  height: fit-content;
+  position: relative;
+  padding: px(8);
+}
+
+.hidden {
+  visibility: hidden;
+}

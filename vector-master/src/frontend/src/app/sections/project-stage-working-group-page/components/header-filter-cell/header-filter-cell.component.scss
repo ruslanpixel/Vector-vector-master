@@ -1,0 +1,15 @@
+:host {
+  font-size: 14px;
+}
+
+mat-icon {
+  opacity: 0.5;
+
+  &.applied {
+    opacity: 1;
+  }
+}
+
+.filter-selector-box {
+  width: 300px;
+}

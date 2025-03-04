@@ -1,0 +1,21 @@
+:host {
+  height: 60vh;
+  min-width: 35vw;
+  max-width: 800px;
+  box-sizing: border-box;
+
+  display: flex;
+  flex-flow: column;
+}
+
+mat-dialog-content {
+  position: relative;
+  flex: 1;
+
+  display: flex;
+  flex-flow: column;
+}
+
+mat-selection-list {
+  overflow: auto;
+}

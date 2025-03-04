@@ -1,0 +1,37 @@
+<div class="wrapper" cdkOverlayOrigin #trigger="cdkOverlayOrigin">
+  <div>{{ column.name }}</div>
+
+  <div class="command-buttons">
+    <div class="command" *ngIf="hasFilter" [class.action-applied]="filterApplied" (click)="open()">
+      <mat-icon>filter_list</mat-icon>
+    </div>
+
+    <div *ngIf="hasSorting" class="command" [ngSwitch]="sortOrder" (click)="changeSortOrder()">
+      <mat-icon *ngSwitchCase="SortOrder.None">unfold_more</mat-icon>
+      <mat-icon class="action-applied" *ngSwitchCase="SortOrder.Ascending">arrow_drop_up</mat-icon>
+      <mat-icon class="action-applied" *ngSwitchCase="SortOrder.Descending">arrow_drop_down</mat-icon>
+    </div>
+  </div>
+  <ng-container></ng-container>
+</div>
+
+<ng-template
+  cdkConnectedOverlay
+  (backdropClick)="close()"
+  (detach)="onOverlayDetach()"
+  [cdkConnectedOverlayHasBackdrop]="true"
+  [cdkConnectedOverlayOrigin]="trigger"
+  [cdkConnectedOverlayOpen]="isOpen"
+  [cdkConnectedOverlayBackdropClass]="'cdk-overlay-transparent-backdrop'"
+>
+  <div class="filter-selector-box">
+    <app-filter-selector
+      [valuePairs]="column.values"
+      [selectedIds]="column.filteredItems"
+      (canceled)="canceled()"
+      (applied)="applied($event)"
+      (resetFilter)="resetFilter()"
+    >
+    </app-filter-selector>
+  </div>
+</ng-template>

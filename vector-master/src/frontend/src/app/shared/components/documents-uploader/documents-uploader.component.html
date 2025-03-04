@@ -1,0 +1,7 @@
+<app-drop-area (dropped)="uploadFiles($event)"></app-drop-area>
+
+<mat-list>
+  <ng-container *ngFor="let upload of filesToUpload">
+    <app-uploads-list-item [item]="upload" (removed)="removeFileFromList(upload)"></app-uploads-list-item>
+  </ng-container>
+</mat-list>

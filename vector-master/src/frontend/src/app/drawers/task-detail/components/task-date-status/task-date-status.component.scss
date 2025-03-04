@@ -1,0 +1,56 @@
+@import 'functions';
+
+:host {
+  display: block;
+}
+
+.status-box {
+  display: flex;
+  align-items: center;
+  padding: px(10);
+  border-radius: px(8);
+
+  &.can-change:hover,
+  &.selected {
+    background-color: color(grey-hovered);
+  }
+}
+
+.status-selector {
+  display: flex;
+
+  .status {
+    padding: px(4);
+    margin: 0 px(4);
+    border-radius: px(4);
+    cursor: pointer;
+
+    &:hover {
+      background-color: color(accent);
+      color: color(white);
+    }
+  }
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: px(18);
+
+  &.new {
+    color: color(planning-cell-day-new);
+  }
+
+  &.fixed {
+    color: color(planning-cell-day-fixed);
+  }
+
+  &.accepted {
+    color: color(planning-cell-day-accepted);
+  }
+
+  &.declined {
+    color: color(planning-cell-day-declined);
+  }
+}

@@ -1,0 +1,33 @@
+@import 'functions';
+@import './../../document-viewer.scss';
+
+:host {
+  display: flex;
+  z-index: 2;
+  background-color: color(main-dark);
+  align-items: center;
+
+  &.is-full-screen {
+    height: $control-panel-height;
+    padding: 0 rems(1) 0 rems(1);
+  }
+}
+
+.wrapper {
+  display: flex;
+  width: 100%;
+  height: rems(2);
+}
+
+.left-panel {
+  display: flex;
+  position: relative;
+  align-items: center;
+}
+
+.right-panel {
+  margin-left: auto;
+  display: flex;
+  position: relative;
+  align-items: center;
+}

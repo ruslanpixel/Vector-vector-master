@@ -1,0 +1,51 @@
+@import 'functions';
+
+.filter-content {
+  display: flex;
+  flex-direction: column;
+  background-color: color(white);
+  width: px(330);
+  height: calc(100% - #{px(46)});
+  box-sizing: border-box;
+  position: relative;
+  overflow-y: auto;
+}
+
+.search-field {
+  width: 100%;
+  position: relative;
+  display: flex;
+  height: px(40);
+  padding: px(6) 0 0 px(8);
+}
+
+.project-label {
+  width: calc(100% - #{px(24)});
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding-left: px(4);
+}
+
+.project-code {
+  color: color(grey-light);
+  font-size: px(12);
+}
+
+.filter-item {
+  width: 100%;
+  padding: px(4) 0;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+
+  &__checkbox {
+    flex-shrink: 0;
+    margin-right: px(4);
+  }
+
+  &__label {
+    width: 100%;
+  }
+}

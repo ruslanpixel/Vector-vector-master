@@ -1,0 +1,12 @@
+<div class="container">
+  <span class="type">{{ statusToTitleMap.get(this.data.newStatus) }}</span>
+  <div class="content">
+    <app-task-status-old [status]="data.oldStatus"></app-task-status-old>
+    <mat-icon class="task-history-item-arrow">trending_flat</mat-icon>
+    <app-task-status-old [status]="data.newStatus"></app-task-status-old>
+  </div>
+  <div class="message" *ngIf="data.message">
+    <div class="cause-label">Причина:</div>
+    <div class="cause-text" appTextOverflow linesCount="2">{{ data.message }}</div>
+  </div>
+</div>

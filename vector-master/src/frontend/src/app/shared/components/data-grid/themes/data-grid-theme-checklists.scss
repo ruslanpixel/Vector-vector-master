@@ -1,0 +1,63 @@
+@mixin data-grid-theme-checklists {
+  .ag-header-row,
+  .ag-row {
+    border-bottom: 1px solid lightgray;
+    box-sizing: border-box;
+  }
+
+  .ag-header-cell {
+    color: rgba(0, 0, 0, 0.54);
+    font-size: 12px;
+    font-weight: 500;
+    pointer-events: none;
+  }
+
+  .ag-row .ag-cell {
+    display: flex;
+    align-items: center;
+  }
+
+  .ag-center-cols-viewport {
+    overflow: hidden;
+  }
+
+  .ag-cell {
+    outline: none;
+    padding-right: 10px;
+    box-sizing: border-box;
+  }
+
+  .ag-row-drag,
+  .ag-icon-grip {
+    width: 25px;
+    height: 100%;
+
+    display: flex;
+    align-items: center;
+
+    cursor: grab;
+  }
+
+  .ag-icon-grip::before {
+    content: 'drag_indicator';
+    font-family: 'Material Icons', serif;
+    font-size: 18px;
+  }
+
+  .ag-cell-value {
+    width: 100%;
+  }
+
+  .draggable-header-cell .ag-header-cell-label {
+    justify-content: center;
+  }
+
+  &.can-edit {
+    .ag-header-cell {
+      pointer-events: all;
+    }
+    .draggable-header-cell {
+      cursor: grab;
+    }
+  }
+}

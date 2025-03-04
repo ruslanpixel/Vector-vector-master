@@ -1,0 +1,16 @@
+<h2 mat-dialog-title>Изменение состава</h2>
+<mat-dialog-content>
+  <app-filter-field [formControl]="filterInput"></app-filter-field>
+
+  <mat-selection-list class="employees-list" (selectionChange)="selectionChangeHandler($event)">
+    <ng-container *ngFor="let item of employees$ | async">
+      <mat-list-option checkboxPosition="before" [selected]="item.selected" [value]="item.employee">
+        <h4 mat-line>{{ getUserTextRepresentation(item.employee) }}</h4>
+      </mat-list-option>
+    </ng-container>
+  </mat-selection-list>
+</mat-dialog-content>
+<div mat-dialog-actions>
+  <button mat-button mat-dialog-close>Закрыть</button>
+  <button mat-button [mat-dialog-close]="getSelectedEmployeesArray() | async">Сохранить</button>
+</div>

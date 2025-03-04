@@ -1,0 +1,135 @@
+@import 'functions';
+
+.step-container {
+  position: relative;
+  width: 100%;
+  height: calc(100vh - #{px(152)});
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.search-field {
+  flex-shrink: 0;
+}
+
+.checkbox {
+  margin-bottom: px(18);
+}
+
+.step-content {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.step-actions {
+  width: 100%;
+  height: px(40);
+  padding-top: px(16);
+
+  button {
+    margin-right: px(16);
+  }
+}
+
+.tree-node-folder {
+  display: flex;
+  overflow: hidden;
+  align-items: center;
+  height: px(36);
+  box-sizing: border-box;
+  padding: px(6);
+
+  .folder-name {
+    display: flex;
+    align-items: center;
+    font-size: px(14);
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .create-mark-button {
+    flex-shrink: 0;
+    display: none;
+  }
+
+  &:hover {
+    .create-mark-button {
+      display: block;
+    }
+  }
+}
+
+.tree-node-mark {
+  display: flex;
+  overflow: hidden;
+  align-items: center;
+  cursor: pointer;
+  opacity: 0.7;
+  height: px(36);
+  box-sizing: border-box;
+  padding: px(6);
+
+  &.available {
+    opacity: 1;
+  }
+
+  .mark-name {
+    font-size: px(14);
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .create-part-mark-button {
+    flex-shrink: 0;
+    display: none;
+  }
+
+  &:hover {
+    .create-part-mark-button {
+      display: block;
+    }
+  }
+}
+
+.tree-node-park-mark {
+  display: flex;
+  overflow: hidden;
+  align-items: center;
+  cursor: pointer;
+  opacity: 0.7;
+  height: 100%;
+  box-sizing: border-box;
+  padding: px(6);
+
+  &.available {
+    opacity: 1;
+  }
+
+  .part-mark-name {
+    font-size: px(14);
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+}
+
+.node-icon {
+  font-size: px(13);
+  height: auto;
+  color: color(active);
+  margin-right: px(7);
+}
+
+.node-checkbox {
+  margin-right: px(7);
+}

@@ -1,0 +1,43 @@
+<header class="header">
+  <img src="/assets/logo.svg" class="header__logo" alt="logo" />
+  <div class="header__menu">
+    <ng-container *ngFor="let link of appLinks">
+      <a
+        class="header__menu-item"
+        *appPermissionGroupAccess="link.requiredPermissionGroupName"
+        [routerLink]="link.url"
+        routerLinkActive="header__menu-item--active"
+      >
+        {{ link.title }}
+      </a>
+    </ng-container>
+  </div>
+  <div class="header__user" *ngIf="currentUser">
+    <ng-container *ngFor="let button of additionalButtons">
+      <pupa-button
+        *appPermissionAccess="button.permissions"
+        size="small"
+        color="normal-light"
+        class="additional-button"
+        [icon]="{ name: button.icon, position: 'left' }"
+        (click)="button.clickHandler()"
+      >
+        {{ button.content }}
+      </pupa-button>
+    </ng-container>
+    <span class="header__user-name">
+      {{ currentUser | userTextRepresentation }}
+    </span>
+    <app-user-picture [user]="currentUser"></app-user-picture>
+    <pupa-icon-button class="header__user-logout-button" size="medium" color="dark" (click)="logout()">
+      <ion-icon name="enter-outline"></ion-icon>
+    </pupa-icon-button>
+  </div>
+</header>
+<div class="content-wrapper">
+  <app-loader class="app-loader" *ngIf="isLoaderVisible$ | async"></app-loader>
+  <ng-container [ngSwitch]="error$ | async">
+    <ng-content *ngSwitchCase="null"></ng-content>
+    <app-layout-error *ngSwitchDefault [error]="error$ | async"></app-layout-error>
+  </ng-container>
+</div>

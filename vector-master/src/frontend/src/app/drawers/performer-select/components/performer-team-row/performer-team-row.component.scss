@@ -1,0 +1,54 @@
+@import 'functions';
+
+:host {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  padding: px(14) 0 px(14) px(24);
+}
+
+.expand-button {
+  margin-right: px(6);
+}
+
+.team-name {
+  padding-left: px(12);
+  font-size: px(16);
+  color: color(text);
+  width: 100%;
+  overflow: hidden;
+}
+
+.team-icon {
+  color: #808080;
+}
+
+.performer {
+  padding: px(14) px(14) px(14) px(24);
+
+  &:hover {
+    background-color: #e9e0e0 !important;
+    cursor: pointer;
+  }
+
+  &__disabled {
+    opacity: 0.7;
+
+    &:hover {
+      cursor: default;
+    }
+  }
+}
+
+.performer:nth-child(even) {
+  background-color: color(white);
+}
+
+.performer:nth-child(odd) {
+  background-color: #fcf6f6;
+}

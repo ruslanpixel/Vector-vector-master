@@ -1,0 +1,216 @@
+@import 'functions';
+
+:host {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.header-controls {
+  display: flex;
+  flex-flow: row nowrap;
+  align-items: baseline;
+  justify-content: space-between;
+
+  .toggle-button {
+    width: px(200);
+  }
+}
+
+.control-buttons {
+  display: flex;
+  align-items: center;
+  align-content: space-around;
+}
+
+.excel-report-button {
+  margin-left: px(6);
+}
+
+mat-card {
+  margin: px(16) px(16) 0 px(16);
+
+  &:last-child {
+    margin-bottom: px(16);
+  }
+}
+
+.report-card {
+  height: 100%;
+
+  display: flex;
+  flex-flow: row nowrap;
+
+  overflow: auto;
+}
+
+.header-filters {
+  color: rgba(0, 0, 0, 0.54);
+  font-size: px(14);
+  font-weight: 500;
+  max-width: px(250);
+  padding-right: px(14);
+}
+
+table {
+  border-spacing: 0;
+  table-layout: fixed;
+
+  tr {
+    color: rgba(0, 0, 0, 0.87);
+    display: table-row;
+
+    td,
+    app-header-cell,
+    app-skeleton-cell,
+    th {
+      border-collapse: separate;
+      border-bottom: px(1) solid color(grey-apple);
+      border-right: px(1) solid color(grey-apple);
+
+      white-space: nowrap;
+
+      padding: 0 px(8);
+      box-sizing: border-box;
+
+      &:last-child:not(.hidden):not(.resize-active) {
+        border-right: none;
+      }
+    }
+
+    height: px(48);
+    vertical-align: middle;
+  }
+
+  td {
+    height: px(28);
+    cursor: pointer;
+  }
+
+  app-skeleton-cell {
+    cursor: pointer;
+  }
+
+  app-header-cell,
+  th {
+    color: rgba(0, 0, 0, 0.54);
+    display: table-cell;
+    font-size: px(12);
+    font-weight: 500;
+    text-align: left;
+    vertical-align: middle;
+    height: px(68);
+
+    background: color(white);
+    position: sticky;
+    top: 0;
+  }
+}
+
+.calendar-header-cell {
+  width: px(32);
+  height: px(80);
+  text-align: center;
+
+  .header-wrapper {
+    display: inline-flex;
+    flex-flow: column nowrap;
+    justify-content: space-between;
+    align-items: center;
+    height: px(56);
+
+    .week-day {
+      margin-bottom: px(13);
+    }
+
+    .day {
+      font-size: px(18);
+    }
+  }
+}
+
+.calendar-cell {
+  text-align: center;
+
+  &:hover {
+    background: whitesmoke;
+  }
+}
+
+.day-off {
+  background: #fcfacd !important;
+}
+
+.fixed-width {
+  min-width: px(150);
+  max-width: px(150);
+}
+
+.task-column {
+  min-width: px(300);
+  max-width: px(300);
+}
+
+app-filter-selector {
+  width: px(250);
+}
+
+.table-wrapper {
+  position: relative;
+  width: 100%;
+  overflow-y: auto;
+
+  display: flex;
+  flex-flow: row nowrap;
+
+  .legend-table {
+    flex: 1;
+    border-right: px(1) solid color(grey-apple);
+  }
+
+  app-data-view-table {
+    flex: 1;
+    overflow: auto hidden;
+    position: sticky;
+    top: 0;
+  }
+}
+
+.status-badge {
+  width: fit-content;
+  padding: px(4) px(8);
+  border-radius: px(4);
+  background-color: color(main-dark);
+  font-size: px(12);
+  color: color(white);
+  white-space: nowrap;
+  margin-right: px(8);
+
+  &.new {
+    background-color: #757575;
+  }
+
+  &.inprogress {
+    background-color: #388e3c;
+  }
+
+  &.paused {
+    background-color: #b71c1c;
+  }
+
+  &.inreview {
+    background-color: #6a1b9a;
+  }
+
+  &.decline {
+    background-color: #0288d1;
+  }
+}
+
+@media (min-width: px(799)) {
+  .header-filters {
+    font-size: px(12);
+    padding: 0 px(8) 0 px(8);
+  }
+}

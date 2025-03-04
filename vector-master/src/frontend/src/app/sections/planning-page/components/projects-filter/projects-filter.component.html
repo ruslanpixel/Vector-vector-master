@@ -1,0 +1,36 @@
+<pupa-droppable [hasBackdrop]="true" verticalPosition="bottom" [offsetYPx]="4" [viewportMargin]="8">
+  <pupa-droppable-trigger>
+    <pupa-button size="small">{{ filterName }}</pupa-button>
+  </pupa-droppable-trigger>
+  <pupa-droppable-content>
+    <pupa-search-field
+      [placeholder]="filterName"
+      class="search-field"
+      [expandable]="false"
+      (valueChange)="setFilterValue($event)"
+    ></pupa-search-field>
+    <div class="filter-content">
+      <app-tree [data]="treeDataSource$ | async" [treeNodeTemplateRef]="treeNodeTemplateRef"></app-tree>
+
+      <ng-template #treeNodeTemplateRef let-treeNodeData let-node="node">
+        <ng-container [ngSwitch]="treeNodeData.type">
+          <ng-container *ngSwitchCase="'project'">
+            <div class="filter-item" (click)="toggleProjectIdItem(node.id); $event.stopPropagation()">
+              <pupa-checkbox [value]="selectedProjectIdsSet.has(node.id)" class="filter-item__checkbox"></pupa-checkbox>
+              <div class="project-label">
+                <div class="project-code">{{ treeNodeData.data.code }}</div>
+                <div class="filter-item__label" appTextOverflow>{{ node.name }}</div>
+              </div>
+            </div>
+          </ng-container>
+          <ng-container *ngSwitchCase="'stage'">
+            <div class="filter-item" (click)="toggleStageIdItem(node.id); $event.stopPropagation()">
+              <pupa-checkbox [value]="selectedStagesIdsSet.has(node.id)" class="filter-item__checkbox"></pupa-checkbox>
+              <span class="filter-item__label" appTextOverflow>{{ node.name }}</span>
+            </div>
+          </ng-container>
+        </ng-container>
+      </ng-template>
+    </div>
+  </pupa-droppable-content>
+</pupa-droppable>

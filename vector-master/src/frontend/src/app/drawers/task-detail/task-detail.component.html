@@ -1,0 +1,43 @@
+<app-drawer-layout drawerTitle="Карточка задачи" [contentPaddingPx]="0" (closeClick)="close()">
+  <div class="drawer-content">
+    <div class="tabs-container">
+      <pupa-chip-tabs>
+        <pupa-chip-tabs-item
+          (click)="selectTabIndex(taskDetailTab.Info)"
+          [isActive]="(selectedTabIndex$ | async) === taskDetailTab.Info"
+        >
+          Информация
+        </pupa-chip-tabs-item>
+        <pupa-chip-tabs-item
+          (click)="selectTabIndex(taskDetailTab.Checklist)"
+          [isActive]="(selectedTabIndex$ | async) === taskDetailTab.Checklist"
+          [isVisible]="checklistIsAvailable$ | async"
+        >
+          Чеклист
+        </pupa-chip-tabs-item>
+        <pupa-chip-tabs-item
+          (click)="selectTabIndex(taskDetailTab.TaskDates)"
+          [isActive]="(selectedTabIndex$ | async) === taskDetailTab.TaskDates"
+          [isVisible]="isTaskDatesAvailable$ | async"
+        >
+          График
+        </pupa-chip-tabs-item>
+      </pupa-chip-tabs>
+    </div>
+
+    <div class="tabs-content-wrapper" *ngIf="hasTaskDetailData$ | async">
+      <app-loader *ngIf="isLoading$ | async"></app-loader>
+      <div class="tab-content" *ngIf="(selectedTabIndex$ | async) === taskDetailTab.Info">
+        <app-task-detail-info (close)="close()"></app-task-detail-info>
+        <div class="separator"></div>
+        <app-task-detail-history></app-task-detail-history>
+      </div>
+      <div class="tab-content" *ngIf="(selectedTabIndex$ | async) === taskDetailTab.Checklist">
+        <app-task-detail-checklist></app-task-detail-checklist>
+      </div>
+      <div class="task-dates-tab-content" *ngIf="(selectedTabIndex$ | async) === taskDetailTab.TaskDates">
+        <app-task-dates [filters]="data.filters"></app-task-dates>
+      </div>
+    </div>
+  </div>
+</app-drawer-layout>

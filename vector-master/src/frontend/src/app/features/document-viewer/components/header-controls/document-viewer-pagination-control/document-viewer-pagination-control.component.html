@@ -1,0 +1,10 @@
+<div class="page-selector" *ngIf="isVisible$ | async">
+  <div class="page-selector__next" (click)="prevPage($event)">
+    <ion-icon name="chevron-back"></ion-icon>
+  </div>
+  <input type="text" #inputPage [value]="selectedPageNumber$ | async" (input)="setNumber(inputPage.value)" />
+  <div class="page-selector__page-number">/&nbsp;{{ pageCount$ | async }}</div>
+  <div class="page-selector__next" (click)="nextPage($event)">
+    <ion-icon name="chevron-forward"></ion-icon>
+  </div>
+</div>

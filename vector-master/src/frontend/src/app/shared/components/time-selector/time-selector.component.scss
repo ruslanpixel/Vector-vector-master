@@ -1,0 +1,80 @@
+@import 'functions';
+
+.time-selector {
+  width: px(82);
+  height: px(58);
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+  box-sizing: border-box;
+  padding: 0 px(7);
+  background-color: color(main);
+  border-radius: px(13);
+  color: color(white);
+  margin: 0 px(-2);
+}
+
+.time-delimiter {
+  display: block;
+  margin: 0 px(2);
+}
+
+.slider {
+  font-size: px(14);
+  height: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin: 0 px(2);
+}
+
+.slider-items-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  position: relative;
+  height: 16px;
+}
+
+.slider-item {
+  height: px(16);
+  text-align: right;
+  font-weight: 500;
+  opacity: 0.5;
+
+  &.active {
+    opacity: 1;
+  }
+}
+
+.apply-button,
+.clear-button {
+  position: absolute;
+  background-color: color(active);
+  width: px(24);
+  height: px(24);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: px(10);
+  cursor: pointer;
+
+  &:hover {
+    background-color: color(accent);
+  }
+}
+
+.apply-button {
+  top: 0;
+  right: 0;
+  border-radius: 0 px(13) 0 px(8);
+}
+
+.clear-button {
+  bottom: 0;
+  right: 0;
+  border-radius: px(8) 0 px(13) 0;
+}

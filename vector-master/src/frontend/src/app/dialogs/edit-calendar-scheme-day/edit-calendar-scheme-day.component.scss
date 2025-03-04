@@ -1,0 +1,40 @@
+.calendar-scheme-form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+.calendar-scheme-form__checkbox {
+  box-sizing: border-box;
+  padding: 0.5rem;
+  width: 100%;
+}
+
+.short-day-group {
+  display: flex;
+  align-items: center;
+
+  .calendar-scheme-form__checkbox {
+    display: flex;
+    align-items: center;
+  }
+
+  .short-day-hours {
+    width: 38px;
+  }
+
+  span {
+    margin-left: 5px;
+  }
+}
+
+.calendar-scheme-form__textarea {
+  box-sizing: border-box;
+  padding: 0.5rem;
+  width: 100%;
+}
+
+button {
+  margin: 0 8px 0 0;
+}

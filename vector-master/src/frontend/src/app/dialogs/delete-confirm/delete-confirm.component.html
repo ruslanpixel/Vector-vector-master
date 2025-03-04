@@ -1,0 +1,9 @@
+<h1 mat-dialog-title>Внимание!</h1>
+
+<p *ngIf="data != null">Вы собираетесь удалить {{ data }}?</p>
+<p *ngIf="data == null">Вы подтверждаете удаление?</p>
+
+<div mat-dialog-actions>
+  <button mat-flat-button color="warn" [mat-dialog-close]="true">Удалить</button>
+  <button mat-stroked-button color="accent" [mat-dialog-close]="false">Отменить</button>
+</div>

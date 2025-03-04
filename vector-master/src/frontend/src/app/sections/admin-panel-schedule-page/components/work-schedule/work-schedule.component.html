@@ -1,0 +1,24 @@
+<section class="schedule-wrapper">
+  <div class="schedule-wrapper__header">
+    <div class="schedule-wrapper__item schedule-wrapper__item_header" *ngFor="let title of tableTitles">
+      {{ title }}
+    </div>
+  </div>
+  <div class="schedule-wrapper__days">
+    <app-work-schedule-element
+      class="schedule-wrapper__item"
+      *ngFor="let date of datesToShow"
+      [date]="date"
+      [isWeekend]="isWeekend(date)"
+      [specialDate]="getSpecialDate(date)"
+      (click)="openSchemeDayEditDialog(date, getSpecialDate(date), isWeekend(date))"
+    ></app-work-schedule-element>
+  </div>
+  <div class="schedule-wrapper__alert" *ngIf="isArrayOfUndefined()">
+    <p>
+      Специальные даты отсутствуют в выбранном промежутке ({{ rangeStart | date: 'd MMMM yyyy' }}
+      –
+      {{ rangeEnd | date: 'd MMMM yyyy' }}) .
+    </p>
+  </div>
+</section>

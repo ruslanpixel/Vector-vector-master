@@ -1,0 +1,38 @@
+<mat-toolbar class="drawer-header">
+  <h1>Создание задачи</h1>
+  <div class="close-button-box">
+    <button mat-icon-button (click)="close()"><mat-icon>close</mat-icon></button>
+  </div>
+</mat-toolbar>
+<div class="content">
+  <mat-horizontal-stepper
+    *ngIf="!(isLoading$ | async)"
+    #stepper
+    [linear]="true"
+    [selectedIndex]="currentStep"
+    (selectionChange)="selectionChangeHandler($event)"
+    class="stepper"
+  >
+    <div class="step-wrapper">
+      <mat-step class="step-container" [completed]="projectSelectionValid">
+        <ng-template matStepLabel>Выберите проект</ng-template>
+        <app-project-selection-step></app-project-selection-step>
+      </mat-step>
+
+      <mat-step class="step-container" [completed]="stageSelectionValid">
+        <ng-template matStepLabel>Выберите этап</ng-template>
+        <app-stage-selection-step></app-stage-selection-step>
+      </mat-step>
+
+      <mat-step class="step-container" [completed]="marksSelectionValid$ | async">
+        <ng-template matStepLabel>Выберите марку</ng-template>
+        <app-marks-selection-step></app-marks-selection-step>
+      </mat-step>
+
+      <mat-step class="step-container" [completed]="marksSelectionValid$ | async">
+        <ng-template matStepLabel>Настройка задач</ng-template>
+        <app-editing-stage-marks-step (closeDrawer)="close()"></app-editing-stage-marks-step>
+      </mat-step>
+    </div>
+  </mat-horizontal-stepper>
+</div>

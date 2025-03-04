@@ -1,0 +1,22 @@
+<h2 mat-dialog-title>Привязать документы</h2>
+<mat-dialog-content>
+  <div class="column project-files">
+    <mat-progress-spinner *ngIf="isFormLoading" color="primary" mode="indeterminate"> </mat-progress-spinner>
+
+    <mat-selection-list *ngIf="!isFormLoading" (selectionChange)="updateFormValidationStatus()">
+      <ng-container *ngFor="let document of documents$ | async">
+        <mat-list-option *ngIf="!documentWasSelected(document.id)" [value]="document">{{
+          document.name
+        }}</mat-list-option>
+      </ng-container>
+    </mat-selection-list>
+  </div>
+
+  <app-documents-uploader class="column" (changed)="updateFormValidationStatus()"></app-documents-uploader>
+</mat-dialog-content>
+<mat-dialog-actions>
+  <button mat-button (click)="closeWithoutData()">Отмена</button>
+  <button mat-button color="primary" (click)="closeWithData()" [disabled]="!formValid">
+    Добавить
+  </button>
+</mat-dialog-actions>

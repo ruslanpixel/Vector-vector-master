@@ -1,0 +1,235 @@
+<aside
+  mwlResizable
+  [enableGhostResize]="true"
+  [resizeEdges]="{ right: true }"
+  [style.width.px]="sidebarWidth"
+  (resizeEnd)="onResizeEnd($event)"
+>
+  <div class="resize-handle" mwlResizeHandle></div>
+
+  <header>
+    <app-filter-field (filterChanged)="setFilterValue($event)"></app-filter-field>
+    <pupa-checkbox
+      class="checkbox"
+      [value]="filterOnlyMarkNames$ | async"
+      (valueChange)="toggleFilterOnlyMarkNames($event)"
+      >Поиск только по обозначению марки</pupa-checkbox
+    >
+
+    <div class="buttons" *appPermissionAccess="['Marks.Edit']">
+      <button mat-raised-button color="primary" (click)="addFolder()">
+        <mat-icon>add</mat-icon>
+        Добавить папку
+      </button>
+    </div>
+  </header>
+
+  <section class="tree-content">
+    <app-empty *ngIf="isEmpty$ | async" label="Марки отсутствуют"></app-empty>
+    <app-tree
+      [data]="treeDataSource$ | async"
+      [treeNodeTemplateRef]="treeNodeTemplateRef"
+      [isSelectedFn]="isTreeNodeSelected"
+    ></app-tree>
+  </section>
+</aside>
+
+<div class="selected-mark-container" [ngSwitch]="isNotMarkSelected$ | async">
+  <ng-container *ngSwitchCase="false">
+    <router-outlet></router-outlet>
+    <app-loader class="loader" *ngIf="isLoading$ | async"></app-loader>
+  </ng-container>
+  <app-empty *ngSwitchCase="true" label="Выберите марку"></app-empty>
+</div>
+
+<ng-template #treeNodeTemplateRef let-treeMarkNode let-node="node">
+  <ng-container [ngSwitch]="treeMarkNode.type">
+    <ng-container *ngSwitchCase="'folder'">
+      <div class="tree-node-folder">
+        <div class="node-icon">
+          <ion-icon name="folder"></ion-icon>
+        </div>
+        <app-search-result-highlighter
+          [value]="treeMarkNode.data.name"
+          [filter]="filterValue$ | async"
+          class="folder-name"
+          appTextOverflow
+        >
+        </app-search-result-highlighter>
+
+        <ng-container
+          *appPermissionAccess="['Marks.Edit']"
+          [ngTemplateOutlet]="menu"
+          [ngTemplateOutletContext]="{ treeMarkNode: treeMarkNode, node: node, menu: folderMenu }"
+        ></ng-container>
+      </div>
+    </ng-container>
+
+    <ng-container *ngSwitchCase="'mark'">
+      <div class="tree-node-mark" (click)="selectMark(treeMarkNode.data.id); $event.stopPropagation()">
+        <div class="node-icon">
+          <ion-icon name="bookmarks"></ion-icon>
+        </div>
+        <div class="mark-meta">
+          <app-search-result-highlighter
+            [value]="treeMarkNode.data.title"
+            [filter]="filterValue$ | async"
+            class="mark-name"
+            appTextOverflow
+          >
+          </app-search-result-highlighter>
+          <app-search-result-highlighter
+            [value]="treeMarkNode.data.description"
+            [filter]="filterValue$ | async"
+            class="mark-description"
+            appTextOverflow
+            linesCount="2"
+          >
+          </app-search-result-highlighter>
+        </div>
+
+        <ng-container
+          *appPermissionAccess="['Marks.Edit', 'MarkTeams.Edit']"
+          [ngTemplateOutlet]="menu"
+          [ngTemplateOutletContext]="{ treeMarkNode: treeMarkNode, node: node, menu: markMenu }"
+        ></ng-container>
+      </div>
+    </ng-container>
+
+    <ng-container *ngSwitchCase="'part-mark'">
+      <div class="tree-node-park-mark" (click)="selectMark(treeMarkNode.data.id); $event.stopPropagation()">
+        <div class="node-icon">
+          <ion-icon name="bookmark"></ion-icon>
+        </div>
+        <app-search-result-highlighter
+          class="part-mark-name"
+          [value]="treeMarkNode.data.name"
+          [filter]="filterValue$ | async"
+        >
+        </app-search-result-highlighter>
+
+        <ng-container
+          *appPermissionAccess="['Marks.Edit']"
+          [ngTemplateOutlet]="menu"
+          [ngTemplateOutletContext]="{ treeMarkNode: treeMarkNode, node: node, menu: partMarkMenu }"
+        ></ng-container>
+      </div>
+    </ng-container>
+  </ng-container>
+</ng-template>
+
+<ng-template #menu let-treeMarkNode="treeMarkNode" let-node="node" let-menu="menu">
+  <button
+    class="node-menu-button"
+    mat-icon-button
+    [matMenuTriggerFor]="partMarkMenuContainer"
+    (click)="$event.stopImmediatePropagation(); $event.preventDefault()"
+    [disabled]="!treeMarkNode.data.id"
+  >
+    <mat-icon class="node-menu-button-icon">more_vert</mat-icon>
+  </button>
+  <mat-menu #partMarkMenuContainer>
+    <ng-container
+      [ngTemplateOutlet]="menu"
+      [ngTemplateOutletContext]="{ treeMarkNode: treeMarkNode, node: node }"
+    ></ng-container>
+  </mat-menu>
+</ng-template>
+
+<ng-template #folderMenu let-treeMarkNode="treeMarkNode">
+  <ng-container *appPermissionAccess="['Marks.Edit']">
+    <button
+      mat-menu-item
+      *ngIf="treeMarkNode.data.children.length === 0"
+      [disabled]="isFakeId(treeMarkNode.data.id)"
+      (click)="addMark(treeMarkNode.data.id)"
+    >
+      <mat-icon>add</mat-icon>
+      <span>Добавить марку</span>
+    </button>
+
+    <button
+      mat-menu-item
+      *ngIf="treeMarkNode.data.marks.length === 0"
+      [disabled]="isFakeId(treeMarkNode.data.id)"
+      (click)="addFolder(treeMarkNode.data.id)"
+    >
+      <mat-icon>add</mat-icon>
+      <span>Добавить папку</span>
+    </button>
+
+    <button
+      mat-menu-item
+      [disabled]="isFakeId(treeMarkNode.data.id)"
+      (click)="changeFolder(treeMarkNode.data.id, treeMarkNode.data.name, treeMarkNode.id)"
+    >
+      <mat-icon>edit</mat-icon>
+      <span>Изменить папку</span>
+    </button>
+
+    <button
+      mat-menu-item
+      [disabled]="
+        isFakeId(treeMarkNode.data.id) || treeMarkNode.data.children.length > 0 || treeMarkNode.data.marks.length > 0
+      "
+      (click)="deleteFolder(treeMarkNode.data.id)"
+    >
+      <mat-icon>delete</mat-icon>
+      <span>Удалить папку</span>
+    </button>
+  </ng-container>
+</ng-template>
+
+<ng-template #markMenu let-treeMarkNode="treeMarkNode">
+  <ng-container *appPermissionAccess="['Marks.Edit']">
+    <button
+      mat-menu-item
+      [disabled]="isFakeId(treeMarkNode.data.id) || treeMarkNode.data.parts.length >= 10"
+      (click)="addPartMark(treeMarkNode.data.id)"
+    >
+      <mat-icon>add</mat-icon>
+      <span>Добавить часть марки</span>
+    </button>
+  </ng-container>
+
+  <ng-container *appPermissionAccess="['Marks.Edit', 'MarkTeams.Edit']">
+    <button mat-menu-item [disabled]="isFakeId(treeMarkNode.data.id)" (click)="changeMark(treeMarkNode.data.id)">
+      <mat-icon>edit</mat-icon>
+      <span>Изменить марку</span>
+    </button>
+  </ng-container>
+
+  <ng-container *appPermissionAccess="['Marks.Edit']">
+    <button
+      mat-menu-item
+      [disabled]="
+        isFakeId(treeMarkNode.data.id) ||
+        treeMarkNode.data.parts.length > 0 ||
+        treeMarkNode.data.stageMarksCount > 0 ||
+        treeMarkNode.data.templateTasksCount > 0
+      "
+      (click)="deleteMark(treeMarkNode.data.id)"
+    >
+      <mat-icon>delete</mat-icon>
+      <span>Удалить марку</span>
+    </button>
+  </ng-container>
+</ng-template>
+
+<ng-template #partMarkMenu let-treeMarkNode="treeMarkNode" let-node="node">
+  <ng-container *appPermissionAccess="['Marks.Edit']">
+    <button
+      mat-menu-item
+      [disabled]="
+        isFakeId(treeMarkNode.data.id) ||
+        !(isLastPartMark(treeMarkNode.data.index, node.parentId) | async) ||
+        treeMarkNode.data.stageMarksCount > 0 ||
+        treeMarkNode.data.templateTasksCount > 0
+      "
+      (click)="deletePartMark(treeMarkNode.data.id, node.parentId)"
+    >
+      <mat-icon>delete</mat-icon>
+      <span>Удалить часть марки</span>
+    </button>
+  </ng-container>
+</ng-template>

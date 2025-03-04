@@ -1,0 +1,10 @@
+@import 'functions';
+
+:host {
+  display: flex;
+  align-items: center;
+}
+
+.document-select {
+  width: rems(18.75);
+}

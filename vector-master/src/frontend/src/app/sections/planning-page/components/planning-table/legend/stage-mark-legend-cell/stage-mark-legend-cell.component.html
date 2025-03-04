@@ -1,0 +1,50 @@
+<div
+  class="card legend-card"
+  [class.clickable]="hasStageMarksReadPermission$ | async"
+  *ngIf="row$ | async as row"
+  (click)="openStageMarkDetail(row.data.stageMarkId)"
+>
+  <pupa-icon-button
+    [disabled]="row.children.length === 0"
+    color="light-blue"
+    class="expand-button"
+    (onclick)="expansionToggle(); $event.stopPropagation()"
+  >
+    <ion-icon
+      [name]="row.children.length > 0 && row.expanded ? 'chevron-down-outline' : 'chevron-forward-outline'"
+    ></ion-icon>
+  </pupa-icon-button>
+
+  <div class="stage-mark-name">
+    <span [matTooltip]="row.data.stageMarkFullName">
+      {{ row.data.stageMarkName }}
+    </span>
+  </div>
+  <div class="stage-mark-info">
+    <app-duration [duration]="row.data.duration"></app-duration>
+    <app-stage-mark-status class="status" [status]="row.data.stageMarkStatus"></app-stage-mark-status>
+    <pupa-button
+      *appPermissionAccess="['Tasks.Edit']"
+      class="add-task-button"
+      size="small"
+      [icon]="{ position: 'left', name: 'add-circle' }"
+      (click)="openNewTaskDetails(); $event.stopPropagation()"
+    >
+      Создать задачу
+    </pupa-button>
+    <ng-container *ngIf="timeRow$ | async as timeRow">
+      <app-time-indicator
+        *ngIf="(mode$ | async) === planningPageMode.Plan"
+        [minutes]="timeRow.totalPlannedMinutes"
+        [maxMinutes]="timeRow.maxPlannedMinutes"
+        class="time-indicator"
+      ></app-time-indicator>
+      <app-time-indicator
+        *ngIf="(mode$ | async) === planningPageMode.Fact"
+        [minutes]="timeRow.totalActualMinutes"
+        [maxMinutes]="timeRow.totalPlannedMinutes"
+        class="time-indicator"
+      ></app-time-indicator>
+    </ng-container>
+  </div>
+</div>

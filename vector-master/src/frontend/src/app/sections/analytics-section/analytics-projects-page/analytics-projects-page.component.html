@@ -1,0 +1,9 @@
+<app-analytics-projects-graph></app-analytics-projects-graph>
+<div class="content">
+  <app-analytics-projects-table></app-analytics-projects-table>
+  <app-excel-report-button
+    appDownloadReport
+    [downloadReportService]="analyticsProjectsExcelReportService"
+    class="excel-report-button"
+  ></app-excel-report-button>
+</div>

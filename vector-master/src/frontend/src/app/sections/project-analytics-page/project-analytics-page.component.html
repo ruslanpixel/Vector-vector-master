@@ -1,0 +1,27 @@
+<div class="kpi-layout">
+  <app-card-stats
+    category="Совокупный доход"
+    [title]="(isLoading$ | async) ? 'загрузка...' : totalBalance.totalIncomes + ' ' + currency"
+    titleColor="rgb(104, 159, 56)"
+  ></app-card-stats>
+  <app-card-stats
+    category="Совокупный расход"
+    [title]="(isLoading$ | async) ? 'загрузка...' : totalBalance.totalExpenses + ' ' + currency"
+    titleColor="rgb(211, 47, 47)"
+  ></app-card-stats>
+</div>
+
+<mat-card class="section-content-card">
+  <mat-card-header>
+    <mat-card-title>Занятость сотрудников</mat-card-title>
+  </mat-card-header>
+  <mat-divider></mat-divider>
+
+  <app-skeleton-table
+    [displayedColumns]="columns"
+    [dataSource]="dataSource"
+    [loading]="isLoading$ | async"
+    [loadingRowsCount]="10"
+  >
+  </app-skeleton-table>
+</mat-card>

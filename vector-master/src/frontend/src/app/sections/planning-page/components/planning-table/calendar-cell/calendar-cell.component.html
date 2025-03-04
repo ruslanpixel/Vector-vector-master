@@ -1,0 +1,13 @@
+<ng-container *ngIf="value$ | async as value">
+  <ng-container [ngSwitch]="rowData.type">
+    <ng-container *ngSwitchCase="rowType.Stage">
+      <app-stage-calendar-cell [rowId]="rowData.id" [columnIndex]="columnIndex"></app-stage-calendar-cell>
+    </ng-container>
+    <ng-container *ngSwitchCase="rowType.StageMark">
+      <app-stage-mark-calendar-cell [rowId]="rowData.id" [columnIndex]="columnIndex"></app-stage-mark-calendar-cell>
+    </ng-container>
+    <ng-container *ngSwitchCase="rowType.UserTask">
+      <app-user-task-calendar-cell [rowId]="rowData.id" [columnIndex]="columnIndex"></app-user-task-calendar-cell>
+    </ng-container>
+  </ng-container>
+</ng-container>

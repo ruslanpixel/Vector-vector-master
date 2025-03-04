@@ -1,0 +1,21 @@
+<pupa-search-field
+  placeholder="Поиск общей задачи"
+  class="search-field"
+  (valueChange)="setSearchValue($event)"
+></pupa-search-field>
+<div class="service-tasks-container" *ngIf="filteredServiceTasks$ | async as filteredServiceTasks">
+  <div class="empty-data-message" *ngIf="filteredServiceTasks.length === 0">
+    Нет доступных общих задач
+  </div>
+  <div
+    *ngFor="let serviceTask of filteredServiceTasks"
+    class="service-task"
+    [class.available]="!selectedServiceTaskIds.includes(serviceTask.id)"
+    (click)="select(serviceTask.id)"
+  >
+    <span appTextOverflow>{{ serviceTask.shortName }} - {{ serviceTask.name }}</span>
+  </div>
+</div>
+<pupa-button (click)="close()">
+  Отмена
+</pupa-button>

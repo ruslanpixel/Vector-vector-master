@@ -1,0 +1,17 @@
+<pupa-droppable #droppable>
+  <pupa-droppable-trigger>
+    <app-stage-mark-status
+      class="changeable-status"
+      [status]="stageMark.status"
+      [isExpanded]="true"
+      #status
+    ></app-stage-mark-status>
+  </pupa-droppable-trigger>
+  <pupa-droppable-content>
+    <ng-container *ngFor="let availableStatus of availableStatuses">
+      <div class="change-status-container" (click)="changeStatus(availableStatus); droppable.close()">
+        <app-stage-mark-status [status]="availableStatus" [isExpanded]="true"></app-stage-mark-status>
+      </div>
+    </ng-container>
+  </pupa-droppable-content>
+</pupa-droppable>

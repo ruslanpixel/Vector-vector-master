@@ -1,0 +1,30 @@
+<ng-container *ngIf="value$ | async as value">
+  <pupa-droppable
+    class="droppable"
+    [hasBackdrop]="true"
+    [offsetYPx]="0"
+    verticalPosition="top"
+    horizontalPosition="start"
+    #droppable
+  >
+    <pupa-droppable-trigger class="droppable-trigger">
+      <div
+        #cell
+        class="value-container"
+        [class.is-selected]="isSelected$ | async"
+        [class.has-planned-time]="value.plannedMinutes > 0"
+        [class.is-day-off]="isDayOff() | async"
+        (click)="cellClickHandler($event)"
+      >
+        {{ value.plannedMinutes | minutesToHours }}
+      </div>
+    </pupa-droppable-trigger>
+    <pupa-droppable-native-content>
+      <app-time-selector
+        *ngIf="timeSelectorIsOpened$ | async"
+        [formControl]="timeControl"
+        [maxMinutes]="maxSelectorMinutes$ | async"
+      ></app-time-selector>
+    </pupa-droppable-native-content>
+  </pupa-droppable>
+</ng-container>

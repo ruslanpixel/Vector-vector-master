@@ -1,0 +1,16 @@
+mat-dialog-content {
+  width: 500px;
+  height: 80vh;
+  display: flex;
+  flex-flow: column nowrap;
+  justify-content: flex-start;
+  align-items: stretch;
+}
+
+mat-selection-list {
+  overflow: auto;
+}
+
+.hidden {
+  display: none;
+}

@@ -1,0 +1,13 @@
+<ng-container *ngIf="getValue() | async as value">
+  <div
+    class="value-container"
+    [class.is-day-off]="isDayOff() | async"
+    [class.has-service-tasks]="value.serviceTasksMinutes > 0"
+    [class.free]="value.availableWorkingMinutes > 0"
+    [class.normal]="value.availableWorkingMinutes === 0"
+    [class.over]="value.availableWorkingMinutes < 0"
+    [matTooltip]="value.serviceTasksMinutes > 0 ? (getServiceTasksText() | async) : ''"
+  >
+    {{ value.availableWorkingMinutes | minutesToHours }}
+  </div>
+</ng-container>

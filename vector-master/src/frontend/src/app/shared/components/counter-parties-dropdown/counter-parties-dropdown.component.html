@@ -1,0 +1,59 @@
+<mat-form-field class="search-field" floatLabel="never">
+  <input autocomplete="off" matInput placeholder="Поиск" #search (input)="setFilter(search.value)" />
+
+  <button matSuffix mat-button mat-icon-button *ngIf="search.value" (click)="search.value = ''; setFilter('')">
+    <mat-icon>close</mat-icon>
+  </button>
+</mat-form-field>
+
+<cdk-virtual-scroll-viewport [itemSize]="74">
+  <mat-option
+    *cdkVirtualFor="let counterPart of counterParties$ | async; trackBy: trackByFn"
+    [class.multiple]="multiple"
+    [value]="counterPart"
+    (click)="select(counterPart)"
+  >
+    <mat-checkbox
+      *ngIf="multiple"
+      [checked]="isSelected(counterPart.id) | async"
+      (click)="select(counterPart); $event.preventDefault(); $event.stopImmediatePropagation()"
+    >
+    </mat-checkbox>
+
+    <ng-container [ngSwitch]="counterPart.legalStatus">
+      <mat-icon *ngSwitchCase="CounterPartType.Legal">account_balance</mat-icon>
+      <mat-icon *ngSwitchCase="CounterPartType.Individual">person</mat-icon>
+    </ng-container>
+
+    <div class="info-section">
+      <app-search-result-highlighter
+        [value]="counterPart.description"
+        [filter]="filter$ | async"
+        class="full-name"
+        appTextOverflow
+      >
+      </app-search-result-highlighter>
+
+      <div class="tech-info-container">
+        <app-search-result-highlighter [value]="counterPart.fullName" [filter]="filter$ | async" appTextOverflow>
+        </app-search-result-highlighter>
+      </div>
+
+      <div class="tech-info-container">
+        <app-search-result-highlighter
+          [value]="'КПП ' + (counterPart.industrialEnterprisesClassifier || 'не указан')"
+          [filter]="filter$ | async"
+          appTextOverflow
+        >
+        </app-search-result-highlighter>
+
+        <app-search-result-highlighter
+          [value]="'ИНН ' + (counterPart.taxpayerNumber || 'не указан')"
+          [filter]="filter$ | async"
+          appTextOverflow
+        >
+        </app-search-result-highlighter>
+      </div>
+    </div>
+  </mat-option>
+</cdk-virtual-scroll-viewport>

@@ -1,0 +1,37 @@
+<pupa-droppable [hasBackdrop]="true" [offsetYPx]="4">
+  <pupa-droppable-trigger>
+    <div
+      class="status-box"
+      [ngSwitch]="status"
+      [class.selected]="isDateSelected() | async"
+      [class.can-change]="canChange$ | async"
+      (click)="$event.stopPropagation()"
+    >
+      <div class="status new" *ngSwitchCase="acceptStatus.New">
+        <ion-icon name="radio-button-on"></ion-icon>
+      </div>
+      <div class="status fixed" *ngSwitchCase="acceptStatus.Fixed">
+        <ion-icon name="radio-button-on"></ion-icon>
+      </div>
+      <div class="status accepted" *ngSwitchCase="acceptStatus.Accepted">
+        <ion-icon name="thumbs-up-sharp"></ion-icon>
+      </div>
+      <div class="status declined" *ngSwitchCase="acceptStatus.Declined">
+        <ion-icon name="thumbs-down-sharp"></ion-icon>
+      </div>
+    </div>
+  </pupa-droppable-trigger>
+  <pupa-droppable-content>
+    <div class="status-selector">
+      <div class="status new" (click)="selectHandler(acceptStatus.New)">
+        <ion-icon name="radio-button-on"></ion-icon>
+      </div>
+      <div class="status accepted" (click)="selectHandler(acceptStatus.Accepted)">
+        <ion-icon name="thumbs-up-sharp"></ion-icon>
+      </div>
+      <div class="status declined" (click)="selectHandler(acceptStatus.Declined)">
+        <ion-icon name="thumbs-down-sharp"></ion-icon>
+      </div>
+    </div>
+  </pupa-droppable-content>
+</pupa-droppable>

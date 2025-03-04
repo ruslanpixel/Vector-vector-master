@@ -1,0 +1,86 @@
+<mat-card>
+  <mat-card-title>Расходы (себестоимость)</mat-card-title>
+  <mat-card-content>
+    <app-loader *ngIf="loading$ | async"></app-loader>
+
+    <section class="content">
+      <header>
+        <div class="item">
+          <div appTextOverflow>Затраты на рабочую группу</div>
+          <div class="right">
+            <div class="amount">{{ workingGroupCosts$ | async | currencyFormat: (currency$ | async) }}</div>
+            <mat-icon class="hidden">more_vert</mat-icon>
+          </div>
+        </div>
+
+        <div class="item">
+          <div appTextOverflow>Командировочные расходы</div>
+          <div class="right">
+            <div class="amount">{{ travelExpenses$ | async | currencyFormat: (currency$ | async) }}</div>
+            <mat-icon class="hidden">more_vert</mat-icon>
+          </div>
+        </div>
+
+        <div class="item">
+          <div appTextOverflow>Субподрядные расходы</div>
+          <div class="right">
+            <div class="amount">{{ counterPartiesExpenses$ | async | currencyFormat: (currency$ | async) }}</div>
+            <mat-icon class="hidden">more_vert</mat-icon>
+          </div>
+        </div>
+
+        <div class="item">
+          <div appTextOverflow>Всего расходов по этапу</div>
+          <div class="right">
+            <div class="amount">{{ totalExpenses$ | async | currencyFormat: (currency$ | async) }}</div>
+            <mat-icon class="hidden">more_vert</mat-icon>
+          </div>
+        </div>
+
+        <mat-divider></mat-divider>
+      </header>
+
+      <app-empty label="Субподрядные расходы отсутствуют" *ngIf="empty$ | async"></app-empty>
+
+      <ng-container *ngFor="let expense of expenses$ | async; trackBy: trackByFn">
+        <div class="item">
+          <div appTextOverflow>{{ expense.counterparty?.description || expense.counterparty?.fullName }}</div>
+          <div class="right">
+            <div class="amount">{{ expense.amount | currencyFormat: (currency$ | async) }}</div>
+            <mat-icon *appPermissionAccess="['Stages.Edit']" [mat-menu-trigger-for]="actions">
+              more_vert
+            </mat-icon>
+          </div>
+        </div>
+
+        <mat-menu #actions>
+          <button mat-menu-item (click)="openExpenseDialog(expense)">
+            <mat-icon>edit</mat-icon>
+            Изменить
+          </button>
+
+          <button mat-menu-item (click)="deleteExpense(expense.id)">
+            <mat-icon>delete</mat-icon>
+            Удалить
+          </button>
+        </mat-menu>
+
+        <ng-container *ngFor="let document of expense.documents; trackBy: trackByFn">
+          <app-document-info-row [document]="document"></app-document-info-row>
+        </ng-container>
+      </ng-container>
+    </section>
+  </mat-card-content>
+
+  <mat-card-actions>
+    <button
+      *appPermissionAccess="['Stages.Edit']"
+      mat-button
+      color="primary"
+      [disabled]="loading$ | async"
+      (click)="openExpenseDialog(null)"
+    >
+      Добавить
+    </button>
+  </mat-card-actions>
+</mat-card>

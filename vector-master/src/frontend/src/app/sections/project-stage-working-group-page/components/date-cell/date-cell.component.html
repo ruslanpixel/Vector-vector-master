@@ -1,0 +1,4 @@
+<ng-container [ngSwitch]="value === null">
+  <span *ngSwitchCase="false">{{ value | formattedDate }}</span>
+  <span *ngSwitchCase="true">-</span>
+</ng-container>

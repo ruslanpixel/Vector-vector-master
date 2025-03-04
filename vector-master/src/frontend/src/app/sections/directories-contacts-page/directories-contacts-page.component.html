@@ -1,0 +1,44 @@
+<aside class="sidebar">
+  <header class="sidebar__header">
+    <app-filter-field class="filter" (filterChanged)="applyFilter($event)"></app-filter-field>
+  </header>
+
+  <mat-list class="list" role="list">
+    <ng-container *ngFor="let item of counterparties$ | async">
+      <mat-list-item
+        role="listitem"
+        (click)="selectCounterparty(item.id)"
+        [class.selected]="isCounterpartySelected(item.id) | async"
+      >
+        <app-search-result-highlighter
+          class="search-result"
+          [value]="item.name"
+          [filter]="filter$ | async"
+          appTextOverflow
+        >
+        </app-search-result-highlighter>
+      </mat-list-item>
+    </ng-container>
+  </mat-list>
+</aside>
+
+<section class="cards-container">
+  <app-loader *ngIf="contactsLoading$ | async"></app-loader>
+  <app-empty *ngIf="contactsEmpty$ | async" label="Контакты для выбранного контрагента отсутствуют"></app-empty>
+  <app-empty *ngIf="contactsNotSelected$ | async" label="Выберите контрагента из списка"></app-empty>
+
+  <app-counterparty-info [counterpartyId]="selectedCounterpartyId$ | async"></app-counterparty-info>
+  <div class="cards-grid">
+    <ng-container *ngFor="let contact of contacts$ | async">
+      <app-contact-card
+        (edit)="editContact(contact)"
+        (remove)="removeContact(contact.id)"
+        [contact]="contact"
+      ></app-contact-card>
+    </ng-container>
+  </div>
+</section>
+
+<ng-container *ngIf="!(contactsNotSelected$ | async) && !(contactsLoading$ | async)">
+  <app-fixed-add-button *appPermissionAccess="['Contacts.Edit']" (click)="addContact()"></app-fixed-add-button>
+</ng-container>

@@ -1,0 +1,30 @@
+<app-drawer-layout drawerTitle="Карточка задачи" [contentPaddingPx]="0" (closeClick)="close()">
+  <div class="drawer-content">
+    <div class="tabs-container">
+      <pupa-chip-tabs>
+        <pupa-chip-tabs-item
+          (click)="selectTabIndex(stageMarkDetailTab.Info)"
+          [isActive]="(selectedTabIndex$ | async) === stageMarkDetailTab.Info"
+        >
+          Информация
+        </pupa-chip-tabs-item>
+        <pupa-chip-tabs-item
+          (click)="selectTabIndex(stageMarkDetailTab.Parameters)"
+          [isActive]="(selectedTabIndex$ | async) === stageMarkDetailTab.Parameters"
+          [isVisible]="parametersTabIsAvailable$ | async"
+        >
+          Параметры
+        </pupa-chip-tabs-item>
+      </pupa-chip-tabs>
+    </div>
+
+    <div class="tabs-content-wrapper" *ngIf="hasStageMarkDetailData$ | async">
+      <div class="tab-content" *ngIf="(selectedTabIndex$ | async) === stageMarkDetailTab.Info">
+        <app-stage-mark-detail-info [drawerData]="drawerData" (closeDrawer)="close()"></app-stage-mark-detail-info>
+      </div>
+      <div class="tab-content" *ngIf="(selectedTabIndex$ | async) === stageMarkDetailTab.Parameters">
+        <app-stage-mark-detail-parameters [drawerData]="drawerData"></app-stage-mark-detail-parameters>
+      </div>
+    </div>
+  </div>
+</app-drawer-layout>

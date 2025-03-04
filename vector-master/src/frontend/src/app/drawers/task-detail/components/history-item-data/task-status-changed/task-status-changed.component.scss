@@ -1,0 +1,29 @@
+.container {
+  width: 100%;
+}
+
+.type {
+  display: block;
+  margin: 4px 0 6px 0;
+  font-size: 12px;
+  color: #828282;
+}
+
+.content {
+  width: 100%;
+  display: flex;
+}
+
+.message {
+  width: 100%;
+}
+
+.cause-label {
+  font-size: 12px;
+  color: #828282;
+  margin: 6px 0 4px 0;
+}
+
+.cause-text {
+  width: 100%;
+}

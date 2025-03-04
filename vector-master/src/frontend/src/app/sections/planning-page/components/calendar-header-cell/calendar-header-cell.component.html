@@ -1,0 +1,4 @@
+<div class="cell-container" [class.is-day-off]="(day$ | async).isDayOff">
+  <div class="week-day">{{ (day$ | async).date | date: 'EEEEEE' }}</div>
+  <div class="day">{{ (day$ | async).date | date: 'dd.MM' }}</div>
+</div>

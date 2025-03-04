@@ -1,0 +1,24 @@
+<div class="counterparty" *ngIf="selectedCounterparty$ | async as counterparty">
+  <app-image-container
+    [hasImage]="counterparty.hasImage"
+    [imageUrl]="counterparty.imageUrl"
+    [editorPermissions]="['Counterparties.Edit']"
+    (editImage)="changeCounterpartyImage(counterparty.id)"
+    (deleteImage)="deleteCounterpartyImage(counterparty.id)"
+  ></app-image-container>
+  <div class="counterparty-info">
+    <div class="title-wrapper">
+      <div class="counterparty-title" appTextOverflow>
+        {{ counterparty.fullName | titlecase }}
+      </div>
+      <ion-icon
+        [matTooltip]="counterparty.legalStatus === 'Legal' ? 'Юридическое лицо' : 'Физическое лицо'"
+        [name]="counterparty.legalStatus === 'Legal' ? 'business' : 'person'"
+      ></ion-icon>
+    </div>
+
+    <div class="counterparty-property">КПП: {{ counterparty.industrialEnterprisesClassifier }}</div>
+    <div class="counterparty-property">ИНН: {{ counterparty.taxpayerNumber }}</div>
+    <div class="counterparty-property" appTextOverflow linesCount="2">{{ counterparty.description }}</div>
+  </div>
+</div>

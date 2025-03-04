@@ -1,0 +1,63 @@
+@import 'functions';
+
+:host {
+  display: block;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  padding: rems(1);
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.formula-container {
+  display: flex;
+  margin-bottom: px(15);
+}
+
+.formula-avalability-checkbox {
+  flex-shrink: 0;
+  margin-right: px(8);
+}
+
+.formula-input {
+  margin-right: px(8);
+}
+
+.fake-input {
+  color: color(text);
+  border-radius: px(8);
+  background-color: color(pale-blue);
+  padding: px(8) px(12);
+  margin-bottom: px(6);
+}
+
+.part-mark-formula {
+  display: flex;
+  align-items: center;
+}
+
+.separator {
+  margin: 0 px(10);
+  width: px(1);
+  height: px(32);
+  background-color: color(grey-light);
+  flex-shrink: 0;
+}
+
+.check-result {
+  border-radius: px(8);
+  border: px(2) solid;
+  box-sizing: border-box;
+  margin-bottom: px(30);
+
+  &.success {
+    border-color: color(success);
+    background-color: rgba(color(success-rgb), 0.3);
+  }
+
+  &.error {
+    border-color: color(error);
+    background-color: rgba(color(error-rgb), 0.3);
+  }
+}

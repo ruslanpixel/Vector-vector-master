@@ -1,0 +1,275 @@
+@import 'functions';
+
+:host {
+  display: block;
+  width: 100%;
+  height: px(178);
+  border-radius: px(8);
+  overflow: hidden;
+  user-select: none;
+
+  perspective: px(800);
+
+  &.clone {
+    position: fixed;
+    z-index: 3;
+    border-radius: px(8);
+    width: px(253);
+    box-shadow: variable(box-shadow_hover);
+  }
+}
+
+.droppable,
+.droppable-trigger {
+  width: 100%;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  background-color: color(white);
+  box-sizing: border-box;
+  padding: px(12) px(12) px(8) px(12);
+  cursor: pointer;
+  border-radius: px(8);
+
+  transform-style: preserve-3d;
+
+  &.is-dragging,
+  &.is-available-task-status-column {
+    display: none;
+    pointer-events: none;
+  }
+
+  &.is-last-used {
+    border: px(2) solid rgba(color(active-rgb), 0.5);
+    padding: px(10) px(10) px(6) px(10);
+  }
+
+  &.is-flipped {
+    cursor: default;
+  }
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  flex-shrink: 0;
+  margin-bottom: px(12);
+
+  &__icon-box {
+    display: flex;
+    align-items: center;
+    font-size: px(24);
+
+    .declined-dates {
+      color: color(accent);
+    }
+  }
+
+  &__icon {
+    display: flex;
+  }
+
+  &__back {
+    transform: rotateY(180deg);
+  }
+}
+
+.card-body {
+  height: 100%;
+
+  .duration {
+    margin-bottom: px(12);
+    display: block;
+  }
+
+  .task-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    font-size: px(12);
+    padding-bottom: px(8);
+
+    &__top {
+      display: flex;
+      padding-bottom: px(4);
+      align-items: center;
+    }
+
+    &__bottom {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    &__icon {
+      color: color(grey-light);
+      padding-right: px(6);
+      font-size: px(14);
+    }
+
+    &__short-name {
+      display: flex;
+    }
+
+    &__stage,
+    &__stage-mark {
+      display: flex;
+      flex: 1;
+    }
+  }
+
+  .task-name {
+    font-weight: 500;
+    font-size: px(14);
+    word-break: break-word;
+  }
+
+  &__back {
+    transform: rotateY(180deg);
+  }
+}
+
+.card-footer {
+  flex-shrink: 0;
+  padding: px(8) 0;
+
+  &:hover {
+    .task-time-indicator__icon {
+      display: flex;
+    }
+  }
+
+  &__back {
+    transform: rotateY(180deg);
+  }
+}
+
+.task-time-indicator {
+  display: flex;
+  overflow: hidden;
+  height: px(16);
+  align-items: center;
+
+  &__total {
+    width: 100%;
+    background-color: color(grey-hovered);
+    border-radius: px(90);
+    height: 100%;
+  }
+
+  &__actual {
+    height: 100%;
+    background-color: color(main);
+    border-radius: px(90);
+    color: color(white);
+    font-size: px(12);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0 px(5);
+    box-sizing: border-box;
+    min-width: fit-content;
+  }
+
+  &__total-planned {
+    flex-shrink: 0;
+    font-size: px(12);
+    margin-left: px(4);
+  }
+
+  &__icon {
+    display: none;
+    padding-left: px(4);
+    font-size: px(14);
+  }
+}
+
+.current-date {
+  display: flex;
+  align-items: center;
+
+  &__icon {
+    color: color(grey-ivory);
+    font-size: px(14);
+    margin-right: px(7);
+  }
+
+  &__button {
+    display: flex;
+    color: color(accent);
+  }
+
+  &__date {
+    width: px(110);
+    font-size: px(16);
+    font-weight: 500;
+    text-align: center;
+  }
+
+  .next-button,
+  .previous-button {
+    cursor: pointer;
+  }
+}
+
+.planned-time {
+  font-size: px(12);
+  color: color(grey-ivory);
+}
+
+.time-picker {
+  font-size: px(12);
+  color: color(cadet-blue);
+  padding-top: px(12);
+
+  &__title {
+    color: color(grey-ivory);
+  }
+
+  &__input-wrapper {
+    margin-top: px(10);
+    padding-bottom: px(4);
+  }
+
+  &__icon {
+    color: color(grey-ivory);
+    padding-right: px(10);
+  }
+
+  &__input {
+    width: px(128);
+    height: px(32);
+    background-color: color(white);
+    border-radius: px(8);
+    border: px(1) solid color(pale-blue);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: color(text);
+    font-size: px(14);
+    box-sizing: border-box;
+    cursor: pointer;
+  }
+}
+
+.loader {
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: none;
+  background-color: color(white);
+  z-index: 2;
+
+  &.is-visible {
+    display: flex;
+  }
+}

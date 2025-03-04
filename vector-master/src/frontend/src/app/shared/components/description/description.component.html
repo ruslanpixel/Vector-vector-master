@@ -1,0 +1,15 @@
+<ng-container *ngFor="let element of elements">
+  <ng-container [ngSwitch]="element.type">
+    <ng-container *ngSwitchCase="Type.SharedFolder">
+      <a (click)="clipboardAction(element.value)">{{ element.value }}</a>
+    </ng-container>
+
+    <ng-container *ngSwitchCase="Type.URL">
+      <a [href]="element.value" target="blank">{{ element.value }}</a>
+    </ng-container>
+
+    <ng-container *ngSwitchCase="Type.Text">
+      {{ element.value }}
+    </ng-container>
+  </ng-container>
+</ng-container>

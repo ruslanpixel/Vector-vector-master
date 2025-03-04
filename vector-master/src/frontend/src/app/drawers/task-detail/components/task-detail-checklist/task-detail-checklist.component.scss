@@ -1,0 +1,248 @@
+@import 'variables-old.scss';
+
+:host {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+}
+
+app-empty {
+  background: #fff;
+}
+
+.iterations-select {
+  box-sizing: border-box;
+  padding: 16px;
+  padding-bottom: 0;
+  box-shadow: 0 0 4px lightgrey;
+  position: relative;
+  z-index: 2;
+}
+
+.current-inspector {
+  padding-bottom: 20px;
+  font-size: 13px;
+}
+
+.container {
+  display: flex;
+  height: 100%;
+  flex: 1;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.container-box {
+  width: 50%;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  box-sizing: border-box;
+  position: relative;
+}
+
+.checklist-table {
+  height: 100%;
+  overflow: auto;
+  padding: 16px;
+  box-sizing: border-box;
+  padding-top: 0;
+  position: relative;
+
+  table {
+    width: 100%;
+  }
+
+  .checkbox-cell {
+    width: 20px;
+    text-align: center;
+  }
+
+  .inspector-cell {
+    font-weight: normal;
+    padding: 8px 16px 8px 0;
+
+    span {
+      display: block;
+      width: 74px;
+      font-size: 12px;
+    }
+  }
+}
+
+.comments {
+  height: 100%;
+  overflow: auto;
+  padding: 16px;
+  box-sizing: border-box;
+  padding-top: 0;
+  position: relative;
+}
+
+.bottom-bar {
+  box-sizing: border-box;
+  padding: 16px;
+}
+
+button {
+  width: 100%;
+}
+
+.attach-button {
+  margin-bottom: 8px;
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-gap: 8px;
+}
+
+.acception-button {
+  border-radius: 4px;
+}
+
+.accept {
+  background: #b3d292;
+}
+
+.decline {
+  background: #f7938b;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+td {
+  padding: 8px 16px 8px 0;
+}
+
+tr {
+  border-bottom: 1px solid lightgray;
+}
+
+.message__cloud {
+  background: $color_message-cloud-background;
+  border-radius: 0.5rem;
+  margin: 0 1rem;
+  position: relative;
+}
+
+.message__files {
+  padding-bottom: 12px;
+
+  .file {
+    display: flex;
+    padding: 2px 15px;
+    font-size: 12px;
+    overflow: hidden;
+
+    mat-icon {
+      color: #c62828;
+      text-decoration: none;
+      width: 12px;
+      height: 12px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+  }
+}
+
+.cloud__arrow {
+  position: absolute;
+  width: 0;
+  height: 0;
+  bottom: 0.5rem;
+  left: -0.5rem;
+
+  border-left: 0;
+  border-bottom: 0.5rem solid transparent;
+  border-top: 0.5rem solid transparent;
+  border-right: 0.5rem solid $color_message-cloud-background;
+}
+
+.cloud {
+  width: 100%;
+  height: fit-content;
+}
+
+.message {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: flex-end;
+  justify-content: flex-end;
+  margin: 0.5rem 0;
+
+  &_mine {
+    flex-direction: row;
+
+    .message__cloud {
+      background: $color_message-mine-cloud-background;
+    }
+
+    .cloud__arrow {
+      left: unset;
+      right: -0.5rem;
+
+      border-right: 0;
+      border-bottom: 0.5rem solid transparent;
+      border-top: 0.5rem solid transparent;
+      border-left: 0.5rem solid $color_message-mine-cloud-background;
+    }
+  }
+
+  &_service {
+    .message__cloud {
+      background: none;
+      border: 1px dashed $color_message-cloud-background;
+    }
+  }
+
+  .actions {
+    position: absolute;
+    top: -3px;
+    right: -41px;
+    background: #e8cbcb;
+    border-radius: 4px;
+    display: none;
+
+    mat-icon {
+      font-size: 19px;
+      cursor: pointer;
+    }
+  }
+
+  &:hover {
+    .actions {
+      display: block;
+    }
+  }
+}
+
+.editor-box {
+  position: relative;
+}
+
+.editor {
+  display: block;
+  margin-bottom: 8px;
+}
+
+app-drop-area {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  background: #fff;
+}
+
+::ng-deep {
+  .ql-toolbar {
+    border-radius: 4px 4px 0 0;
+  }
+  .ql-container {
+    border-radius: 0 0 4px 4px;
+  }
+}

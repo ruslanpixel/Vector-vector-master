@@ -1,0 +1,69 @@
+<ng-container *ngIf="this.taskDate$ | async as taskDate">
+  <div class="day-container" [class.is-current-day]="isCurrentDay$ | async" [class.is-day-off]="isDayOff$ | async">
+    <div class="day-container-cell date">
+      <div class="week-day">{{ taskDate.date | date: 'EEEEEE' }}</div>
+      <div class="day">{{ taskDate.date | date: 'dd.MM' }}</div>
+    </div>
+
+    <ng-container>
+      <div class="day-container-cell status">
+        <app-task-date-status
+          [status]="taskDate.status"
+          [date]="taskDate.date"
+          [canChangeStatus]="canChangeStatus$ | async"
+        ></app-task-date-status>
+      </div>
+
+      <div class="day-container-cell actual-time">
+        <pupa-droppable
+          class="droppable"
+          [hasBackdrop]="true"
+          [offsetYPx]="0"
+          verticalPosition="top"
+          horizontalPosition="start"
+          #droppable
+        >
+          <pupa-droppable-trigger>
+            <div class="actual-time-trigger">
+              <div class="time-box">
+                <ion-icon class="icon" name="stopwatch-outline"></ion-icon>
+                {{ taskDate.actualMinutes | minutesToHours: 'units' }}
+              </div>
+              <div class="time-box-label">
+                Списано
+              </div>
+            </div>
+          </pupa-droppable-trigger>
+          <pupa-droppable-native-content *ngIf="canSetActualTime$ | async">
+            <app-time-selector
+              *ngIf="droppable.isOpened"
+              [formControl]="timeSelectorControl"
+              [maxMinutes]="timeSelectorMaxMinutes$ | async"
+            ></app-time-selector>
+          </pupa-droppable-native-content>
+        </pupa-droppable>
+      </div>
+
+      <div class="day-container-cell planned-time">
+        <div class="time-box">
+          <ion-icon class="icon" name="stopwatch-outline"></ion-icon>
+          {{ taskDate.plannedMinutes | minutesToHours: 'units' }}
+        </div>
+        <div class="time-box-label">
+          Запланировано
+        </div>
+      </div>
+
+      <div class="day-container-cell comments">
+        <div class="comments-box" (click)="openCommentsModal()">
+          <ion-icon class="icon" name="chatbubbles"></ion-icon>
+          {{ taskDate.commentsCount }}
+        </div>
+      </div>
+
+      <div class="day-container-cell can-edit-icon">
+        <ion-icon *ngIf="canSetActualTime$ | async" name="pencil"></ion-icon>
+      </div>
+    </ng-container>
+  </div>
+</ng-container>

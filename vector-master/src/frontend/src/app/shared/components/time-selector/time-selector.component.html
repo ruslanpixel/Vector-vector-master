@@ -1,0 +1,33 @@
+<div class="time-selector">
+  <div class="slider hours-slider" (wheel)="hoursSliderWheelHandler($event)">
+    <div class="slider-items-container" [style.top.px]="hoursTopPx$ | async">
+      <span
+        class="slider-item"
+        [class.active]="hour === (hoursValue$ | async)"
+        *ngFor="let hour of hoursValues$ | async"
+      >
+        {{ hour }}
+      </span>
+    </div>
+  </div>
+  <span class="time-delimiter">:</span>
+  <div class="slider minutes-slider" (wheel)="minutesSliderWheelHandler($event)">
+    <div class="slider-items-container" [style.top.px]="minutesTopPx$ | async">
+      <span
+        class="slider-item"
+        [class.active]="minute === (minutesValue$ | async)"
+        *ngFor="let minute of minutesValues$ | async"
+      >
+        {{ minute < 10 ? '0' + minute : minute }}
+      </span>
+    </div>
+  </div>
+
+  <div class="apply-button" (click)="save()">
+    <ion-icon name="checkmark"></ion-icon>
+  </div>
+
+  <div class="clear-button" (click)="clear()">
+    <ion-icon name="trash"></ion-icon>
+  </div>
+</div>

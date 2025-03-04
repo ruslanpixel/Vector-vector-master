@@ -1,0 +1,41 @@
+@import 'functions';
+
+:host {
+  display: flex;
+  flex-direction: column;
+}
+
+.uploads-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  overflow-y: auto;
+  padding-top: px(8);
+}
+
+.upload {
+  display: flex;
+  padding-left: px(8);
+  justify-content: space-between;
+
+  &__item {
+    display: flex;
+    align-items: center;
+  }
+
+  &__title {
+    padding-left: px(8);
+  }
+
+  &__button {
+    display: flex;
+    align-items: center;
+  }
+}
+
+.alert-icon {
+  color: color(accent);
+}
+
+ion-icon {
+  font-size: px(22);
+}

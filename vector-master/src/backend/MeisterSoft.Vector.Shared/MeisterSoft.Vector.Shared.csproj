@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netcoreapp2.2</TargetFramework>
+    <RestoreAdditionalProjectSources>
+      https://api.nuget.org/v3/index.json;
+      $(MSBuildThisFileDirectory)/../../../packages/nuget
+    </RestoreAdditionalProjectSources>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MeisterSoft.Common.Pagination" Version="1.0.0-beta.237c6b4" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="2.2.0" />
+    <PackageReference Include="Microsoft.IdentityModel.Tokens" Version="5.6.0" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="4.0.1" />
+    <PackageReference Include="Swashbuckle.AspNetCore.Annotations" Version="4.0.1" />
+    <PackageReference Include="Swashbuckle.AspNetCore.Filters" Version="4.5.5" />
+    <PackageReference Include="MeisterSoft.Common.Auth.Client" Version="1.0.1-beta.5d03709" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\MeisterSoft.Vector.Domain\MeisterSoft.Vector.Domain.csproj" />
+    <ProjectReference Include="..\MeisterSoft.Vector.Infrastructure.Abstractions\MeisterSoft.Vector.Infrastructure.Abstractions.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,116 @@
+$border-color: #d2d2d2;
+
+:host {
+  width: 80%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+ag-grid-angular {
+  overflow: auto;
+  padding: 16px;
+  display: block;
+  box-sizing: border-box;
+}
+
+.duration-selector {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 0 16px;
+
+  app-duration-selector {
+    width: 230px;
+  }
+
+  .right {
+    display: flex;
+    flex-flow: row nowrap;
+    align-items: center;
+    justify-content: space-between;
+
+    app-entity-selector-universal {
+      margin-right: 16px;
+    }
+  }
+}
+
+.content {
+  flex: 1;
+  border-top: 1px solid lightgrey;
+}
+
+::ng-deep {
+  .analytics-page-table {
+    width: 100%;
+    height: 100%;
+    overflow-x: hidden;
+
+    .ag-header-cell {
+      background: #c62828;
+    }
+
+    .ag-cell {
+      outline: none;
+    }
+
+    .ag-body-horizontal-scroll {
+      display: none;
+    }
+
+    .analytics-page-table__header {
+      color: #fff;
+      text-align: start;
+      font-weight: normal;
+
+      .ag-header-cell-text {
+        font-size: 14px;
+        padding-left: 8px;
+      }
+    }
+
+    .analytics-page-table__cell {
+      box-sizing: border-box;
+      padding: 6px 8px;
+      white-space: normal;
+      border-bottom: 1px solid $border-color;
+      border-right: 1px solid $border-color;
+
+      &:last-child {
+        border-right: none;
+      }
+    }
+
+    .analytics-page-table__row {
+      box-sizing: border-box;
+      border-right: 1px solid $border-color;
+      border-left: 1px solid $border-color;
+    }
+
+    .ag-row-last {
+      border-bottom: 1px solid $border-color;
+
+      .analytics-page-table__cell {
+        border-bottom: none;
+      }
+    }
+    .ag-center-cols-viewport {
+      overflow-x: hidden;
+    }
+
+    .ag-floating-bottom {
+      border-top: 1px solid $border-color;
+      overflow-y: hidden !important;
+    }
+  }
+
+  app-filter-field {
+    width: 230px;
+  }
+  .mat-icon {
+    font-size: 18px;
+  }
+}

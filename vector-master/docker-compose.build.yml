@@ -1,0 +1,41 @@
+version: '3.4'
+
+x-labels:
+  &default-labels
+  vector.git.commit: ${GIT_COMMIT}
+  vector.git.branch: ${BRANCH_NAME}
+  vector.build.version: ${BUILD_VERSION}
+  vector.build.date: ${BUILD_DATE}
+
+services:
+  frontend:  
+    build:
+      context: src/frontend
+      labels: *default-labels
+      args:
+        GIT_COMMIT: ${GIT_COMMIT}
+        BRANCH_NAME: ${BRANCH_NAME}
+        BUILD_FULL_VERSION: ${BUILD_FULL_VERSION}
+        
+  webapi:
+    build:
+      context: ./src/backend
+      labels: *default-labels
+      dockerfile: MeisterSoft.Vector.Api/Dockerfile
+      args:
+        OBFUSCATE: ${OBFUSCATE}
+        OBFUSCATION_HOST: ${OBFUSCATION_HOST}
+        OBFUSCATION_FILE_NAME: ${OBFUSCATION_FILE_NAME}
+        UNIT_TESTS_RESULTS: ${UNIT_TESTS_RESULTS}
+        API_TESTS_RESULTS: ${API_TESTS_RESULTS}
+        BUILD_JOB_ID: ${CI_JOB_ID}
+
+  the1cwebapi:
+    build:
+      context: ./src/backend
+      labels: *default-labels
+      dockerfile: MeisterSoft.Vector.The1c.Api/Dockerfile
+      args:
+        OBFUSCATE: ${OBFUSCATE}
+        OBFUSCATION_HOST: ${OBFUSCATION_HOST}
+        OBFUSCATION_FILE_NAME: ${OBFUSCATION_FILE_NAME}

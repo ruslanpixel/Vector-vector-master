@@ -1,0 +1,46 @@
+@import 'variables-old.scss';
+
+@mixin multiline-ellipsis($line-number, $line-height: 1.2em) {
+  @supports (-webkit-line-clamp: $line-number) {
+    overflow: hidden;
+    display: -webkit-box !important;
+    display: -moz-box !important;
+    -webkit-box-orient: vertical;
+    -moz-box-orient: vertical;
+    -webkit-line-clamp: $line-number;
+    -moz-line-clamp: $line-number;
+    line-clamp: $line-number;
+  }
+  @supports not (-webkit-line-clamp: $line-number) {
+    overflow: hidden;
+    /* for set '...' in absolute position */
+    position: relative;
+    /* use this value to count block height */
+    line-height: $line-height;
+    /* max-height = line-height (1.2) * lines max number (3) */
+    max-height: $line-number * $line-height;
+    &:before {
+      /* points in the end */
+      content: '...';
+      /* absolute position */
+      position: absolute;
+      /* set position to right bottom corner of block */
+      right: 0;
+      bottom: 0;
+    }
+    &:after {
+      /* points in the end */
+      content: '';
+      /* absolute position */
+      position: absolute;
+      /* set position to right bottom corner of text */
+      right: 0;
+      /* set width and height */
+      width: 1em;
+      height: 1em;
+      margin-top: 0.2em;
+      /* bg color = bg color under block */
+      background: white;
+    }
+  }
+}

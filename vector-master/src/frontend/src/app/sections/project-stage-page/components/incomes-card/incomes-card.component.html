@@ -1,0 +1,78 @@
+<mat-card>
+  <mat-card-title>Стоимость</mat-card-title>
+  <mat-card-content>
+    <app-loader *ngIf="loading$ | async"></app-loader>
+
+    <section class="content">
+      <header>
+        <div class="item">
+          <div appTextOverflow>Этап {{ stageLabel$ | async }}</div>
+          <div class="right">
+            <div class="amount">{{ stageCost$ | async | currencyFormat: (currency$ | async) }}</div>
+            <mat-icon class="hidden">more_vert</mat-icon>
+          </div>
+        </div>
+
+        <div class="item">
+          <div appTextOverflow>Всего стоимость актов</div>
+          <div class="right">
+            <div class="amount">{{ totalIncomes$ | async | currencyFormat: (currency$ | async) }}</div>
+            <mat-icon class="hidden">more_vert</mat-icon>
+          </div>
+        </div>
+
+        <div class="item">
+          <div appTextOverflow>Остаток по этапу</div>
+          <div class="right">
+            <div class="amount">{{ balance$ | async | currencyFormat: (currency$ | async) }}</div>
+            <mat-icon class="hidden">more_vert</mat-icon>
+          </div>
+        </div>
+
+        <mat-divider></mat-divider>
+      </header>
+
+      <app-empty label="Акты отсутствуют" *ngIf="empty$ | async"></app-empty>
+
+      <ng-container *ngFor="let income of incomes$ | async; trackBy: trackByFn">
+        <div class="item">
+          <div appTextOverflow>{{ income.name }}</div>
+          <div class="right">
+            <div class="amount">{{ income.amount | currencyFormat: (currency$ | async) }}</div>
+            <mat-icon *appPermissionAccess="['Stages.Edit']" [mat-menu-trigger-for]="actions">
+              more_vert
+            </mat-icon>
+          </div>
+        </div>
+
+        <mat-menu #actions>
+          <button mat-menu-item (click)="openIncomeDialog(income)" *appPermissionAccess="['Stages.Edit']">
+            <mat-icon>edit</mat-icon>
+            Изменить
+          </button>
+
+          <button mat-menu-item (click)="deleteIncome(income.id)" *appPermissionAccess="['Stages.Edit']">
+            <mat-icon>delete</mat-icon>
+            Удалить
+          </button>
+        </mat-menu>
+
+        <ng-container *ngFor="let document of income.documents; trackBy: trackByFn">
+          <app-document-info-row [document]="document"></app-document-info-row>
+        </ng-container>
+      </ng-container>
+    </section>
+  </mat-card-content>
+
+  <mat-card-actions>
+    <button
+      *appPermissionAccess="['Stages.Edit']"
+      mat-button
+      color="primary"
+      [disabled]="loading$ | async"
+      (click)="openIncomeDialog(null)"
+    >
+      Добавить
+    </button>
+  </mat-card-actions>
+</mat-card>

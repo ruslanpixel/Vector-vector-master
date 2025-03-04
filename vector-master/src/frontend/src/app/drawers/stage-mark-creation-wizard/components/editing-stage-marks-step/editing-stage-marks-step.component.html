@@ -1,0 +1,120 @@
+<div class="step-container last-step">
+  <div class="last-step__stage-marks">
+    <mat-action-list class="action-list">
+      <ng-container *ngFor="let stageMark of stageMarkList$ | async">
+        <button
+          [class.selected-mark]="isStageMarkSelected(stageMark) | async"
+          mat-list-item
+          (click)="setCurrentMark(stageMark)"
+        >
+          <span appTextOverflow> {{ stageMark.markName }}</span>
+        </button>
+      </ng-container>
+    </mat-action-list>
+  </div>
+  <mat-divider [vertical]="true"></mat-divider>
+  <div class="last-step__editor-form" *ngIf="currentMasterStageMark$ | async as currentMark">
+    <div class="project-info" *ngIf="currentProject$ | async as currentProject">
+      <div class="last-step__title">Проект: {{ currentProject.name }}</div>
+      <div class="project-info__duration-wrapper">
+        Продолжительность проекта:
+        <app-duration class="duration" [duration]="currentProject.dateRange" [fontSize]="16"></app-duration>
+      </div>
+    </div>
+
+    <div class="stage-info" *ngIf="currentStage$ | async as currentStage">
+      <div class="last-step__title">Этап: {{ currentStage.name }}</div>
+      <div class="stage-info__duration-wrapper">
+        Продолжительность этапа:
+        <app-duration
+          class="duration"
+          [duration]="{ start: currentStage.startDate, end: currentStage.endDate }"
+          [fontSize]="16"
+        ></app-duration>
+      </div>
+    </div>
+
+    <ng-container>
+      <div class="last-step__title">Текущая марка: {{ currentMark.markName }}</div>
+      <form [formGroup]="currentMasterMarkGroup">
+        <app-duration-selector
+          class="data-range"
+          formControlName="dateRange"
+          [limitations]="durationLimitation$ | async"
+        >
+        </app-duration-selector>
+
+        <ng-container *ngIf="currentMark.parameters.length > 0">
+          <app-stage-mark-parameters
+            class="stage-mark-parameters"
+            [markParameters]="currentMark.parameters"
+            [markParameterValues]="currentMark.parameterValues"
+            [canEditStageMarkParameters]="canEditStageMarkParameters$ | async"
+            (markParameterValuesChange)="updateCurrentStageMarkParameterValues($event)"
+            (formInvalidityChange)="handleParametersFormInvalidity($event)"
+          ></app-stage-mark-parameters>
+
+          <pupa-button
+            [disabled]="isStageMarkParametersFormInvalid$ | async"
+            (onclick)="getPrediction()"
+            kind="outlined"
+            size="small"
+            color="normal"
+          >
+            Рассчитать трудозатраты</pupa-button
+          >
+
+          <ul class="errors-list">
+            <li class="errors-list__error" *ngFor="let error of checkShortErrorValues$ | async">
+              {{ 'LABOR_PREDICTION_CHECK_SHORT_ERROR_TYPE.' + error | formatTranslationKey | translate }}
+            </li>
+          </ul>
+        </ng-container>
+
+        <div class="labor-form">
+          <label class="labor-form__label">
+            Трудозатраты (чел.ч.)
+          </label>
+
+          <pupa-input
+            class="labor-form__input"
+            formControlName="labor"
+            id="labor"
+            [type]="'number'"
+            [size]="'small'"
+          ></pupa-input>
+        </div>
+
+        <app-text-editor class="editor" formControlName="description" [height]="180" [placeholder]="'Текст описания'">
+        </app-text-editor>
+      </form>
+      <app-file-uploader
+        class="uploader"
+        [alreadyUploaded]="currentMark.documents"
+        (uploadedFile)="uploadFiles($event)"
+        (removedFile)="removeFileFromList($event)"
+      ></app-file-uploader>
+    </ng-container>
+  </div>
+  <div class="step-actions">
+    <button class="step-actions__button" mat-stroked-button matStepperPrevious>Назад</button>
+    <button
+      class="step-actions__button"
+      mat-stroked-button
+      color="accent"
+      (click)="saveStageMark()"
+      [disabled]="
+        (isDurationInvalid$ | async) ||
+        currentMasterMarkGroup.invalid ||
+        (isMarkPropertiesUnfilled$ | async) ||
+        (isStageMarkParametersFormInvalid$ | async)
+      "
+    >
+      Назначить
+    </button>
+  </div>
+</div>
+
+<ng-template #itemTemplate let-node>
+  {{ node.title }}
+</ng-template>

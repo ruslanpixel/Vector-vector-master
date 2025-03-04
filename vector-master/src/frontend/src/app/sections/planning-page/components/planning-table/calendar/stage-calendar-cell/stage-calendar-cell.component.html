@@ -1,0 +1,13 @@
+<div
+  *ngIf="value$ | async as value"
+  class="period-highlighter data-period-highlighter"
+  [class.is-in-the-duration]="value.isInTheDuration"
+  [class.is-start-of-the-duration]="value.isStartOfTheDuration"
+  [class.is-end-of-the-duration]="value.isEndOfTheDuration"
+>
+  {{
+    (mode$ | async) === planningPageMode.Plan
+      ? (value.plannedMinutes | minutesToHours)
+      : (value.actualMinutes | minutesToHours)
+  }}
+</div>

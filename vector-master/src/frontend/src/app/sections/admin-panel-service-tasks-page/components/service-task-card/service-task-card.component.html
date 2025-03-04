@@ -1,0 +1,12 @@
+<mat-card>
+  <mat-card-title appTextOverflow>{{ serviceTask.shortName }} – {{ serviceTask.name }}</mat-card-title>
+  <mat-card-content>
+    <p appTextOverflow>{{ serviceTask.description }}</p>
+  </mat-card-content>
+  <mat-card-actions *appPermissionAccess="['ServiceTasks.Edit']">
+    <!--<button mat-stroked-button color="warn" (click)="openDeleteDialog()">Удалить</button>-->
+    <button mat-flat-button color="accent" (click)="openEditDialog()">
+      Изменить
+    </button>
+  </mat-card-actions>
+</mat-card>

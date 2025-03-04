@@ -1,0 +1,17 @@
+<div class="row" (click)="canSelect && select()">
+  <div class="performer-name" appTextOverflow>
+    <app-user-picture [user]="performer.userId | userDisplayDataAsync"></app-user-picture>
+    {{ performer.userId | userAsync }}
+  </div>
+
+  <div *ngIf="!canSelect">
+    <ion-icon name="person-outline" matTooltip="У пользователя нет ролей"></ion-icon>
+  </div>
+
+  <div class="performer-info">
+    <app-time-indicator
+      [minutes]="performer.totalPlannedMinutes"
+      [maxMinutes]="performer.totalMinutes"
+    ></app-time-indicator>
+  </div>
+</div>

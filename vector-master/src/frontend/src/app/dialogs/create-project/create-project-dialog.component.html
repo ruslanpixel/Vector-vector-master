@@ -1,0 +1,165 @@
+<ng-container [ngSwitch]="isEditing">
+  <h2 mat-dialog-title *ngSwitchCase="false">Создание проекта</h2>
+  <h2 mat-dialog-title *ngSwitchCase="true">Редактирование проекта</h2>
+</ng-container>
+
+<mat-dialog-content [formGroup]="form" fxLayout="row">
+  <div fxFlex="1 1" class="form-container" fxLayout="column">
+    <mat-form-field appearance="outline">
+      <mat-label>Наименование проекта в соответствии с ТЗ</mat-label>
+      <input matInput type="text" formControlName="name" />
+
+      <mat-error *ngIf="form.controls.name.errors?.required">
+        Необходимо наименование
+      </mat-error>
+    </mat-form-field>
+
+    <app-counter-parties-selector formControlName="customer" label="Наименование заказчика" [multiple]="false">
+    </app-counter-parties-selector>
+
+    <div class="row">
+      <mat-form-field appearance="outline">
+        <mat-label>Номер договора</mat-label>
+        <input matInput type="text" formControlName="contractNumber" />
+
+        <mat-error *ngIf="form.controls.contractNumber.errors?.required">
+          Необходим номер договора
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Дата подписания договора</mat-label>
+        <input matInput formControlName="contractDate" [matDatepicker]="contractDate" />
+        <mat-datepicker-toggle matSuffix [for]="contractDate"></mat-datepicker-toggle>
+        <mat-datepicker #contractDate></mat-datepicker>
+
+        <mat-error *ngIf="form.controls.contractDate.errors?.required">
+          Необходима дата
+        </mat-error>
+      </mat-form-field>
+    </div>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Шифр проекта</mat-label>
+      <input matInput formControlName="code" />
+
+      <mat-error *ngIf="form.controls.code.errors?.required">
+        Необходимо шифр проекта
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Краткое наименование проекта</mat-label>
+      <input matInput formControlName="shortName" />
+
+      <mat-error *ngIf="form.controls.shortName.errors?.required">
+        Необходимо краткое наименование проекта
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Стоимость по договору без НДС</mat-label>
+      <input matInput type="number" formControlName="income" />
+    </mat-form-field>
+
+    <div class="row">
+      <mat-form-field appearance="outline">
+        <mat-label>Начало</mat-label>
+        <input
+          matInput
+          formControlName="startDate"
+          [matDatepicker]="pickerStart"
+          [max]="data.project.availableDateRange?.start"
+        />
+        <mat-datepicker-toggle matSuffix [for]="pickerStart"></mat-datepicker-toggle>
+        <mat-datepicker #pickerStart></mat-datepicker>
+
+        <mat-error *ngIf="form.controls.startDate.errors?.required">
+          Необходима дата
+        </mat-error>
+        <mat-error *ngIf="form.controls.startDate.errors?.matDatepickerMax">
+          Дата вне доступного диапазона
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Окончание</mat-label>
+        <input
+          matInput
+          formControlName="endDate"
+          [matDatepicker]="pickerEnd"
+          [min]="data.project.availableDateRange?.end"
+        />
+        <mat-datepicker-toggle matSuffix [for]="pickerEnd"></mat-datepicker-toggle>
+        <mat-datepicker #pickerEnd></mat-datepicker>
+
+        <mat-error *ngIf="form.controls.endDate.errors?.required">
+          Необходима дата
+        </mat-error>
+        <mat-error *ngIf="form.controls.endDate.errors?.matDatepickerMin">
+          Дата вне доступного диапазона
+        </mat-error>
+      </mat-form-field>
+    </div>
+
+    <div class="row allowed-users">
+      <button mat-stroked-button (click)="openAllowedUsersSelector()">Выбрать сотрудников</button>
+    </div>
+
+    <mat-form-field appearance="outline">
+      <mat-label>ГИП</mat-label>
+      <mat-select formControlName="projectManagerId">
+        <mat-option [value]="null">
+          Выберите
+        </mat-option>
+        <mat-option *ngFor="let userId of form.get('allowedUserIds').value" [value]="userId">
+          {{ userId | userAsync }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <app-contacts-selector
+      formControlName="customerManagerContact"
+      [multiple]="false"
+      [counterPartyId]="form.controls['customer'].value?.id"
+      label="ГИП или руководитель заказчика"
+    >
+    </app-contacts-selector>
+
+    <app-contacts-selector
+      formControlName="customerContacts"
+      [multiple]="true"
+      [counterPartyId]="form.controls['customer'].value?.id"
+      label="Контактное лицо заказчика"
+    >
+    </app-contacts-selector>
+
+    <!-- To Do: Add validation messages to customer selection -->
+
+    <mat-form-field appearance="outline">
+      <mat-label>Валюта</mat-label>
+      <input matInput type="text" formControlName="currency" />
+
+      <mat-error *ngIf="form.controls.currency.errors?.required">
+        Необходима валюта
+      </mat-error>
+    </mat-form-field>
+  </div>
+
+  <div fxFlex="1 1" class="document-loader-container">
+    <app-document-attacher
+      *ngIf="isEditing"
+      formControlName="documentsAttacher"
+      placeholder="Загруженные документы"
+      [documents]="data.documents"
+    ></app-document-attacher>
+    <app-documents-uploader formControlName="documentsUploader" (changed)="uploadingStatusChangedHandler($event)">
+    </app-documents-uploader>
+    <!-- To Do: Add validation messages to documents selection -->
+  </div>
+</mat-dialog-content>
+
+<mat-dialog-actions>
+  <button mat-button (click)="closeWithoutSaving()">Закрыть</button>
+  <button mat-button (click)="closeWithData()" [disabled]="form.invalid || !allDocumentsUploaded">Сохранить</button>
+</mat-dialog-actions>

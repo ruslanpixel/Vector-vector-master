@@ -1,0 +1,97 @@
+<div class="step-container">
+  <app-empty *ngIf="isEmpty$ | async" label="Марки отсутствуют"></app-empty>
+  <app-search-field
+    label="Поиск по маркам"
+    placeholder="Название марки"
+    class="search-field"
+    (valueChange)="setFilterValue($event)"
+  ></app-search-field>
+  <pupa-checkbox
+    class="checkbox"
+    [value]="filterOnlyMarkNames$ | async"
+    (valueChange)="toggleFilterOnlyMarkNames($event)"
+    >Поиск только по обозначению марки</pupa-checkbox
+  >
+
+  <div class="step-content">
+    <app-tree
+      [data]="treeDataSource$ | async"
+      [treeNodeTemplateRef]="treeNodeTemplateRef"
+      [isSelectedFn]="isMarkSelected"
+    ></app-tree>
+  </div>
+
+  <div class="step-actions">
+    <button mat-stroked-button matStepperPrevious>Назад</button>
+    <button mat-stroked-button matStepperNext>Далее</button>
+  </div>
+</div>
+
+<ng-template #treeNodeTemplateRef let-treeMarkNode let-node="node">
+  <ng-container [ngSwitch]="treeMarkNode.type">
+    <ng-container *ngSwitchCase="'folder'">
+      <div class="tree-node-folder">
+        <div class="node-icon">
+          <ion-icon name="folder"></ion-icon>
+        </div>
+        <span class="folder-name" appTextOverflow>
+          {{ treeMarkNode.data.name }}
+        </span>
+        <pupa-button
+          class="create-mark-button"
+          size="small"
+          *ngIf="treeMarkNode.data.children.length === 0"
+          (click)="createMark(treeMarkNode.data.id); $event.stopPropagation()"
+        >
+          Создать марку
+        </pupa-button>
+      </div>
+    </ng-container>
+
+    <ng-container *ngSwitchCase="'mark'">
+      <div class="tree-node-mark" [class.available]="isAvailable(treeMarkNode.data.id) | async">
+        <pupa-checkbox
+          class="node-checkbox"
+          [disabled]="!(isAvailable(treeMarkNode.data.id) | async)"
+          [value]="(isMarkSelected(node) | async) || !(isAvailable(treeMarkNode.data.id) | async)"
+          (click)="toggleMark(node); $event.stopPropagation()"
+        ></pupa-checkbox>
+        <div class="node-icon">
+          <ion-icon name="bookmarks"></ion-icon>
+        </div>
+        <span class="mark-name">
+          <span [matTooltip]="treeMarkNode.data.description">
+            {{ treeMarkNode.data.title }}
+          </span>
+        </span>
+        <pupa-icon-button
+          *ngIf="treeMarkNode.data.parts.length < 10"
+          class="create-part-mark-button"
+          color="dark"
+          (click)="createPartMark(treeMarkNode.data); $event.stopPropagation()"
+        >
+          <ion-icon name="add-circle"></ion-icon>
+        </pupa-icon-button>
+      </div>
+    </ng-container>
+
+    <ng-container *ngSwitchCase="'part-mark'">
+      <div class="tree-node-park-mark" [class.available]="isAvailable(treeMarkNode.data.id) | async">
+        <pupa-checkbox
+          class="node-checkbox"
+          [disabled]="!(isAvailable(treeMarkNode.data.id) | async)"
+          [value]="(isMarkSelected(node) | async) || !(isAvailable(treeMarkNode.data.id) | async)"
+          (click)="toggleMark(node); $event.stopPropagation()"
+        ></pupa-checkbox>
+        <div class="node-icon">
+          <ion-icon name="bookmark"></ion-icon>
+        </div>
+        <span class="part-mark-name">
+          <span [matTooltip]="treeMarkNode.data.description">
+            {{ treeMarkNode.data.name }}
+          </span>
+        </span>
+      </div>
+    </ng-container>
+  </ng-container>
+</ng-template>

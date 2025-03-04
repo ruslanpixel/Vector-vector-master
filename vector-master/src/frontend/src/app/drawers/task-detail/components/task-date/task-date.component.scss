@@ -1,0 +1,77 @@
+@import 'functions';
+
+.day-container {
+  width: 100%;
+  height: px(60);
+  margin-bottom: px(5);
+  box-sizing: border-box;
+  padding: 0 px(24);
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+
+  &.is-current-day {
+    background-color: color(light);
+  }
+
+  &.is-day-off {
+    .date {
+      opacity: 0.5;
+    }
+  }
+
+  &:hover {
+    background-color: color(light);
+  }
+}
+
+.day-container-cell {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.status,
+.actual-time,
+.planned-time,
+.comments {
+  align-items: center;
+}
+
+.time-box {
+  display: flex;
+  align-items: center;
+  color: color(text);
+  width: px(110);
+
+  .icon {
+    color: color(grey-light);
+    margin-right: px(4);
+  }
+}
+
+.time-box-label {
+  color: color(grey-light);
+  font-size: px(12);
+}
+
+.comments-box {
+  padding: px(4) px(8);
+  border-radius: px(16);
+  background-color: color(light);
+  color: color(text);
+  font-size: px(13);
+  display: flex;
+  justify-content: center;
+  cursor: pointer;
+
+  .icon {
+    margin-right: px(6);
+    position: relative;
+    top: px(1);
+  }
+}
+
+.can-edit-icon {
+  font-size: px(12);
+  align-items: flex-end;
+}

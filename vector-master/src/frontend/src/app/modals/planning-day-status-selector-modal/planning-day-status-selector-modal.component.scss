@@ -1,0 +1,44 @@
+@import 'functions';
+
+.buttons-container {
+  background-color: color(planning-cell-selected);
+  border-radius: 0 px(13) px(13) 0;
+  height: px(58);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.button {
+  width: px(27);
+  height: px(24);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: color(active);
+  color: color(white);
+  font-size: px(10);
+  cursor: pointer;
+
+  &-top {
+    border-radius: 0 px(13) 0 px(6);
+
+    &:hover {
+      background-color: color(planning-cell-day-accepted);
+    }
+  }
+
+  &-bottom {
+    border-radius: px(6) 0 px(13) 0;
+
+    &:hover {
+      background-color: color(planning-cell-day-declined);
+    }
+  }
+
+  &.undo {
+    &:hover {
+      background-color: color(accent);
+    }
+  }
+}

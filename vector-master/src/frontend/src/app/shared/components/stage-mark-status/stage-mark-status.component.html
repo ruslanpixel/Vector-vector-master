@@ -1,0 +1,11 @@
+<div
+  [class.stage-mark-status-expanded]="isExpanded"
+  class="stage-mark-status"
+  [ngClass]="stageMarkStatusInfo.status"
+  *ngIf="stageMarkStatusInfo"
+>
+  <div [class.label-expanded]="isExpanded" class="label">{{ stageMarkStatusInfo.label }}</div>
+  <div [class.icon-expanded]="isExpanded" class="icon">
+    <ion-icon [name]="stageMarkStatusInfo.iconName"></ion-icon>
+  </div>
+</div>

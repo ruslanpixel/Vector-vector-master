@@ -1,0 +1,15 @@
+<ng-container [ngSwitch]="isCreating">
+  <h2 mat-dialog-title *ngSwitchCase="true">Создать папку</h2>
+  <h2 mat-dialog-title *ngSwitchCase="false">Изменить папку</h2>
+</ng-container>
+
+<mat-dialog-content>
+  <mat-form-field>
+    <input matInput type="text" [formControl]="control" />
+  </mat-form-field>
+</mat-dialog-content>
+
+<mat-dialog-actions>
+  <button mat-button [mat-dialog-close]="null">Отмена</button>
+  <button mat-button (click)="closeWithSaving()" color="primary" [disabled]="control.invalid">Сохранить</button>
+</mat-dialog-actions>

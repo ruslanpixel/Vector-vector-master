@@ -1,0 +1,49 @@
+{
+  "$schema": "http://json.schemastore.org/launchsettings.json",
+  "profiles": {
+    "LOCAL": {
+      "commandName": "Project",
+      "launchBrowser": false,
+      "applicationUrl": "http://localhost:5005",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "DB_CONNECTION_STRING": "User ID=zeus;Password=Zaq123456;Server=localhost;Port=5432;Database=vectordb;Integrated Security=true; Pooling=true",
+        "LICENSING_SERVER_URL": "http://localhost:5501",
+        "AUTH_URL": "http://localhost:5000"
+      }
+    },
+    "DEV": {
+      "commandName": "Project",
+      "launchBrowser": false,
+      "applicationUrl": "http://localhost:5005",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "DB_CONNECTION_STRING": "User ID=zeus;Password=Zaq123456;Server=vector-dev.meistersoft.ru;Port=5432;Database=vectordb;Integrated Security=true; Pooling=true",
+        "LICENSING_SERVER_URL": "http://vector-dev.meistersoft.ru:5501",
+        "AUTH_URL": "http://vector-dev.meistersoft.ru:5000"
+      }
+    },
+    "SB01": {
+      "commandName": "Project",
+      "launchBrowser": false,
+      "applicationUrl": "http://localhost:5005",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "DB_CONNECTION_STRING": "User ID=zeus;Password=Zaq123456;Server=vector-sb01.meistersoft.ru;Port=5432;Database=vectordb;Integrated Security=true; Pooling=true",
+        "LICENSING_SERVER_URL": "http://vector-sb01.meistersoft.ru:5501",
+        "AUTH_URL": "http://vector-sb01.meistersoft.ru:5000"
+      }
+    },
+    "SB02": {
+      "commandName": "Project",
+      "launchBrowser": false,
+      "applicationUrl": "http://localhost:5005",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "DB_CONNECTION_STRING": "User ID=zeus;Password=Zaq123456;Server=vector-sb02.meistersoft.ru;Port=5432;Database=vectordb;Integrated Security=true; Pooling=true",
+        "LICENSING_SERVER_URL": "http://vector-sb02.meistersoft.ru:5501",
+        "AUTH_URL": "http://vector-sb02.meistersoft.ru:5000"
+      }
+    }
+  }
+}

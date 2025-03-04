@@ -1,0 +1,11 @@
+<ng-container [ngSwitch]="rowData.type">
+  <ng-container *ngSwitchCase="rowType.Team">
+    <app-time-fund-team-legend-cell [rowId]="rowData.id"></app-time-fund-team-legend-cell>
+  </ng-container>
+  <ng-container *ngSwitchCase="rowType.User">
+    <app-time-fund-user-legend-cell [rowId]="rowData.id"></app-time-fund-user-legend-cell>
+  </ng-container>
+  <ng-container *ngSwitchCase="rowType.ServiceTask">
+    <app-time-fund-service-task-legend-cell [rowId]="rowData.id"></app-time-fund-service-task-legend-cell>
+  </ng-container>
+</ng-container>

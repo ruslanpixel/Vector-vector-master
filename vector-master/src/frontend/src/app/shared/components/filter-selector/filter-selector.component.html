@@ -1,0 +1,34 @@
+<div class="filter-field">
+  <app-filter-field (filterChanged)="applyFilter($event)"></app-filter-field>
+  <button mat-button matSuffix mat-icon-button (click)="cancel()">
+    <mat-icon>close</mat-icon>
+  </button>
+</div>
+<div class="content-wrapper">
+  <app-empty *ngIf="empty$ | async" label="Ничего не найдено"></app-empty>
+
+  <cdk-virtual-scroll-viewport [itemSize]="48">
+    <mat-option
+      *cdkVirtualFor="let pair of filteredValuePairs$ | async; trackBy: trackByFn"
+      [value]="pair.id"
+      (click)="toggleSelection(pair.id)"
+    >
+      <div class="option-wrapper">
+        <mat-checkbox
+          [checked]="isSelected(pair.id)"
+          [disableRipple]="true"
+          (click)="toggleSelection(pair.id); $event.preventDefault(); $event.stopImmediatePropagation()"
+        >
+        </mat-checkbox>
+
+        <app-search-result-highlighter class="value" appTextOverflow [value]="pair.value" [filter]="filter$ | async">
+        </app-search-result-highlighter>
+      </div>
+    </mat-option>
+  </cdk-virtual-scroll-viewport>
+</div>
+
+<section class="buttons">
+  <button mat-button (click)="reset()">Сбросить фильтр</button>
+  <button mat-button color="primary" (click)="save()">Применить</button>
+</section>

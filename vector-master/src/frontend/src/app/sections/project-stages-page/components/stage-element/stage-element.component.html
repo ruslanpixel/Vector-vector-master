@@ -1,0 +1,153 @@
+<app-empty label="Этапы не созданы" *ngIf="isEmpty$ | async"></app-empty>
+<app-loader *ngIf="isLoading$ | async"></app-loader>
+
+<section
+  cdkDropList
+  [cdkDropListDisabled]="!isReorderingMode"
+  (cdkDropListSorted)="dragSorting($event)"
+  (cdkDropListDropped)="elementDropped($event)"
+>
+  <ng-container *appPermissionAccess="['ProjectEconomicData.Read', 'Projects.Edit']">
+    <ng-container *ngIf="currency$ | async as currency">
+      <ng-container *ngIf="projectTotalCost$ | async as projectTotalCost">
+        <ng-container *ngIf="currentVat$ | async as currentVat">
+          <div class="project-cost">
+            <div class="cost-without-vat">
+              <span class="cost-without-vat_label">Стоимость проекта:</span>
+              <span class="cost-without-vat_value">{{ projectTotalCost | currencyFormat: currency }}</span>
+            </div>
+
+            <div class="cost-with-vat">
+              <span class="cost-with-vat_label">Стоимость проекта с НДС:</span>
+              <span class="cost-with-vat_value">{{
+                projectTotalCost + projectTotalCost * (currentVat / 100) | currencyFormat: currency
+              }}</span>
+            </div>
+          </div>
+        </ng-container>
+      </ng-container>
+    </ng-container>
+  </ng-container>
+
+  <ng-container *ngFor="let element of tree$ | async; index as index; trackBy: trackByFn">
+    <div
+      cdkDrag
+      class="stage"
+      [routerLink]="[element.id]"
+      routerLinkActive="selected"
+      [class.selectable]="!isReorderingMode"
+      (cdkDragStarted)="elementDragStarted(element, index)"
+      (cdkDragMoved)="elementDragMoved($event)"
+    >
+      <div class="stage__top-buttons">
+        <div class="stage__expander-label">
+          <div class="expander">
+            <button
+              mat-icon-button
+              *ngIf="element.hasChildren"
+              [disabled]="isReorderingMode"
+              (click)="toggleStageExpansion(element)"
+            >
+              <mat-icon>{{ element.isExpanded ? 'expand_less' : 'expand_more' }}</mat-icon>
+            </button>
+          </div>
+
+          <div class="label">{{ element.pathLabel }}</div>
+        </div>
+
+        <div
+          class="action"
+          *appPermissionAccess="['Stages.Edit']"
+          [class.grab]="isReorderingMode"
+          [ngSwitch]="isReorderingMode"
+        >
+          <ng-container *ngSwitchCase="true">
+            <mat-icon cdkDragHandle>drag_indicator</mat-icon>
+          </ng-container>
+
+          <button
+            mat-icon-button
+            [matMenuTriggerFor]="menu"
+            (click)="$event.stopImmediatePropagation(); $event.preventDefault()"
+            [disabled]="element.isLoading"
+            *ngSwitchCase="false"
+          >
+            <mat-icon>more_vert</mat-icon>
+          </button>
+
+          <mat-menu #menu>
+            <button mat-menu-item (click)="addStage(element.id)">
+              <mat-icon>add</mat-icon>
+              <span>Добавить подэтап</span>
+            </button>
+
+            <button mat-menu-item (click)="editStage(element)">
+              <mat-icon>edit</mat-icon>
+              <span>Изменить</span>
+            </button>
+
+            <button mat-menu-item [disabled]="!element.canDelete" (click)="removeStage(element.id)">
+              <mat-icon>delete</mat-icon>
+              <span>Удалить</span>
+            </button>
+          </mat-menu>
+        </div>
+
+        <div class="drag-placeholder" *cdkDragPlaceholder>
+          <mat-icon *ngIf="isNewLevel && (canInsert$ | async)" class="new-level" color="primary"
+            >arrow_right_alt</mat-icon
+          >
+        </div>
+      </div>
+
+      <div class="description-container">
+        <app-search-result-highlighter class="title" [value]="element.name" [filter]="filter$ | async" appTextOverflow>
+        </app-search-result-highlighter>
+      </div>
+
+      <ng-container *appPermissionAccess="['ProjectEconomicData.Read', 'Stages.Edit']">
+        <ng-container *ngIf="currency$ | async as currency">
+          <ng-container *ngIf="projectTotalCost$ | async as projectTotalCost">
+            <ng-container *ngIf="currentVat$ | async as currentVat">
+              <div class="cost-analytics">
+                <div>
+                  <div class="cost-without-vat" *ngIf="element.isSpecial === false">
+                    <span class="cost-without-vat_label">Стоимость без НДС:</span>
+                    <span class="cost-without-vat_value">{{ element.cost | currencyFormat: currency }}</span>
+                  </div>
+
+                  <div class="specific-weight">
+                    <span class="specific-weight" *ngIf="element.isSpecial === true">
+                      <span class="specific-weight_label">Неактируемый</span>
+                    </span>
+
+                    <span class="specific-weight" *ngIf="element.parentId === 'root'">
+                      <span class="specific-weight_label">Удельный вес:</span>
+                      <span class="specific-weight_value">{{
+                        element.cost / projectTotalCost | percent: '1.0-2'
+                      }}</span></span
+                    >
+                  </div>
+                </div>
+
+                <div>
+                  <div class="cost-with-vat" *ngIf="element.isSpecial === false">
+                    <span class="cost-with-vat_label">Стоимость с НДС:</span>
+                    <span class="cost-with-vat_value">{{
+                      element.cost + element.cost * (currentVat / 100) | currencyFormat: currency
+                    }}</span>
+                  </div>
+
+                  <div class="end-date">
+                    <span class="end-date_label">Дата завершения: </span>
+                    <span class="end-date_value">{{ element.endDate | date: 'dd.MM.yyyy' }}</span>
+                  </div>
+                </div>
+              </div>
+            </ng-container>
+          </ng-container>
+        </ng-container>
+      </ng-container>
+    </div>
+  </ng-container>
+</section>

@@ -1,0 +1,27 @@
+<div cdkOverlayOrigin #trigger="cdkOverlayOrigin">
+  {{ title }}
+  <button mat-icon-button (click)="open()">
+    <mat-icon [class.applied]="filterApplied$ | async">filter_list</mat-icon>
+  </button>
+</div>
+
+<ng-template
+  cdkConnectedOverlay
+  (backdropClick)="close()"
+  (detach)="onOverlayDetach()"
+  [cdkConnectedOverlayHasBackdrop]="true"
+  [cdkConnectedOverlayOrigin]="trigger"
+  [cdkConnectedOverlayOpen]="isOpen"
+  [cdkConnectedOverlayBackdropClass]="'cdk-overlay-transparent-backdrop'"
+>
+  <div class="filter-selector-box">
+    <app-filter-selector
+      [valuePairs]="filterValues$ | async"
+      [selectedIds]="filterSelectedValues$ | async"
+      (canceled)="canceled()"
+      (resetFilter)="resetFilter()"
+      (applied)="applied($event)"
+    >
+    </app-filter-selector>
+  </div>
+</ng-template>

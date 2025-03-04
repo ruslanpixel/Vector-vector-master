@@ -1,0 +1,78 @@
+:host {
+  display: block;
+}
+
+mat-card {
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+
+  display: flex;
+  flex-flow: column;
+
+  min-height: 1px;
+  min-width: 1px;
+
+  mat-card-content {
+    position: relative;
+    min-height: 1px;
+    display: flex;
+    flex: 1;
+
+    app-empty {
+      font-size: 16px !important;
+      position: static;
+    }
+
+    .content {
+      overflow-y: auto;
+      width: 100%;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+
+      header {
+        position: sticky;
+        background: white;
+        top: 0;
+      }
+
+      .item {
+        display: flex;
+        flex-flow: row nowrap;
+        justify-content: space-between;
+        align-items: center;
+
+        height: 32px;
+
+        .right {
+          display: flex;
+          flex-flow: row nowrap;
+          align-items: center;
+
+          .amount {
+            color: #79c773;
+            white-space: nowrap;
+            padding-left: 8px;
+            box-sizing: border-box;
+            margin-right: 8px;
+          }
+
+          mat-icon {
+            cursor: pointer;
+            user-select: none;
+
+            &.hidden {
+              visibility: hidden;
+            }
+          }
+        }
+      }
+
+      mat-divider {
+        position: static;
+        margin: 4px 0;
+      }
+    }
+  }
+}

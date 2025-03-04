@@ -1,0 +1,190 @@
+variables:
+  GIT_STRATEGY: none
+  GIT_CHECKOUT: "false"
+  GIT_SUBMODULE_STRATEGY: normal
+
+stages:
+  - build
+  - check_deploy
+  - post_build
+
+before_script:
+  - docker -v
+  - docker-compose -v
+
+build:images:
+  variables:
+    GIT_STRATEGY: clone
+    GIT_CHECKOUT: "true"
+    IMAGES_FILE: images.list
+    BUILD_EFFECTIVE_YML_FILE: docker-compose.build.effective.yml
+    BUILD_CACHE_YML_FILE: branch-${BUILD_EFFECTIVE_YML_FILE}
+    OBFUSCATION_HOST: "192.168.88.24:55100"
+    OBFUSCATION_FILE_NAME: "ForObfuscator"
+    LISTEN_IP: "0.0.0.0"
+    UNIT_TESTS_RESULTS: "backend-unit-test-results.xml"
+    API_TESTS_RESULTS: "backend-api-test-results.xml"
+  stage: build
+  before_script:
+    - docker login -u $DOCKER_REGISTRY_USER -p $DOCKER_REGISTRY_PASS $DOCKER_REGISTRY
+    - scripts/make-artifacts.sh
+    - CONTAINER_VERSION=${CI_BUILD_REF_SLUG} IMAGES_FILE=branch-${IMAGES_FILE} BUILD_EFFECTIVE_YML_FILE=${BUILD_CACHE_YML_FILE} scripts/make-artifacts.sh
+  script:
+    - CACHE_FROM_YML_FILE=${BUILD_CACHE_YML_FILE} scripts/build.sh
+  after_script:
+    - BUILD_EFFECTIVE_YML_FILE=${BUILD_CACHE_YML_FILE} scripts/build.sh
+    - scripts/cp-from-image.sh "meistersoft.test.type=unit;meistersoft.test.service=webapi;meistersoft.build.job.id=${CI_JOB_ID}" "${UNIT_TESTS_RESULTS}" "${UNIT_TESTS_RESULTS}"
+    - scripts/cp-from-image.sh "meistersoft.test.type=api;meistersoft.test.service=webapi;meistersoft.build.job.id=${CI_JOB_ID}" "${API_TESTS_RESULTS}" "${API_TESTS_RESULTS}"
+  artifacts:
+    expire_in: 1 week
+    paths:
+      - ${IMAGES_FILE}
+      - ${BUILD_EFFECTIVE_YML_FILE}
+      - ${BUILD_CACHE_YML_FILE}
+      - docker-compose.dev.effective.yml
+      - ${UNIT_TESTS_RESULTS}
+      - ${API_TESTS_RESULTS}
+    reports:
+      junit:
+        - ${UNIT_TESTS_RESULTS}
+        - ${API_TESTS_RESULTS}
+
+# local deploy:
+#   variables:
+#     GIT_STRATEGY: clone
+#     GIT_CHECKOUT: "true"
+#     DEPLOY_YML: docker-compose.deploy-local.effective.yml
+#   stage: check_deploy
+#   script: scripts/deploy.sh
+#   artifacts:
+#     paths:
+#       - ${DEPLOY_YML}
+
+# deploy to dev:
+#   variables:
+#     GIT_STRATEGY: clone
+#     GIT_CHECKOUT: "true"
+#     LISTEN_IP: "192.168.88.25"
+#     TARGET_HOST: ${LISTEN_IP}
+#     FRONTEND_URL: "vector-dev.meistersoft.ru"
+#     ENV_PREFIX: "vector_dev"
+#     DEPLOY_YML: docker-compose.deploy-${ENV_PREFIX}.effective.yml
+#     ASPNETCORE_ENVIRONMENT: "Development"
+#   stage: post_build
+#   when: manual
+#   environment:
+#     name: dev
+#     url: ${FRONTEND_URL}
+#   before_script:
+#     - echo "$SSH_DEPLOY_KEY" > id_rsa && chmod 600 id_rsa
+#   script:
+#     - scripts/deploy.sh --detach
+#   artifacts:
+#     paths:
+#       - ${DEPLOY_YML}
+
+# deploy to sb01:
+#   variables:
+#     GIT_STRATEGY: clone
+#     GIT_CHECKOUT: "true"
+#     LISTEN_IP: "192.168.88.85"
+#     TARGET_HOST: ${LISTEN_IP}
+#     FRONTEND_URL: "vector-sb01.meistersoft.ru"
+#     ENV_PREFIX: "vector_sandbox01"
+#     DEPLOY_YML: docker-compose.deploy-${ENV_PREFIX}.effective.yml
+#     ASPNETCORE_ENVIRONMENT: "Development"
+#   stage: post_build
+#   when: manual
+#   environment:
+#     name: sb01
+#     url: ${FRONTEND_URL}
+#   before_script:
+#     - echo "$SSH_DEPLOY_KEY" > id_rsa && chmod 600 id_rsa
+#   script:
+#     - scripts/deploy.sh --detach
+#   artifacts:
+#     paths:
+#       - ${DEPLOY_YML}
+
+# deploy to sb02:
+#   variables:
+#     GIT_STRATEGY: clone
+#     GIT_CHECKOUT: "true"
+#     LISTEN_IP: "192.168.88.86"
+#     TARGET_HOST: ${LISTEN_IP}
+#     FRONTEND_URL: "vector-sb02.meistersoft.ru"
+#     ENV_PREFIX: "vector_sandbox02"
+#     DEPLOY_YML: docker-compose.deploy-${ENV_PREFIX}.effective.yml
+#     ASPNETCORE_ENVIRONMENT: "Development"
+#   stage: post_build
+#   when: manual
+#   environment:
+#     name: sb02
+#     url: ${FRONTEND_URL}
+#   before_script:
+#     - echo "$SSH_DEPLOY_KEY" > id_rsa && chmod 600 id_rsa
+#   script:
+#     - scripts/deploy.sh --detach
+#   artifacts:
+#     paths:
+#       - ${DEPLOY_YML}
+        
+# deploy to autotest:
+#   variables:
+#     GIT_STRATEGY: clone
+#     GIT_CHECKOUT: "true"
+#     LISTEN_IP: "192.168.88.212"
+#     TARGET_HOST: ${LISTEN_IP}
+#     FRONTEND_URL: "vector-autotest.meistersoft.ru"
+#     ENV_PREFIX: "vector_autotest"
+#     DEPLOY_YML: docker-compose.deploy-${ENV_PREFIX}.effective.yml
+#     ASPNETCORE_ENVIRONMENT: "Development"
+#   stage: post_build
+#   when: manual
+#   environment:
+#     name: autotest
+#     url: ${FRONTEND_URL}
+#   before_script:
+#     - echo "$SSH_DEPLOY_KEY" > id_rsa && chmod 600 id_rsa
+#   script:
+#     - scripts/deploy.sh --detach
+#   artifacts:
+#     paths:
+#       - ${DEPLOY_YML}
+
+# deploy to test:
+#   variables:
+#     GIT_STRATEGY: clone
+#     GIT_CHECKOUT: "true"
+#     LISTEN_IP: "192.168.88.170"
+#     TARGET_HOST: ${LISTEN_IP}
+#     FRONTEND_URL: "vector-test.meistersoft.ru"
+#     ENV_PREFIX: "vector_test"
+#     DEPLOY_YML: docker-compose.deploy-${ENV_PREFIX}.effective.yml
+#     ASPNETCORE_ENVIRONMENT: "Development"
+#   stage: post_build
+#   when: manual
+#   environment:
+#     name: test
+#     url: ${FRONTEND_URL}
+#   before_script:
+#     - echo "$SSH_DEPLOY_KEY" > id_rsa && chmod 600 id_rsa
+#   script:
+#     - scripts/deploy.sh --detach
+#   artifacts:
+#     paths:
+#       - ${DEPLOY_YML}
+
+# offline package:
+#   stage: post_build
+#   when: manual
+#   script:
+#     - scripts/export.sh
+#   artifacts:
+#     expire_in: 1 week
+#     paths:
+#       - images.tar.gz
+#       - docker-compose.yml
+#       - .env
+#       - scripts/backup.sh
+#       - scripts/restore.sh

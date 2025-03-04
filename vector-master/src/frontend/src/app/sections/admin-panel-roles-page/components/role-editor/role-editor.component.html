@@ -1,0 +1,33 @@
+<div class="form" [formGroup]="form">
+  <div class="form-control-group">
+    <label class="form-control">
+      <div class="form-control__title">Название:</div>
+      <pupa-input formControlName="name"></pupa-input>
+    </label>
+
+    <ng-container *ngIf="canEdit$ | async">
+      <label class="form-control">
+        <div class="form-control__title">Раздел по умолчанию:</div>
+        <pupa-select formControlName="defaultPage" [items]="pageSelectOptions$ | async"></pupa-select>
+      </label>
+
+      <label class="form-control">
+        <div class="form-control__title">Наследовать от:</div>
+        <pupa-select [formControl]="baseRoleControl" [items]="roleSelectOptions$ | async"></pupa-select>
+      </label>
+    </ng-container>
+  </div>
+
+  <div class="permissions">
+    <app-permissions-selector formControlName="permissions"></app-permissions-selector>
+  </div>
+</div>
+<pupa-icon-button
+  *ngIf="canEdit$ | async"
+  [disabled]="form.invalid"
+  size="large"
+  class="save-button"
+  (onclick)="save()"
+>
+  <ion-icon name="save"></ion-icon>
+</pupa-icon-button>

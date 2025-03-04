@@ -1,0 +1,43 @@
+@import 'functions';
+
+:host {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.drawer-content {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+
+.tabs-container {
+  flex-shrink: 0;
+  margin-bottom: px(12);
+  box-sizing: border-box;
+  padding: 0 px(16);
+}
+
+.tabs-content-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.tab-content {
+  height: 100%;
+  width: 70vw;
+  display: flex;
+}
+
+.task-dates-tab-content {
+  height: 100%;
+  width: px(587);
+}

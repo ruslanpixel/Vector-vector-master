@@ -1,0 +1,28 @@
+<mat-card class="card">
+  <mat-card-title class="card__title" (click)="openWorkingGroupByMarks()">
+    <span>Рабочая группа</span>
+    <mat-icon class="card__title-icon" matTooltip="Задачи на этапе">view_list</mat-icon>
+  </mat-card-title>
+
+  <mat-card-content class="card-content">
+    <app-loader *ngIf="isLoading$ | async"></app-loader>
+    <app-empty class="empty" label="Подразделения отсутствуют" *ngIf="isEmpty$ | async"></app-empty>
+
+    <div class="team" *ngFor="let workingGroupTeam of workingGroupTeams$ | async">
+      <div class="left" (click)="setFilterTeamsValues(workingGroupTeam.team.id)">
+        <mat-icon class="icon" mat-list-icon color="accent">group</mat-icon>
+        <div class="name" appTextOverflow linesCount="3">{{ workingGroupTeam.team.name }}</div>
+      </div>
+
+      <div class="marks">
+        <div
+          class="mark"
+          *ngFor="let stageMark of workingGroupTeam.stageMarks"
+          (click)="setFilterMarksValues(stageMark.stageMarkId)"
+        >
+          <span [matTooltip]="stageMark.description">{{ stageMark.title }}</span>
+        </div>
+      </div>
+    </div>
+  </mat-card-content>
+</mat-card>

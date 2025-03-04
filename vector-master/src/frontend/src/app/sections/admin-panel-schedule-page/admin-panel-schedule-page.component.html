@@ -1,0 +1,32 @@
+<div class="layout-container">
+  <header class="schedule-controls">
+    <div class="schedule-controls__filter">
+      <app-duration-selector [formControl]="durationControl"></app-duration-selector>
+      <mat-slide-toggle [formControl]="specialDatesOnly">
+        Только специальные даты
+      </mat-slide-toggle>
+    </div>
+
+    <div class="schedule-controls__right-block">
+      <button
+        *appPermissionAccess="['Calendar.Edit']"
+        mat-stroked-button
+        class="edit-scheme-button"
+        (click)="openSchemeEditDialog()"
+      >
+        Настройка схемы календаря
+      </button>
+      <app-schedule-legend></app-schedule-legend>
+    </div>
+  </header>
+
+  <div class="calendar">
+    <app-work-schedule
+      [calendarScheme]="calendarScheme"
+      [rangeStart]="rangeStartDate"
+      [rangeEnd]="rangeEndDate"
+      [daysCount]="daysCount"
+      [specialDatesOnly]="specialDatesOnly.value"
+    ></app-work-schedule>
+  </div>
+</div>

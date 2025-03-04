@@ -1,0 +1,82 @@
+<app-modal-layout modalTitle="Выберите сотрудников" (closeClick)="close()">
+  <div class="modal-content-wrapper">
+    <div class="content">
+      <div class="list-wrapper">
+        <pupa-search-field
+          class="search-field"
+          placeholder="Поиск"
+          (valueChange)="setUnallowedFilterValue($event)"
+        ></pupa-search-field>
+        <div class="list-with-control">
+          <pupa-multiselection-list class="list" [formControl]="unallowedUserIdsControl">
+            <cdk-virtual-scroll-viewport class="virtual-scroll-viewport" [itemSize]="32">
+              <pupa-multiselection-list-item
+                [value]="user.id"
+                *cdkVirtualFor="let user of filteredUnallowedUsers$ | async"
+              >
+                <div class="user-list-item" [class.selected]="isUnallowedUserSelected(user.id)">
+                  <div class="user">
+                    <pupa-checkbox [value]="isUnallowedUserSelected(user.id)" class="user__checkbox"></pupa-checkbox>
+                    <ion-icon class="user__icon" name="people"></ion-icon>
+                    <div class="user__name" appTextOverflow>{{ user | userTextRepresentation }}</div>
+                  </div>
+                </div>
+              </pupa-multiselection-list-item>
+            </cdk-virtual-scroll-viewport>
+          </pupa-multiselection-list>
+        </div>
+      </div>
+
+      <div class="lists-actions">
+        <pupa-button
+          (onclick)="addToAllowed()"
+          [disabled]="unallowedUserIdsControl.value.length === 0"
+          class="control-button"
+          [icon]="{ name: 'chevron-forward-outline', position: 'right' }"
+        >
+          Добавить
+        </pupa-button>
+        <pupa-button
+          (onclick)="removeFromAllowed()"
+          [disabled]="allowedUserIdsControl.value.length === 0"
+          class="control-button"
+          [icon]="{ name: 'chevron-back-outline', position: 'right' }"
+        >
+          Удалить
+        </pupa-button>
+      </div>
+
+      <div class="list-wrapper">
+        <pupa-search-field
+          class="search-field"
+          placeholder="Поиск"
+          (valueChange)="setAllowedFilterValue($event)"
+        ></pupa-search-field>
+        <div class="list-with-control">
+          <pupa-multiselection-list class="list" [formControl]="allowedUserIdsControl">
+            <cdk-virtual-scroll-viewport class="virtual-scroll-viewport" [itemSize]="32">
+              <pupa-multiselection-list-item
+                [value]="user.id"
+                *cdkVirtualFor="let user of filteredAllowedUsers$ | async"
+              >
+                <div class="user-list-item" [class.selected]="isAllowedUserSelected(user.id)">
+                  <div class="user">
+                    <pupa-checkbox [value]="isAllowedUserSelected(user.id)" class="user__checkbox"></pupa-checkbox>
+                    <ion-icon class="user__icon" name="people"></ion-icon>
+                    <div class="user__name" appTextOverflow>{{ user | userTextRepresentation }}</div>
+                  </div>
+                </div>
+              </pupa-multiselection-list-item>
+            </cdk-virtual-scroll-viewport>
+          </pupa-multiselection-list>
+        </div>
+      </div>
+    </div>
+    <div class="actions">
+      <pupa-button class="button-action" (click)="cancel()">Отменить</pupa-button>
+      <pupa-button class="button-action" [color]="'positive'" (click)="confirm()">
+        Сохранить
+      </pupa-button>
+    </div>
+  </div>
+</app-modal-layout>

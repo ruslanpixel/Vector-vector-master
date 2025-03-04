@@ -1,0 +1,19 @@
+<div class="page-container">
+  <app-teams-list
+    class="teams-list"
+    [teams]="teams$ | async"
+    (create)="createTeamHandler($event)"
+    (select)="selectTeamHandler($event)"
+    (update)="updateTeamHandler($event)"
+  ></app-teams-list>
+
+  <mat-divider [vertical]="true"></mat-divider>
+
+  <app-employees-list
+    class="employees-list"
+    [employees]="teamUsers$ | async"
+    [isLoading]="isLoading$ | async"
+    [attachedTeam]="selectedTeam$ | async"
+    (attachEmployee)="attachEmployeeHandler($event)"
+  ></app-employees-list>
+</div>

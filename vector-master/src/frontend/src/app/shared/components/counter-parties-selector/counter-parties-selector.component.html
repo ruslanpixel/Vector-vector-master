@@ -1,0 +1,29 @@
+<mat-form-field appearance="outline" (click)="toggleDropdown()">
+  <mat-label>{{ label }}</mat-label>
+
+  <mat-chip-list #chipList [selectable]="false" [compareWith]="comparator">
+    <mat-chip
+      *ngFor="let value of sandbox.selectedElements$ | async"
+      removable="true"
+      (removed)="sandbox.removeElement(value)"
+    >
+      {{ value.description || value.fullName }}
+      <mat-icon matChipRemove>cancel</mat-icon>
+    </mat-chip>
+  </mat-chip-list>
+
+  <input
+    [matChipInputFor]="chipList"
+    [disabled]="true"
+    [class.hidden]="(sandbox.selectedElements$ | async).length > 0"
+  />
+</mat-form-field>
+
+<app-counter-parties-dropdown
+  *ngIf="dropdownOpened"
+  [multiple]="multiple"
+  appClickOutside
+  [delayClickOutsideInit]="true"
+  (clickOutside)="hideDropdown()"
+>
+</app-counter-parties-dropdown>

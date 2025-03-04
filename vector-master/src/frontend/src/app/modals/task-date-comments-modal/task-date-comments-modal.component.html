@@ -1,0 +1,15 @@
+<app-modal-layout [modalTitle]="'Комментарии ' + (data.date | formattedDate)" (closeClick)="close()">
+  <div class="modal-content">
+    <app-loader *ngIf="isLoading$ | async"></app-loader>
+    <app-empty *ngIf="isEmpty$ | async"></app-empty>
+
+    <app-chat-messages [messages]="chatMessages$ | async"></app-chat-messages>
+
+    <form class="comment-form" (submit)="addComment($event)">
+      <pupa-textarea resize="vertical" placeholder="Текст сообщения..." [formControl]="textControl"></pupa-textarea>
+      <pupa-icon-button class="send-button" color="dark">
+        <ion-icon name="send"></ion-icon>
+      </pupa-icon-button>
+    </form>
+  </div>
+</app-modal-layout>

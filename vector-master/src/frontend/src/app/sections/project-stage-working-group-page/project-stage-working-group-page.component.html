@@ -1,0 +1,32 @@
+<app-loader *ngIf="workingGroupDataService.isLoading$ | async"></app-loader>
+<app-empty *ngIf="workingGroupDataService.isEmpty$ | async"></app-empty>
+<div class="toolbar">
+  <div class="toolbar-buttons">
+    <button class="back-button" mat-raised-button color="primary" (click)="close()">
+      Назад
+    </button>
+    <app-excel-report-button
+      appDownloadReport
+      [downloadReportService]="workingGroupExcelReportService"
+      class="excel-report-button"
+    ></app-excel-report-button>
+  </div>
+
+  <app-filter-field (filterChanged)="setSearchValue($event)"></app-filter-field>
+</div>
+<ag-grid-angular
+  class="working-group-table"
+  [headerHeight]="46"
+  [rowData]="rowData$ | async"
+  [columnDefs]="columnDefs"
+  [deltaRowDataMode]="true"
+  [getRowNodeId]="getRowNodeId"
+  [getRowClass]="getRowClass"
+  [rowHeight]="275"
+  (gridReady)="gridReadyHandler($event)"
+  (rowDataUpdated)="normalizeTable()"
+  (firstDataRendered)="normalizeTable()"
+  (gridSizeChanged)="normalizeTable()"
+  (cellClicked)="cellClickedHandler($event)"
+>
+</ag-grid-angular>

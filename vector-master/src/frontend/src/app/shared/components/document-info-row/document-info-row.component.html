@@ -1,0 +1,16 @@
+<div class="document">
+  <div class="document__title">
+    <mat-icon>insert_drive_file</mat-icon>
+    <div class="document__name" appTextOverflow>{{ document.name }}</div>
+  </div>
+
+  <div class="document__buttons">
+    <button mat-icon-button *ngIf="canOpenDocument(document)" [appOpenFileInViewer]="document">
+      <mat-icon>visibility</mat-icon>
+    </button>
+
+    <button mat-icon-button color="primary" [appDownloadFile]="document">
+      <mat-icon>arrow_downward</mat-icon>
+    </button>
+  </div>
+</div>

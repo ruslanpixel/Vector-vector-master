@@ -1,0 +1,26 @@
+<div class="role-list">
+  <div class="role" *ngFor="let role of roles$ | async" [routerLink]="[role.id]" routerLinkActive="active">
+    <div class="role-name">
+      {{ role.name }}
+    </div>
+
+    <ng-container *appPermissionAccess="['Roles.Edit']">
+      <pupa-icon-button
+        *ngIf="canDeleteRole(role) | async"
+        (click)="deleteRole(role.id)"
+        color="dark"
+        class="delete-button"
+      >
+        <ion-icon name="trash"></ion-icon>
+      </pupa-icon-button>
+    </ng-container>
+
+    <ion-icon *ngIf="role.isPredefined" class="system-role-icon" name="build" matTooltip="Системная роль"></ion-icon>
+  </div>
+  <div class="role" *appPermissionAccess="['Roles.Edit']" [routerLink]="['new']" routerLinkActive="active">
+    <ion-icon class="icon" name="add-circle"></ion-icon> Новая роль
+  </div>
+</div>
+<div class="role-detail">
+  <router-outlet></router-outlet>
+</div>

@@ -1,0 +1,21 @@
+<mat-toolbar>
+  <button mat-icon-button color="primary" *appPermissionAccess="['Teams.Edit']" (click)="openCreateDialog()">
+    <mat-icon mat-list-icon="">add</mat-icon>
+    Создать подразделение
+  </button>
+</mat-toolbar>
+
+<mat-action-list>
+  <mat-list-item *ngFor="let team of teams" (click)="selectHandler(team)" [class.selected]="selected === team">
+    <mat-icon mat-list-icon="">group</mat-icon>
+    <h4 mat-line="">{{ team.name }}</h4>
+    <p class="mat-subheading-1" mat-line="">Участников {{ team.usersCount }}</p>
+    <button
+      mat-icon-button
+      *appPermissionAccess="['Teams.Edit']"
+      (click)="openUpdateDialog(team); $event.stopPropagation()"
+    >
+      <mat-icon>edit</mat-icon>
+    </button>
+  </mat-list-item>
+</mat-action-list>

@@ -1,0 +1,39 @@
+@import 'functions';
+
+.permission-type {
+  padding-right: px(12);
+  border-right: px(1) solid color(grey-apple);
+  display: flex;
+  align-items: center;
+
+  .permission-type-name {
+    margin-right: px(16);
+    display: flex;
+    align-items: center;
+  }
+
+  .help-icon {
+    display: block;
+    margin-left: px(4);
+  }
+}
+
+.radio-control {
+  &:last-child {
+    .permission-type {
+      border-right: 0;
+    }
+  }
+}
+
+.rule-type-options {
+  display: flex;
+}
+
+.rule-type-option {
+  margin-right: px(16);
+}
+
+.multiselection-list {
+  display: contents;
+}

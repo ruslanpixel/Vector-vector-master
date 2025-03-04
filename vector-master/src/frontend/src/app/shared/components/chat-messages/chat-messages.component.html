@@ -1,0 +1,17 @@
+<div class="messages-container">
+  <div
+    class="message"
+    [class.is-mine]="message.createdById === (currentUserId$ | async)"
+    *ngFor="let message of messages"
+  >
+    <app-user-picture [sizePx]="26" [user]="message.createdById | userDisplayDataAsync"></app-user-picture>
+    <div class="message-content">
+      <div class="text">
+        {{ message.text }}
+      </div>
+      <div class="date">
+        {{ message.createdDate | formattedDate: 'dd.LL HH:mm' }}
+      </div>
+    </div>
+  </div>
+</div>

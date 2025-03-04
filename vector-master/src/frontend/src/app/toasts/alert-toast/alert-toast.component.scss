@@ -1,0 +1,49 @@
+@import 'functions';
+
+:host {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  width: px(430);
+  justify-content: space-between;
+  padding: px(16);
+  box-shadow: 0 px(4) px(12) rgba(0, 0, 0, 0.1);
+  background-color: color(white);
+  border-radius: px(8);
+}
+
+.content-wrapper {
+  display: flex;
+
+  .icon {
+    display: flex;
+    font-size: px(24);
+    padding-top: px(1);
+  }
+
+  .message {
+    font-size: px(16);
+    padding: 0 px(16);
+    word-break: break-word;
+  }
+}
+
+.close-button {
+  padding-top: px(1);
+}
+
+.error {
+  color: color(error);
+}
+
+.warning {
+  color: color(alert);
+}
+
+.info {
+  color: color(task-status-color-in-progress);
+}
+
+.success {
+  color: color(success);
+}

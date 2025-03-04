@@ -1,0 +1,11 @@
+<app-modal-layout modalTitle="Подвердите действие" (closeClick)="close()">
+  <div class="message">
+    {{ data.message }}
+  </div>
+  <div class="actions">
+    <pupa-button class="button-action" (click)="cancel()">{{ data.cancelButtonText }}</pupa-button>
+    <pupa-button class="button-action" [color]="data.confirmButtonColor" (click)="confirm()">
+      {{ data.confirmButtonText }}
+    </pupa-button>
+  </div>
+</app-modal-layout>

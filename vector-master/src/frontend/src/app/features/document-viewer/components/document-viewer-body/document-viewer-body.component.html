@@ -1,0 +1,14 @@
+<div class="loader-container" *ngIf="isLoading$ | async">
+  <pupa-spinner size="30px"></pupa-spinner>
+</div>
+<div class="document-message" *ngIf="documentIsNotSelected$ | async">
+  Файл не выбран
+</div>
+<div class="document-message" *ngIf="documentIsUnknown$ | async">
+  Файл не поддерживается
+</div>
+<div class="document-wrapper" [class.hidden]="documentIsHidden$ | async" #documentWrapper>
+  <div class="canvas-wrapper" #canvasWrapper>
+    <ng-content></ng-content>
+  </div>
+</div>

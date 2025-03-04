@@ -1,0 +1,8 @@
+<ng-container [ngSwitch]="isEditing$ | async">
+  <mat-form-field *ngSwitchCase="true">
+    <textarea rows="3" [formControl]="input" matInput></textarea>
+  </mat-form-field>
+  <ng-container *ngSwitchCase="false">
+    <span appTextOverflow linesCount="3">{{ value }}</span>
+  </ng-container>
+</ng-container>

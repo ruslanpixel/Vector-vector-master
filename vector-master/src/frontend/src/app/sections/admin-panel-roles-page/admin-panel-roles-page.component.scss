@@ -1,0 +1,69 @@
+@import 'functions';
+
+:host {
+  width: 100%;
+  height: 100%;
+  display: flex;
+}
+
+.role-list {
+  width: px(360);
+  height: calc(100% - #{rems(2)});
+  margin: rems(1) 0;
+  flex-shrink: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  border-right: px(2) solid color(grey-apple);
+  box-sizing: border-box;
+  padding: 0 rems(1);
+}
+
+.role {
+  width: 100%;
+  box-sizing: border-box;
+  padding: px(8);
+  border-radius: px(8);
+  outline: none;
+  cursor: pointer;
+  margin: 0 0 px(2) 0;
+  display: flex;
+  align-items: center;
+  color: color(text);
+
+  &.active,
+  &:hover {
+    background-color: color(active);
+    color: color(white);
+  }
+
+  .icon {
+    display: block;
+    margin-right: px(4);
+  }
+
+  .role-name {
+    width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .delete-button {
+    flex-shrink: 0;
+  }
+
+  .system-role-icon {
+    flex-shrink: 0;
+    margin-right: px(4);
+  }
+}
+
+.role-detail {
+  width: 100%;
+  height: calc(100% - #{rems(2)});
+  margin: rems(1) 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  box-sizing: border-box;
+  padding: 0 rems(1);
+}

@@ -1,0 +1,65 @@
+<div class="history-header">
+  <h3>История изменений</h3>
+  <div class="loader-container" *ngIf="isLoading$ | async">
+    <app-loader [diameter]="40"></app-loader>
+  </div>
+</div>
+<div class="history-container">
+  <app-empty *ngIf="isEmpty$ | async"></app-empty>
+  <div class="log-item" *ngFor="let historyItem of history$ | async">
+    <app-user-picture [user]="historyItem.createdBy"></app-user-picture>
+    <div class="info">
+      <div>
+        {{ historyItem.createdBy.displayName }}
+        <span class="date">{{ historyItem.date | formattedDate: 'dd.LL.yy HH:mm' }}</span> -
+        <span class="action">
+          {{ 'TASK_HISTORY_ITEM_TYPE.' + historyItem.type | formatTranslationKey | translate }}
+        </span>
+      </div>
+      <div class="content" [ngSwitch]="historyItem.type">
+        <app-description-changed
+          class="task-history-item-data"
+          *ngSwitchCase="taskHistoryItemType.DescriptionChanged"
+          [data]="historyItem.data"
+        >
+        </app-description-changed>
+        <app-name-changed
+          class="task-history-item-data"
+          *ngSwitchCase="taskHistoryItemType.NameChanged"
+          [data]="historyItem.data"
+        >
+        </app-name-changed>
+        <app-period-changed
+          class="task-history-item-data"
+          *ngSwitchCase="taskHistoryItemType.PeriodChanged"
+          [data]="historyItem.data"
+        >
+        </app-period-changed>
+        <app-task-status-old-changed
+          class="task-history-item-data"
+          *ngSwitchCase="taskHistoryItemType.UserTaskStatusChanged"
+          [data]="historyItem.data"
+        >
+        </app-task-status-old-changed>
+        <app-user-attached
+          class="task-history-item-data"
+          *ngSwitchCase="taskHistoryItemType.UserAttached"
+          [data]="historyItem.data"
+        >
+        </app-user-attached>
+        <app-user-changed
+          class="task-history-item-data"
+          *ngSwitchCase="taskHistoryItemType.UserChanged"
+          [data]="historyItem.data"
+        >
+        </app-user-changed>
+        <app-user-detached
+          class="task-history-item-data"
+          *ngSwitchCase="taskHistoryItemType.UserDetached"
+          [data]="historyItem.data"
+        >
+        </app-user-detached>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,14 @@
+<ng-container [ngSwitch]="rowData.type">
+  <ng-container *ngSwitchCase="rowType.User">
+    <app-time-fund-user-calendar-cell
+      [rowId]="rowData.id"
+      [columnIndex]="columnIndex"
+    ></app-time-fund-user-calendar-cell>
+  </ng-container>
+  <ng-container *ngSwitchCase="rowType.ServiceTask">
+    <app-time-fund-service-task-calendar-cell
+      [rowId]="rowData.id"
+      [columnIndex]="columnIndex"
+    ></app-time-fund-service-task-calendar-cell>
+  </ng-container>
+</ng-container>

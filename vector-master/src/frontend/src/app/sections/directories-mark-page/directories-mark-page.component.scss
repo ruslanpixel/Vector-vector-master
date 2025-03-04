@@ -1,0 +1,23 @@
+:host {
+  position: relative;
+  height: 100%;
+
+  overflow: auto;
+  box-sizing: border-box;
+}
+
+mat-tab-group {
+  align-items: stretch;
+  justify-content: stretch;
+  height: 100%;
+}
+
+::ng-deep .mat-tab-body-wrapper {
+  height: 100%;
+}
+
+mat-card {
+  margin: 16px;
+  height: calc(100% - 32px);
+  box-sizing: border-box;
+}

@@ -1,0 +1,24 @@
+<div class="step-container">
+  <app-search-field
+    label="Поиск по проектам"
+    placeholder="Название проекта"
+    class="search-field"
+    (valueChange)="setFilterValue($event)"
+  ></app-search-field>
+  <div class="step-content">
+    <app-tree-selector-universal
+      [formControl]="selectedProjectControl"
+      [tree]="filteredProjectsTree$ | async"
+      [itemTemplate]="itemTemplate"
+    >
+    </app-tree-selector-universal>
+  </div>
+
+  <div class="step-actions">
+    <button mat-stroked-button matStepperNext>Далее</button>
+  </div>
+</div>
+
+<ng-template #itemTemplate let-node>
+  {{ node.title }}
+</ng-template>

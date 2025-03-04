@@ -1,0 +1,28 @@
+{
+  "angularCompilerOptions": {
+    "allowEmptyCodegenFiles": false,
+    "annotationsAs": "static fields",
+    "annotateForClosureCompiler": false,
+    "disableExpressionLowering": true,
+    "disableTypeScriptVersionCheck": false,
+    "enableIvy": true,
+    "enableResourceInlining": false,
+    "enableLegacyTemplate": false,
+    "fullTemplateTypeCheck": true,
+    "generateCodeForLibraries": true,
+    "preserveWhitespaces": false,
+    "skipMetadataEmit": false,
+    "skipTemplateCodegen": true,
+    "strictMetadataEmit": false,
+    "strictInjectionParameters": true,
+    "strictTemplates": false,
+    "trace": false
+  },
+  "compilerOptions": {
+    "outDir": "../out-tsc/app",
+    "module": "ESNext"
+  },
+  "extends": "./tsconfig.json",
+  "files": ["src/main.ts", "src/polyfills.ts"],
+  "include": ["src/**/*.d.ts"]
+}

@@ -1,0 +1,69 @@
+<aside
+  mwlResizable
+  [enableGhostResize]="true"
+  [resizeEdges]="{ right: true }"
+  [resizeCursorPrecision]="7"
+  [style.width.px]="sidebarWidth"
+  (resizeEnd)="onResizeEnd($event)"
+>
+  <div class="resize-handle" mwlResizeHandle></div>
+
+  <header>
+    <mat-form-field class="search">
+      <input
+        #input
+        matInput
+        autocomplete="off"
+        placeholder="Поиск"
+        [disabled]="(isReorderingMode$ | async) || (isLoading$ | async)"
+        (input)="applyFilter(input.value)"
+      />
+      <button
+        mat-button
+        [disabled]="isReorderingMode$ | async"
+        *ngIf="input.value"
+        matSuffix
+        mat-icon-button
+        (click)="input.value = ''; applyFilter('')"
+      >
+        <mat-icon>close</mat-icon>
+      </button>
+    </mat-form-field>
+
+    <ng-container *appPermissionAccess="['Stages.Edit']" [ngSwitch]="isReorderingMode$ | async">
+      <div class="buttons" *ngSwitchCase="false">
+        <button mat-button color="primary" (click)="startEditing()" [disabled]="isLoading$ | async">
+          <mat-icon>sort</mat-icon>
+          Изменить порядок
+        </button>
+
+        <button mat-raised-button color="primary" (click)="addStage()" [disabled]="isLoading$ | async">
+          <mat-icon>add</mat-icon>
+          Создать этап
+        </button>
+      </div>
+
+      <div class="buttons" *ngSwitchCase="true">
+        <button mat-stroked-button color="warn" (click)="cancelChanges()">
+          <mat-icon>cancel</mat-icon>
+          Отменить
+        </button>
+
+        <button mat-stroked-button color="accept" (click)="applyChanges()">
+          <mat-icon>save</mat-icon>
+          Сохранить
+        </button>
+      </div>
+    </ng-container>
+  </header>
+
+  <app-stage-element [isReorderingMode]="isReorderingMode$ | async"></app-stage-element>
+</aside>
+
+<main>
+  <app-header-stats></app-header-stats>
+  <div class="page-container">
+    <app-empty *ngIf="isEmpty$ | async" label="Выберите этап в списке слева"></app-empty>
+    <router-outlet></router-outlet>
+  </div>
+</main>

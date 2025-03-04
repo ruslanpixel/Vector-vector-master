@@ -1,0 +1,140 @@
+{
+  "CHECKLIST_ROLE": {
+    "TEAMLEADER": "Рук. подразделения",
+    "PROJECT_MANAGER": "ГИП"
+  },
+  "USER_ROLE": {
+    "ADMIN": "Администратор",
+    "DIRECTOR": "Директор",
+    "ECONOMIST": "Экономист",
+    "PROJECT_MANAGER": "ГИП",
+    "TEAMLEADER": "Руководитель подразделения",
+    "USER": "Пользователь",
+    "ACCOUNT_MANAGER": "Кадровый специалист"
+  },
+  "DEFAULT_PAGE": {
+    "PLANNING": "Планирование",
+    "LABOR_ACCOUNTING": "Учет трудозатрат",
+    "PROJECTS": "Управление проектами",
+    "ADMIN_PANEL": "Панель администрирования",
+    "WORK_PLAN": "План работ",
+    "DIRECTORIES": "Справочники",
+    "ANALYTICS": "Аналитика"
+  },
+  "PERMISSION_GROUP": {
+    "ADMIN_PANEL": "Панель администрирования",
+    "PLANNING": "Планирование",
+    "TIME_FUND": "Фонд времени сотрудников",
+    "PROJECTS": "Управление проектами",
+    "LABOR_ACCOUNTING": "Учет трудозатрат",
+    "WORK_PLAN": "План работ",
+    "DIRECTORIES": "Справочники",
+    "ANALYTICS": "Аналитика",
+    "TASKS": "Задачи",
+    "STAGE_MARKS": "Задачи",
+    "OTHER": "Другое"
+  },
+  "PERMISSION_NAME": {
+    "CALENDAR": "Производственный календарь",
+    "MARKS": "Марки",
+    "MARK_CHECK_LISTS": "Чеклист",
+    "MARK_TEMPLATE_TASKS": "Задачи",
+    "MARK_TEAMS": "Подразделения",
+    "MARK_PARAMETERS": "Параметры",
+    "COUNTERPARTIES": "Контрагенты",
+    "CONTACTS": "Контакты",
+    "VAT_SETTINGS": "Настройки НДС",
+    "PLANNING": "Доступ к разделу «Планирование»",
+    "PLANNING_ACTUAL_REPORT": "Доступ к разделу «План работ»",
+    "ACTIVE_DIRECTORY_SETTINGS": "Настройки AD",
+    "USERS": "Пользователи",
+    "ROLES": "Роли",
+    "TEAMS": "Подразделения",
+    "SERVICE_TASKS": "Общие задачи",
+    "EMAIL_SERVER_SETTINGS": "Настройки сервера E-mail",
+    "THE1C_SETTINGS": "Настройки 1С",
+    "LICENSES": "Настройки лицензий",
+    "GLOBAL_REPORTS": "Глобальные отчеты",
+    "LABOR_ACCOUNTING": "Задачи",
+    "TIME_FUND": "Доступ к разделу «Фонд времени сотрудников»",
+    "TASKS": "Доступ к карточке задачи",
+    "TASK_STATUS": "Изменение статуса задачи",
+    "TASK_PLANNED_TIME": "Планирование времени",
+    "TASK_ACTUAL_TIME": "Списание времени",
+    "TASK_DATE_STATUS": "Акцептование времени",
+    "TASK_PERFORMER": "Назначение исполнителя",
+    "TASK_DATES": "График",
+    "STAGE_MARKS": "Доступ к карточке задачи",
+    "STAGE_MARK_PARAMETER_VALUES": "Значения параметров",
+    "STAGE_MARK_STATUS": "Изменение статуса",
+    "PROJECTS": "Проекты",
+    "PROJECT_ANALYTICS": "Аналитика проекта",
+    "PROJECT_DOCUMENTS": "Документы",
+    "PROJECT_ECONOMIC_DATA": "Финансовые показатели проекта и этапов",
+    "STAGES": "Этапы проекта",
+    "STAGE_DOCUMENTS": "Документы на этапе",
+    "TOTAL_LABOR_ACCOUNTING": "Доступ к разделу «Аналитика»"
+  },
+  "PERMISSION_TYPE": {
+    "NONE": "Запрещено",
+    "READ": "Чтение",
+    "READ_ONLY_MINE": "Чтение только своих",
+    "READ_ONLY_MY_TEAMS": "Чтение только по своим подразделениям",
+    "READ_ONLY_MY_PROJECTS": "Чтение только по своим проектам",
+    "READ_OPTIONS": "Варианты чтения",
+    "EDIT": "Редактирование",
+    "EDIT_ONLY_MINE": "Редактирование только своих",
+    "EDIT_ONLY_MY_TEAMS": "Редактирование только по своим подразделениям",
+    "TEAM_LEADER_FLOW": "Частично",
+    "PROJECT_MANAGER_FLOW": "Почти полностью"
+  },
+  "CHECKLIST_SERVICE_COMMENT_TYPE": {
+    "USER_CHANGED_ON_TASK": "Исполнитель изменен"
+  },
+  "DOCUMENT_RELATION_TYPE": {
+    "SOFT": "",
+    "PROJECT": "Договор",
+    "STAGE": "Этап",
+    "INCOME": "Акт",
+    "EXPENSE": "Расход"
+  },
+  "TASK_HISTORY_ITEM_TYPE": {
+    "NAME_CHANGED": "Название изменено",
+    "DESCRIPTION_CHANGED": "Описание изменено",
+    "PERIOD_CHANGED": "Период изменен",
+    "USER_ATTACHED": "Исполнитель добавлен",
+    "USER_DETACHED": "Исполнитель удален",
+    "USER_CHANGED": "Исполнитель изменен",
+    "USER_TASK_STATUS_CHANGED": "Статус изменен"
+  },
+  "TASK_STATUS": {
+    "NEW": "Новая задача",
+    "IN_PROGRESS": "В работе",
+    "PAUSED": "Приостановлена",
+    "IN_REVIEW": "На проверке",
+    "DECLINE": "На доработке",
+    "DONE": "Завершена"
+  },
+  "LABOR_PREDICTION_CHECK_ERROR_TYPE": {
+    "WRONG_FORMULA_ERROR_TYPE": {
+      "NOT_SET": "Формула пуста",
+      "INVALID_CHARACTERS": "Формула содержит недопустимые символы",
+      "PARSE": "Ошибка парсинга формулы",
+      "CONTAINS_NOT_ALL_ENABLED_VARIABLE_NAMES": "Формула содержит не все заданные активные имена переменных",
+      "CONTAINS_NONEXISTENT_VARIABLE_NAMES": "Формула содержит несуществующие имена переменных",
+      "CANNOT_CALCULATE": "Не во всех задачах возможно рассчитать критерий"
+    },
+    "WRONG_FORMULA": "Ошибка при вычислении критерия",
+    "TOO_FEW_SAMPLES": "В системе недостаточно данных для расчета модели. Всего завершенных задач {{actualCount}}, необходимо {{requiredCount}}",
+    "SAMPLES_WITH_EMPTY_PARAMETERS": "В задачах заполнены не все значения параметров"
+  },
+  "LABOR_PREDICTION_CHECK_SHORT_ERROR_TYPE": {
+    "WRONG_FORMULA": "Ошибка при вычислении критерия",
+    "TOO_FEW_SAMPLES": "В системе недостаточно данных для расчета модели",
+    "SAMPLES_WITH_EMPTY_PARAMETERS": "В задачах заполнены не все значения параметров"
+  },
+  "PLANNING_EXCEL_REPORT_MODE": {
+    "PLANNED_TIME": "План",
+    "ACTUAL_TIME": "Факт"
+  }
+}

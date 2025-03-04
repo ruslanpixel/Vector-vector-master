@@ -1,0 +1,42 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+}
+
+.container {
+  height: 100%;
+  overflow: auto;
+}
+
+.meta-section {
+  margin-top: 8px;
+  margin-bottom: 8px;
+}
+
+.project-navigation {
+  background-color: #ffffff;
+  padding: 16px;
+}
+
+.nav-link-active {
+  position: relative;
+  &:after {
+    content: '';
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    border-left: 2px solid #c62828;
+  }
+}
+
+nav mat-icon {
+  padding-right: 10px;
+}
+
+.active-link {
+  background-color: #e9e9e9;
+}

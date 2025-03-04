@@ -1,0 +1,15 @@
+<app-drop-area
+  *ngIf="!file"
+  text="Кликните или перенесите документ"
+  accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel"
+  [multiple]="false"
+  (dropped)="setFileHandler($event)"
+></app-drop-area>
+<div *ngIf="file && !loading" class="selected-file-box">
+  <mat-icon color="accent">insert_drive_file</mat-icon>
+  {{ file.name }} ({{ file.size | byte }})
+  <button mat-button (click)="clearHandler()">
+    Очистить
+  </button>
+</div>
+<mat-progress-spinner *ngIf="loading" [diameter]="60" color="primary" mode="indeterminate"></mat-progress-spinner>

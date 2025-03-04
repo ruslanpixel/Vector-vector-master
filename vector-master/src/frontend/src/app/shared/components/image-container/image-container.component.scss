@@ -1,0 +1,51 @@
+@import 'functions';
+
+.image-container {
+  width: px(140);
+  height: px(162);
+  margin-right: px(16);
+  position: relative;
+}
+
+img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.image-actions {
+  position: absolute;
+  height: px(24);
+  bottom: 0;
+  left: 0;
+  display: none;
+}
+
+.image-actions__icon {
+  width: px(24);
+  height: px(24);
+  font-size: px(24);
+  cursor: pointer;
+}
+
+.image-container:hover {
+  .image-actions {
+    display: block;
+  }
+}
+
+.empty-image {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  justify-content: center;
+  align-items: center;
+  border: px(1) dotted rgba(0, 0, 0, 0.24);
+
+  mat-icon {
+    width: px(50);
+    height: px(50);
+    font-size: px(50);
+    opacity: 0.24;
+  }
+}

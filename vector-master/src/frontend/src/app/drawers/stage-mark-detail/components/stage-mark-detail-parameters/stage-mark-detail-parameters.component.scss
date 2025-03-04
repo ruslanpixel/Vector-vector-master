@@ -1,0 +1,83 @@
+@import 'functions';
+
+:host {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.content {
+  width: 100%;
+  height: calc(100vh - #{px(116)});
+  display: flex;
+  flex-direction: column;
+
+  .labor-wrapper {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    padding: px(10) px(37);
+    background: color(planning-time-period);
+
+    &__label {
+      font-size: px(18);
+      font-weight: 500;
+      padding-bottom: px(6);
+    }
+
+    &__input {
+      width: px(190);
+      padding-top: px(4);
+    }
+
+    &__input-box {
+      display: flex;
+      align-items: center;
+    }
+
+    &__button {
+      padding-left: px(8);
+    }
+  }
+
+  .errors-list {
+    margin: 0;
+    padding-inline-start: px(20);
+
+    &__error {
+      padding-top: px(6);
+      color: color(accent);
+    }
+  }
+
+  .parameters {
+    height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding: px(10) px(37);
+    box-sizing: border-box;
+
+    &__label {
+      font-size: px(18);
+      font-weight: 500;
+      padding-bottom: px(6);
+    }
+  }
+
+  .button-box {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+    box-sizing: border-box;
+    padding: px(10) px(37);
+    background: color(planning-time-period);
+  }
+}
+
+.button {
+  padding-right: px(8);
+}

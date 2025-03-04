@@ -1,0 +1,8 @@
+<mat-card>
+  <div class="card-stats-category">
+    {{ category }}
+  </div>
+  <div class="card-stats-title" [style.color]="titleColor">
+    {{ title.toString().trim().length ? title : ' - ' }}
+  </div>
+</mat-card>

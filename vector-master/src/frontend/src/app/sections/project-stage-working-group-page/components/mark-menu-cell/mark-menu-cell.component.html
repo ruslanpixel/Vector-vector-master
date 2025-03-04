@@ -1,0 +1,14 @@
+<ng-container *ngIf="rowData.type === 'mark'">
+  <button *appPermissionAccess="['StageMarks.Edit']" mat-icon-button [matMenuTriggerFor]="menu">
+    <mat-icon>more_vert</mat-icon>
+  </button>
+
+  <mat-menu #menu>
+    <ng-template matMenuContent>
+      <button mat-menu-item (click)="deleteMark()" [disabled]="!canDelete">
+        <mat-icon>delete</mat-icon>
+        <span>Удалить</span>
+      </button>
+    </ng-template>
+  </mat-menu>
+</ng-container>

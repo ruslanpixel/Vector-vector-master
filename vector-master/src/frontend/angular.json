@@ -1,0 +1,284 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "defaultProject": "vector",
+  "newProjectRoot": "projects",
+  "projects": {
+    "vector": {
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:browser",
+          "options": {
+            "budgets": [
+              {
+                "type": "anyComponentStyle",
+                "maximumWarning": "6kb"
+              }
+            ],
+            "buildOptimizer": false,
+            "commonChunk": false,
+            "extractCss": false,
+            "extractLicenses": false,
+            "namedChunks": false,
+            "optimization": false,
+            "outputHashing": "none",
+            "progress": true,
+            "sourceMap": true,
+            "statsJson": true,
+            "vendorChunk": false,
+            "watch": false,
+            "aot": true,
+            "deleteOutputPath": true,
+            "es5BrowserSupport": false,
+            "forkTypeChecker": true,
+            "index": "src/index.html",
+            "main": "src/main.ts",
+            "outputPath": "dist/vector",
+            "polyfills": "src/polyfills.ts",
+            "preserveSymlinks": true,
+            "serviceWorker": false,
+            "showCircularDependencies": true,
+            "subresourceIntegrity": false,
+            "tsConfig": "tsconfig.app.json",
+            "assets": [
+              "src/favicon.ico",
+              "src/assets",
+              {
+                "glob": "**/*",
+                "input": "./node_modules/ionicons/dist/ionicons",
+                "output": "/ionicons"
+              },
+              {
+                "glob": "**/*",
+                "input": "./node_modules/ionicons4/dist/ionicons/svg",
+                "output": "/ionicons/svg"
+              },
+              {
+                "glob": "**/*",
+                "input": "./node_modules/@meistersoft/pupakit/assets",
+                "output": "src/assets"
+              }
+            ],
+            "styles": [
+              {
+                "input": "node_modules/@angular/material/prebuilt-themes/deeppurple-amber.css"
+              },
+              "src/styles/styles.scss"
+            ],
+            "stylePreprocessorOptions": {
+              "includePaths": ["src/styles"]
+            },
+            "scripts": [
+              "./node_modules/@webcomponents/custom-elements/custom-elements.min.js",
+              "./node_modules/ionicons/dist/ionicons.js"
+            ]
+          },
+          "configurations": {
+            "production": {
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/prod.environment.ts"
+                }
+              ],
+              "buildOptimizer": true,
+              "commonChunk": true,
+              "extractCss": true,
+              "extractLicenses": true,
+              "namedChunks": true,
+              "optimization": true,
+              "outputHashing": "all",
+              "progress": false,
+              "sourceMap": false,
+              "statsJson": false,
+              "vendorChunk": true
+            },
+            "local": {
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/local.environment.ts"
+                }
+              ]
+            },
+            "local-prod": {
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/local-prod.environment.ts"
+                }
+              ]
+            },
+            "local-dev": {
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/local-dev.environment.ts"
+                }
+              ]
+            },
+            "local-alexander": {
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/local-alexander.environment.ts"
+                }
+              ]
+            },
+            "local-sb01": {
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/local-sb01.environment.ts"
+                }
+              ]
+            },
+            "local-sb02": {
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/local-sb02.environment.ts"
+                }
+              ]
+            },
+            "local-test": {
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/local-test.environment.ts"
+                }
+              ]
+            }
+          }
+        },
+        "serve": {
+          "builder": "@angular-devkit/build-angular:dev-server",
+          "options": {
+            "disableHostCheck": true,
+            "liveReload": true,
+            "open": true,
+            "optimization": false,
+            "sourceMap": true,
+            "vendorChunk": false,
+            "watch": true,
+            "aot": true,
+            "browserTarget": "vector:build",
+            "commonChunk": true,
+            "host": "0.0.0.0",
+            "progress": true,
+            "ssl": false
+          },
+          "configurations": {
+            "production": {
+              "browserTarget": "vector:build:production",
+              "disableHostCheck": false,
+              "liveReload": false,
+              "open": false,
+              "optimization": true,
+              "sourceMap": false,
+              "vendorChunk": true,
+              "watch": false
+            },
+            "local": {
+              "browserTarget": "vector:build:local"
+            },
+            "local-dev": {
+              "browserTarget": "vector:build:local-dev"
+            },
+            "local-alexander": {
+              "browserTarget": "vector:build:local-alexander"
+            },
+            "local-sb01": {
+              "browserTarget": "vector:build:local-sb01"
+            },
+            "local-sb02": {
+              "browserTarget": "vector:build:local-sb02"
+            },
+            "local-prod": {
+              "browserTarget": "vector:build:local-prod"
+            },
+            "local-test": {
+              "browserTarget": "vector:build:local-test"
+            }
+          }
+        },
+        "extract-i18n": {
+          "builder": "@angular-devkit/build-angular:extract-i18n",
+          "options": {
+            "browserTarget": "vector:build"
+          }
+        },
+        "lint": {
+          "builder": "@angular-devkit/build-angular:tslint",
+          "configurations": {
+            "debugging": {
+              "fix": true,
+              "force": true,
+              "format": "prose",
+              "silent": true,
+              "tslintConfig": "tslint-autofix.json"
+            },
+            "inspection": {
+              "fix": false,
+              "force": false,
+              "format": "stylish",
+              "silent": false
+            }
+          },
+          "options": {
+            "exclude": ["node_modules"],
+            "tsConfig": ["tsconfig.app.json"],
+            "typeCheck": true
+          }
+        }
+      },
+      "prefix": "app",
+      "projectType": "application",
+      "root": "",
+      "schematics": {
+        "@schematics/angular:component": {
+          "changeDetection": "OnPush",
+          "export": false,
+          "flat": false,
+          "inlineStyle": false,
+          "inlineTemplate": false,
+          "skipImport": false,
+          "spec": false,
+          "style": "scss",
+          "viewEncapsulation": "Emulated"
+        },
+        "@schematics/angular:module": {
+          "commonModule": false,
+          "flat": false,
+          "routing": false,
+          "routingScope": "Child",
+          "spec": false
+        },
+        "@schematics/angular:service": {
+          "flat": true,
+          "spec": false
+        },
+        "@schematics/angular:pipe": {
+          "export": true,
+          "flat": true,
+          "skipImport": false,
+          "spec": true
+        },
+        "@schematics/angular:directive": {
+          "export": true,
+          "flat": true,
+          "skipImport": false,
+          "spec": true
+        },
+        "@ngxs/schematics:store": {
+          "spec": false
+        }
+      },
+      "sourceRoot": "src"
+    }
+  },
+  "version": 1,
+  "cli": {
+    "defaultCollection": "@ngxs/schematics",
+    "analytics": false
+  }
+}

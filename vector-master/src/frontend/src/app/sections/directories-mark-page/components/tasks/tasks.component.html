@@ -1,0 +1,47 @@
+<app-loader *ngIf="isLoading$ | async"></app-loader>
+<app-empty *ngIf="empty$ | async"></app-empty>
+
+<section
+  cdkDropList
+  (cdkDropListDropped)="listSorted($event)"
+  [cdkDropListDisabled]="!(selectedMarkService.canEditTemplateTasks$ | async)"
+>
+  <mat-card *ngFor="let task of data$ | async; index as index" cdkDrag>
+    <div class="name">
+      <div class="index">{{ index + 1 }}</div>
+      <pre class="task-name pre-wrap">{{ task.name }}</pre>
+    </div>
+
+    <ng-container *ngIf="selectedMarkService.canEditTemplateTasks$ | async">
+      <button mat-icon-button [matMenuTriggerFor]="menu" [disabled]="!task.isInteractive">
+        <mat-icon>more_vert</mat-icon>
+      </button>
+    </ng-container>
+
+    <mat-menu #menu>
+      <button mat-menu-item (click)="editTemplateTask(task)">
+        <mat-icon>edit</mat-icon>
+        <span>Изменить</span>
+      </button>
+
+      <button mat-menu-item (click)="deleteTemplateTask(task)">
+        <mat-icon>delete</mat-icon>
+        <span>Удалить</span>
+      </button>
+    </mat-menu>
+  </mat-card>
+</section>
+
+<ng-container *ngIf="selectedMarkService.canEditTemplateTasks$ | async">
+  <mat-menu class="add-menu" #appMenu="matMenu" yPosition="above" xPosition="before">
+    <button mat-menu-item (click)="addTemplateTask()">
+      <mat-icon>add_box</mat-icon>
+      Добавить задачу
+    </button>
+    <button mat-menu-item (click)="addTemplateTasksFromFile()">
+      <mat-icon>note_add</mat-icon>
+      Загрузить из Excel
+    </button>
+  </mat-menu>
+  <app-fixed-add-button [matMenuTriggerFor]="appMenu"></app-fixed-add-button>
+</ng-container>

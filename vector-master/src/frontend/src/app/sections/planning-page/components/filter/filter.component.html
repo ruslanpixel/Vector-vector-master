@@ -1,0 +1,23 @@
+<pupa-droppable [hasBackdrop]="true" verticalPosition="bottom" [offsetY]="4" [viewportMargin]="8">
+  <pupa-droppable-trigger>
+    <pupa-button size="small">{{ filterName }}</pupa-button>
+  </pupa-droppable-trigger>
+  <pupa-droppable-content>
+    <pupa-search-field
+      [placeholder]="filterName"
+      class="search-field"
+      [expandable]="false"
+      (valueChange)="search($event)"
+    ></pupa-search-field>
+    <div class="filter-content">
+      <div
+        class="filter-item"
+        *ngFor="let valuePair of filteredValuePairs; trackBy: trackByFunction"
+        (click)="toggleItem(valuePair.id)"
+      >
+        <pupa-checkbox [value]="selectedIds?.includes(valuePair.id)" class="filter-item__checkbox"></pupa-checkbox>
+        <span class="filter-item__label" appTextOverflow>{{ valuePair.value }}</span>
+      </div>
+    </div>
+  </pupa-droppable-content>
+</pupa-droppable>

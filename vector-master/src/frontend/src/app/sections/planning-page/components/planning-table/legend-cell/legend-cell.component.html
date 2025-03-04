@@ -1,0 +1,14 @@
+<ng-container [ngSwitch]="rowData.type">
+  <ng-container *ngSwitchCase="rowType.Project">
+    <app-project-legend-cell [rowId]="rowData.id"></app-project-legend-cell>
+  </ng-container>
+  <ng-container *ngSwitchCase="rowType.Stage">
+    <app-stage-legend-cell [rowId]="rowData.id"></app-stage-legend-cell>
+  </ng-container>
+  <ng-container *ngSwitchCase="rowType.StageMark">
+    <app-stage-mark-legend-cell [rowId]="rowData.id" [rowData]="rowData"></app-stage-mark-legend-cell>
+  </ng-container>
+  <ng-container *ngSwitchCase="rowType.UserTask">
+    <app-user-task-legend-cell [rowId]="rowData.id"></app-user-task-legend-cell>
+  </ng-container>
+</ng-container>

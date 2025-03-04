@@ -1,0 +1,11 @@
+<div
+  [class.task-status-expanded]="isExpanded"
+  class="task-status"
+  [ngClass]="taskStatusInfo.status"
+  *ngIf="taskStatusInfo"
+>
+  <div [class.label-expanded]="isExpanded" class="label">{{ taskStatusInfo.label }}</div>
+  <div [class.icon-expanded]="isExpanded" class="icon">
+    <ion-icon [name]="taskStatusInfo.iconName"></ion-icon>
+  </div>
+</div>

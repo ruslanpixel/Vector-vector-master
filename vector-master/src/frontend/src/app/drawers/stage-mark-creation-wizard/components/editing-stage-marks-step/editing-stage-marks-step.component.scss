@@ -1,0 +1,109 @@
+@import 'functions';
+
+.step-container {
+  width: 100%;
+  height: calc(100vh - #{px(152)});
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.step-content {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.step-actions {
+  width: 100%;
+  height: px(40);
+  padding-top: px(16);
+
+  &__button {
+    margin-right: px(16);
+  }
+}
+
+.last-step {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-content: space-between;
+  overflow-y: auto;
+
+  &__stage-marks {
+    display: flex;
+    flex: 1;
+    padding-right: px(16);
+    height: 90%;
+    width: 45%;
+
+    .action-list {
+      width: 100%;
+      overflow-y: auto;
+
+      .selected-mark {
+        background-color: lightyellow;
+      }
+    }
+  }
+
+  &__title {
+    font-size: px(20);
+    font-weight: 500;
+  }
+
+  &__editor-form {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: px(8) 0 0 px(16);
+    height: 90%;
+    width: 45%;
+    overflow-y: auto;
+
+    .stage-info,
+    .project-info,
+    .stage-mark-parameters {
+      padding-bottom: px(8);
+
+      &__duration-wrapper {
+        display: flex;
+        .duration {
+          padding-left: px(8);
+        }
+      }
+    }
+
+    .data-range {
+      margin-top: px(16);
+    }
+
+    .editor {
+      padding-top: px(8);
+    }
+
+    .uploader {
+      padding-top: px(8);
+    }
+  }
+}
+
+.errors-list {
+  margin: 0;
+  padding-inline-start: px(20);
+
+  &__error {
+    color: color(accent);
+  }
+}
+
+.labor-form {
+  width: px(200);
+  padding: px(12) 0;
+
+  &__input {
+    padding-top: px(4);
+  }
+}

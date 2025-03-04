@@ -1,0 +1,44 @@
+<div class="permission-form" [formGroup]="form">
+  <pupa-radio-group class="radio-group" direction="row" formControlName="type">
+    <pupa-radio-control class="radio-control" *ngFor="let ruleType of ruleTypes" [value]="ruleType.type">
+      <pupa-radio-control-marker></pupa-radio-control-marker>
+      <pupa-radio-control-label>
+        <div class="permission-type">
+          <div class="permission-type-name">
+            <span>{{ 'PERMISSION_TYPE.' + ruleType.type | formatTranslationKey | translate }}</span>
+            <ion-icon
+              class="help-icon"
+              name="help-circle"
+              *ngIf="ruleType.explanation !== ''"
+              [matTooltip]="ruleType.explanation"
+            ></ion-icon>
+          </div>
+
+          <div
+            class="rule-type-options"
+            [ngSwitch]="form.get('type').value === ruleType.type"
+            (click)="$event.stopPropagation()"
+          >
+            <ng-container *ngSwitchCase="false">
+              <div class="rule-type-option" *ngFor="let ruleTypeOption of ruleType.options">
+                <pupa-checkbox [disabled]="true">
+                  {{ 'PERMISSION_TYPE.' + ruleTypeOption | formatTranslationKey | translate }}
+                </pupa-checkbox>
+              </div>
+            </ng-container>
+
+            <pupa-multiselection-list formControlName="options" class="multiselection-list" *ngSwitchCase="true">
+              <pupa-multiselection-list-item *ngFor="let ruleTypeOption of ruleType.options" [value]="ruleTypeOption">
+                <div class="rule-type-option">
+                  <pupa-checkbox [value]="form.get('options').value.includes(ruleTypeOption)">
+                    {{ 'PERMISSION_TYPE.' + ruleTypeOption | formatTranslationKey | translate }}
+                  </pupa-checkbox>
+                </div>
+              </pupa-multiselection-list-item>
+            </pupa-multiselection-list>
+          </div>
+        </div>
+      </pupa-radio-control-label>
+    </pupa-radio-control>
+  </pupa-radio-group>
+</div>

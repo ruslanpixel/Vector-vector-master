@@ -1,0 +1,37 @@
+<app-filter-field (filterChanged)="setFilter($event)"></app-filter-field>
+
+<cdk-virtual-scroll-viewport [itemSize]="58">
+  <mat-option (click)="newContact.emit()">
+    <mat-icon>person_add</mat-icon>
+    Добавить новый контакт
+  </mat-option>
+
+  <mat-option
+    *cdkVirtualFor="let item of items$ | async; trackBy: trackByFn"
+    [class.multiple]="multiple"
+    [value]="item"
+    (click)="select(item)"
+  >
+    <mat-checkbox
+      *ngIf="multiple"
+      [checked]="isSelected(item.id) | async"
+      (click)="select(item); $event.preventDefault(); $event.stopImmediatePropagation()"
+    >
+    </mat-checkbox>
+
+    <div class="info-section">
+      <app-search-result-highlighter
+        [value]="item.fullName"
+        [filter]="filter$ | async"
+        class="full-name"
+        appTextOverflow
+      >
+      </app-search-result-highlighter>
+
+      <div class="tech-info-container">
+        <app-search-result-highlighter [value]="item.position" [filter]="filter$ | async" appTextOverflow>
+        </app-search-result-highlighter>
+      </div>
+    </div>
+  </mat-option>
+</cdk-virtual-scroll-viewport>

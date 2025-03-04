@@ -1,0 +1,69 @@
+:host {
+  position: relative;
+  display: block;
+  width: 50%;
+  height: calc(100vh - 165px);
+  overflow-y: auto;
+  padding: 10px 37px;
+  box-sizing: border-box;
+}
+
+.history-header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.loader-container {
+  position: relative;
+  width: 40px;
+  height: 40px;
+}
+
+.history-container {
+  position: relative;
+  min-height: 90%;
+}
+
+.log-item {
+  display: flex;
+  box-sizing: border-box;
+  padding: 12px 0;
+  border-bottom: 1px solid lightgray;
+  overflow: hidden;
+  justify-content: stretch;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  app-user-picture {
+    margin-right: 12px;
+  }
+
+  .info {
+    width: 100%;
+    overflow: hidden;
+
+    .date {
+      font-size: 14px;
+      color: #828282;
+    }
+
+    .action {
+      font-weight: 500;
+    }
+
+    .content {
+      width: 100%;
+      margin-top: 4px;
+
+      .task-history-item-data {
+        width: 100%;
+        display: flex;
+        align-items: center;
+      }
+    }
+  }
+}

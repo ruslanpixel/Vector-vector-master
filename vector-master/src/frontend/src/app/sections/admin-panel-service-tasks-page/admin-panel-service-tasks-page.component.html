@@ -1,0 +1,21 @@
+<div class="layout-container">
+  <div class="container">
+    <app-service-task-card
+      class="item"
+      *ngFor="let serviceTask of serviceTasks$ | async"
+      [serviceTask]="serviceTask"
+      (serviceTaskToEdit)="editServiceTask($event)"
+      (serviceTaskToDelete)="deleteServiceTask($event)"
+    ></app-service-task-card>
+
+    <div class="alert" *ngIf="isEmpty$ | async">
+      <p>
+        Общих задач нет.
+      </p>
+    </div>
+  </div>
+</div>
+<app-fixed-add-button
+  *appPermissionAccess="['ServiceTasks.Edit']"
+  (click)="openServiceTaskCreationDialog()"
+></app-fixed-add-button>

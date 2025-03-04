@@ -1,0 +1,39 @@
+@import 'functions';
+
+:host {
+  display: block;
+  height: 100%;
+  width: 70vw;
+}
+
+.search-field {
+  margin-left: px(24);
+}
+
+::ng-deep {
+  .time-fund-grid {
+    position: relative;
+    z-index: 1;
+
+    .ag-row.team-row {
+      background-color: color(pale-blue);
+    }
+
+    .ag-row.user-row-odd {
+      background-color: color(row-highliter);
+    }
+
+    .ag-row.service-task-row-odd {
+      background-color: color(row-highliter);
+    }
+
+    .ag-cell {
+      overflow: unset;
+      outline: none;
+    }
+
+    .ag-horizontal-left-spacer {
+      overflow-x: hidden;
+    }
+  }
+}

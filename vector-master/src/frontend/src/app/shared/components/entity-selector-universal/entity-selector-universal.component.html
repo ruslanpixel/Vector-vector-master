@@ -1,0 +1,39 @@
+<mat-form-field [appearance]="appearance">
+  <mat-label *ngIf="appearance === 'outline'">{{ placeholder }}</mat-label>
+  <mat-select
+    [required]="required"
+    [multiple]="multiple"
+    (valueChange)="onChangeHandler($event)"
+    (openedChange)="openedChangeHandler($event)"
+    [disableOptionCentering]="true"
+    [placeholder]="placeholder"
+    [(ngModel)]="value"
+    #select
+  >
+    <div class="dropdown-container">
+      <div class="field-container">
+        <mat-form-field>
+          <input
+            matInput
+            autocomplete="off"
+            [placeholder]="searchPlaceholder"
+            (keydown)="searchInputKeyDownHandler($event)"
+            [(ngModel)]="searchValue"
+          />
+        </mat-form-field>
+      </div>
+      <div class="options-container" #optionsContainer>
+        <mat-option *ngIf="hasUnassignedValue" [value]="null">
+          Не выбрано
+        </mat-option>
+
+        <mat-option *ngFor="let entity of entitiesFiltered" [value]="entity.id">
+          {{ entity.value }}
+        </mat-option>
+      </div>
+    </div>
+  </mat-select>
+  <mat-error>
+    {{ errorMessage }}
+  </mat-error>
+</mat-form-field>

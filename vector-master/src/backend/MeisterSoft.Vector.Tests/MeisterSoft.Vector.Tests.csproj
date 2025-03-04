@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netcoreapp2.2</TargetFramework>
+
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+    <CodeAnalysisRuleSet />
+    <DebugSymbols>false</DebugSymbols>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="JUnitTestLogger" Version="1.1.0" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="16.3.0" />
+    <PackageReference Include="Moq" Version="4.13.1" />
+    <PackageReference Include="MockQueryable.Moq" Version="1.1.0" />
+    <PackageReference Include="xunit" Version="2.4.0" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.4.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\MeisterSoft.Vector.Application\MeisterSoft.Vector.Application.csproj" />
+    <ProjectReference Include="..\MeisterSoft.Vector.Domain\MeisterSoft.Vector.Domain.csproj" />
+    <ProjectReference Include="..\MeisterSoft.Vector.Infrastructure\MeisterSoft.Vector.Infrastructure.csproj" />
+    <ProjectReference Include="..\MeisterSoft.Vector.The1c.Api\MeisterSoft.Vector.The1c.Api.csproj" />
+  </ItemGroup>
+
+</Project>

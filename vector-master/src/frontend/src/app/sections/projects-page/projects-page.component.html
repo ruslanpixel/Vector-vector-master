@@ -1,0 +1,64 @@
+<section class="page-content">
+  <app-loader *ngIf="isLoading$ | async"></app-loader>
+  <app-empty *ngIf="isEmpty$ | async"></app-empty>
+
+  <div class="projects-controls">
+    <form [formGroup]="filterForm">
+      <app-filter-field class="projects-controls__input" formControlName="search"></app-filter-field>
+
+      <app-entity-selector-universal
+        class="projects-controls__input"
+        [entities]="counterParties$ | async"
+        formControlName="counterPart"
+        searchPlaceholder="Наименование заказчика"
+        placeholder="Заказчик"
+      ></app-entity-selector-universal>
+
+      <app-entity-selector-universal
+        class="projects-controls__input"
+        [entities]="managers$ | async"
+        formControlName="projectManager"
+        searchPlaceholder="Главный инженер проекта"
+        placeholder="ГИП"
+      ></app-entity-selector-universal>
+
+      <button color="warn" mat-icon-button (click)="clearFilter()">
+        <mat-icon aria-label="Очистить фильтры">clear</mat-icon>
+      </button>
+    </form>
+
+    <div class="view-selector">
+      <button
+        matTooltip="Отобразить плитками"
+        mat-icon-button
+        [class.active]="viewMode === viewModeEnum.tiles"
+        (click)="setTilesViewMode()"
+      >
+        <mat-icon>view_module</mat-icon>
+      </button>
+      <button
+        matTooltip="Отобразить списком"
+        mat-icon-button
+        [class.active]="viewMode === viewModeEnum.list"
+        (click)="setListViewMode()"
+      >
+        <mat-icon>view_headline</mat-icon>
+      </button>
+    </div>
+  </div>
+
+  <div class="container" [ngClass]="viewMode">
+    <app-project-card
+      [class]="viewMode"
+      *ngFor="let project of projects$ | async"
+      [project]="project"
+      (edit)="openEditProjectDialog(project)"
+      (editImage)="openProjectImageEditingDialog(project)"
+      (deleteImage)="deleteProjectImage(project)"
+    >
+    </app-project-card>
+  </div>
+</section>
+
+<app-fixed-add-button *appPermissionAccess="['Projects.Edit']" (click)="openCreateProjectDialog()">
+</app-fixed-add-button>

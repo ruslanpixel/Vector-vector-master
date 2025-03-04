@@ -1,0 +1,12 @@
+<div class="container" [ngSwitch]="uploadingState">
+  <app-drop-area
+    *ngSwitchCase="false"
+    matIcon="photo"
+    text="Кликните или перенесите изображение"
+    [multiple]="false"
+    accept="image/*"
+    (dropped)="uploadFile($event)"
+  ></app-drop-area>
+  <mat-progress-spinner *ngSwitchCase="true" [diameter]="30" color="primary" mode="indeterminate">
+  </mat-progress-spinner>
+</div>

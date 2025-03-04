@@ -1,0 +1,13 @@
+<div class="content-wrapper">
+  <div class="icon {{ data.type }}">
+    <ion-icon [name]="data.iconName"></ion-icon>
+  </div>
+
+  <div class="message">
+    {{ data.message }}
+  </div>
+</div>
+
+<pupa-icon-button class="close-button" color="light-blue" (click)="close()">
+  <ion-icon name="close"></ion-icon>
+</pupa-icon-button>

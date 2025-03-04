@@ -1,0 +1,62 @@
+<ng-container *ngIf="project$ | async as project">
+  <section>
+    <mat-card>
+      <mat-card-title appTextOverflow>{{ project.code }}</mat-card-title>
+      <mat-card-subtitle appTextOverflow>Шифр проекта</mat-card-subtitle>
+    </mat-card>
+
+    <mat-card class="stretch">
+      <mat-card-title appTextOverflow>{{ project.name }}</mat-card-title>
+      <mat-card-subtitle appTextOverflow>Наименование проекта в соответствии с ТЗ</mat-card-subtitle>
+    </mat-card>
+
+    <mat-card class="allowed-users">
+      <mat-card-title appTextOverflow>
+        {{ project.projectManagerId | userAsync }}
+      </mat-card-title>
+      <mat-card-subtitle appTextOverflow>ГИП проекта</mat-card-subtitle>
+    </mat-card>
+  </section>
+
+  <section class="stretch">
+    <mat-card>
+      <mat-card-title appTextOverflow>{{ project.customer.fullName }}</mat-card-title>
+      <mat-card-subtitle appTextOverflow>Наименование заказчика</mat-card-subtitle>
+    </mat-card>
+
+    <mat-card>
+      <mat-card-title appTextOverflow
+        >{{ project.contractNumber }} от {{ project.contractDate | formattedDate }}</mat-card-title
+      >
+      <mat-card-subtitle appTextOverflow>Номер договора</mat-card-subtitle>
+    </mat-card>
+
+    <ng-container *appPermissionAccess="['ProjectEconomicData.Read', 'Projects.Edit']">
+      <ng-container *ngIf="projectEconomicData$ | async as economic">
+        <mat-card>
+          <mat-card-title appTextOverflow> {{ economic.contractProfitability || 0 | percent }}</mat-card-title>
+          <mat-card-subtitle appTextOverflow>Рентабельность по договору</mat-card-subtitle>
+        </mat-card>
+
+        <mat-card>
+          <mat-card-title appTextOverflow>{{
+            economic.totalCostOfContractWithoutVac | currencyFormat: project.currency
+          }}</mat-card-title>
+          <mat-card-subtitle appTextOverflow>Стоимость по договору всего без НДС</mat-card-subtitle>
+        </mat-card>
+
+        <mat-card>
+          <mat-card-title appTextOverflow>{{ economic.realization | currencyFormat: project.currency }}</mat-card-title>
+          <mat-card-subtitle appTextOverflow>Реализация</mat-card-subtitle>
+        </mat-card>
+
+        <mat-card>
+          <mat-card-title appTextOverflow>{{
+            economic.contractBalance | currencyFormat: project.currency
+          }}</mat-card-title>
+          <mat-card-subtitle appTextOverflow>Остаток по договору</mat-card-subtitle>
+        </mat-card>
+      </ng-container>
+    </ng-container>
+  </section>
+</ng-container>

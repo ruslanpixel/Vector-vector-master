@@ -1,0 +1,77 @@
+<ng-container [ngSwitch]="isEditing">
+  <h1 mat-dialog-title *ngSwitchCase="false">Создание этапа</h1>
+  <h1 mat-dialog-title *ngSwitchCase="true">Редактирование этапа</h1>
+</ng-container>
+
+<div [formGroup]="form" mat-dialog-content>
+  <mat-form-field appearance="outline">
+    <mat-label>Название этапа</mat-label>
+    <input matInput type="text" formControlName="name" cdkFocusInitial />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Описание</mat-label>
+    <input matInput type="text" formControlName="description" />
+  </mat-form-field>
+
+  <mat-checkbox class="is-special-checkbox" formControlName="isNotSpecial">Актируемый этап</mat-checkbox>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Стоимость этапа</mat-label>
+    <input matInput type="number" formControlName="cost" />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Затраты на рабочую группу</mat-label>
+    <input matInput type="number" formControlName="workingGroupCosts" />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Командировочные расходы</mat-label>
+    <input matInput type="number" formControlName="travelExpenses" />
+  </mat-form-field>
+
+  <table class="date-view">
+    <tr>
+      <td>
+        <mat-form-field class="full-input" appearance="outline">
+          <mat-label>Дата начала</mat-label>
+          <input
+            matInput
+            formControlName="startDate"
+            [matDatepicker]="pickerStart"
+            [min]="data.duration.start"
+            [max]="data.stage.availableDateRange ? data.stage.availableDateRange.start : data.duration.end"
+          />
+          <mat-datepicker-toggle matSuffix [for]="pickerStart"></mat-datepicker-toggle>
+          <mat-datepicker #pickerStart></mat-datepicker>
+          <mat-error *ngIf="this.form.controls.startDate.errors">
+            Дата вне доступного диапазона
+          </mat-error>
+        </mat-form-field>
+      </td>
+      <td>
+        <mat-form-field class="full-input" appearance="outline">
+          <mat-label>Дата завершения</mat-label>
+          <input
+            matInput
+            formControlName="endDate"
+            [matDatepicker]="pickerEnd"
+            [min]="data.stage.availableDateRange ? data.stage.availableDateRange.end : data.duration.start"
+            [max]="data.duration.end"
+          />
+          <mat-datepicker-toggle matSuffix [for]="pickerEnd"></mat-datepicker-toggle>
+          <mat-datepicker #pickerEnd></mat-datepicker>
+          <mat-error *ngIf="this.form.controls.endDate.errors">
+            Дата вне доступного диапазона
+          </mat-error>
+        </mat-form-field>
+      </td>
+    </tr>
+  </table>
+</div>
+
+<div mat-dialog-actions>
+  <button mat-button (click)="closeWithoutSaving()">Отмена</button>
+  <button mat-button (click)="closeWithData()" [disabled]="form.invalid">Сохранить</button>
+</div>

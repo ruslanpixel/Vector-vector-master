@@ -1,0 +1,13 @@
+mat-dialog-content {
+  width: 300px;
+  height: 154px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+mat-dialog-actions {
+  display: grid;
+  grid-gap: 16px;
+  grid-template-columns: repeat(2, 1fr);
+}

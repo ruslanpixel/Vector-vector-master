@@ -1,0 +1,7 @@
+<div class="time-indicator">
+  <div class="planned-time" [ngClass]="indicatorClassName" [style.width.%]="plannedTimePercentage">
+    <span class="label">{{ minutes | minutesToHours }}</span>
+  </div>
+</div>
+
+<span class="label">{{ maxMinutes | minutesToHours }}</span>

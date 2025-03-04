@@ -1,0 +1,174 @@
+<div class="content" *ngIf="stageMarkDetail$ | async as stageMark">
+  <form class="form" [formGroup]="form">
+    <div class="stage-mark-name">
+      <h3>
+        <pre class="pre-wrap pre-inline" [matTooltip]="stageMark.markDescription">{{ stageMark.name }}</pre>
+      </h3>
+    </div>
+    <table>
+      <tr>
+        <td class="data-cell"><span class="stage-mark-property-name">Проект:</span></td>
+        <td class="data-cell">
+          <span class="stage-mark-property">{{ stageMark.projectName }}</span>
+        </td>
+      </tr>
+
+      <tr>
+        <td class="data-cell"><span class="stage-mark-property-name">Этап:</span></td>
+        <td class="data-cell">
+          <span class="stage-mark-property">{{ stageMark.stageName }}</span>
+        </td>
+      </tr>
+      <tr>
+        <td class="teams-property-name data-cell"><span class="stage-mark-property-name">Подразделения:</span></td>
+        <td class="data-cell">
+          <div class="stage-mark-property teams" *ngFor="let teamId of stageMark.teamIds">
+            <ion-icon name="people" class="team-icon"></ion-icon>
+            <div class="team-name" appTextOverflow>
+              {{ teamId | teamAsync }}
+            </div>
+          </div>
+          <ng-container *ngIf="(editingMode$ | async) === EditingMode.Enabled">
+            <pupa-button
+              class="button"
+              (onclick)="changeTeams(stageMark.teamIds)"
+              kind="outlined"
+              size="small"
+              color="normal"
+              [icon]="{ name: 'pencil', position: 'left' }"
+            >
+              Назначить подразделение</pupa-button
+            >
+          </ng-container>
+        </td>
+      </tr>
+      <tr>
+        <td class="data-cell"><span class="stage-mark-property-name">Статус:</span></td>
+        <td class="data-cell">
+          <div class="stage-mark-property status">
+            <ng-container *ngIf="(canChangeStatus$ | async) || (canChangeStatusFromDone$ | async); else status">
+              <app-stage-mark-status-picker [stageMark]="stageMark"></app-stage-mark-status-picker>
+            </ng-container>
+            <ng-template #status>
+              <app-stage-mark-status [status]="stageMark.status" [isExpanded]="true"></app-stage-mark-status>
+            </ng-template>
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <td class="data-cell"><span class="stage-mark-property-name">ГИП:</span></td>
+        <td class="data-cell">
+          <span class="stage-mark-property project-manager">
+            {{ stageMark.projectManagerId | userAsync }}
+          </span>
+        </td>
+      </tr>
+      <tr>
+        <td class="data-cell"><span class="stage-mark-property-name">Срок выполнения:</span></td>
+        <td class="data-cell">
+          <ng-container [ngSwitch]="editingMode$ | async">
+            <span class="stage-mark-property" *ngSwitchCase="EditingMode.Disabled">
+              <app-duration [duration]="stageMark.dateRange" [fontSize]="14"></app-duration>
+            </span>
+            <div class="duration-selector-container">
+              <app-duration-selector
+                class="duration-selector"
+                *ngSwitchCase="EditingMode.Enabled"
+                formControlName="stageMarkDateRange"
+                [limitations]="stageMark.parentDuration"
+                [innerLimitations]="stageMark.largestChildrenDuration ? stageMark.largestChildrenDuration : null"
+              ></app-duration-selector>
+            </div>
+          </ng-container>
+        </td>
+      </tr>
+
+      <tr>
+        <td class="data-cell"><span class="stage-mark-property-name">Трудозатраты (чел.ч.):</span></td>
+        <td class="data-cell">
+          <span class="stage-mark-property">
+            {{ stageMark.labor ? stageMark.labor : '-' }}
+          </span>
+        </td>
+      </tr>
+    </table>
+
+    <div class="stage-mark-description">
+      <ng-container [ngSwitch]="editingMode$ | async">
+        <span class="stage-mark-property-name">Описание:</span>
+        <quill-view
+          *ngSwitchCase="EditingMode.Disabled"
+          format="json"
+          [content]="stageMark.description || 'Нет описания'"
+        ></quill-view>
+
+        <app-text-editor
+          *ngSwitchCase="EditingMode.Enabled"
+          class="editor"
+          formControlName="stageMarkDescription"
+          [height]="140"
+          [placeholder]="'Текст описания'"
+        >
+        </app-text-editor>
+      </ng-container>
+    </div>
+    <div>
+      <ng-container [ngSwitch]="editingMode$ | async">
+        <div class="documents-list" *ngSwitchCase="EditingMode.Disabled">
+          <ng-container *ngFor="let document of stageMark.documents">
+            <app-document-info-row [document]="document"></app-document-info-row>
+          </ng-container>
+        </div>
+
+        <ng-container *ngSwitchCase="EditingMode.Enabled">
+          <app-file-uploader
+            class="uploader"
+            [alreadyUploaded]="stageMark.documents"
+            (uploadedFile)="uploadFiles($event)"
+            (removedFile)="removeFileFromList($event)"
+          ></app-file-uploader>
+        </ng-container>
+      </ng-container>
+    </div>
+  </form>
+  <div class="button-box" *ngIf="canEdit$ | async">
+    <ng-container [ngSwitch]="editingMode$ | async">
+      <pupa-button
+        *ngSwitchCase="EditingMode.Disabled"
+        class="button"
+        (onclick)="edit()"
+        kind="outlined"
+        size="medium"
+        color="normal"
+        [icon]="{ name: 'pencil', position: 'left' }"
+      >
+        Редактировать</pupa-button
+      >
+
+      <ng-container *ngSwitchCase="EditingMode.Enabled">
+        <pupa-button
+          class="button"
+          (onclick)="cancel()"
+          kind="outlined"
+          size="medium"
+          color="normal"
+          [icon]="{ name: 'close-outline', position: 'left' }"
+        >
+          Отменить</pupa-button
+        >
+
+        <pupa-button
+          class="button"
+          (onclick)="save()"
+          [disabled]="form.invalid"
+          kind="outlined"
+          size="medium"
+          color="normal"
+          [icon]="{ name: 'save', position: 'left' }"
+        >
+          Сохранить</pupa-button
+        ></ng-container
+      >
+    </ng-container>
+  </div>
+</div>

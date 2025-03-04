@@ -1,0 +1,23 @@
+:host {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+app-drop-area {
+  width: 100%;
+}
+
+.selected-file-box {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: center;
+  height: 100%;
+
+  mat-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 40px;
+  }
+}

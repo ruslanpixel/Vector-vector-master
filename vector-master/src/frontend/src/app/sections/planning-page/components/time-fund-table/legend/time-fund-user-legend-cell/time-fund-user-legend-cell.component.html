@@ -1,0 +1,30 @@
+<ng-container *ngIf="row$ | async as row">
+  <pupa-icon-button
+    [disabled]="row.data.serviceTasks.length === 0"
+    color="light"
+    class="expand-button"
+    (onclick)="expansionToggle()"
+  >
+    <ion-icon [name]="row.expanded ? 'chevron-down-outline' : 'chevron-forward-outline'"></ion-icon>
+  </pupa-icon-button>
+
+  <ng-container *ngIf="row.data.userId | userDisplayDataAsync as user">
+    <app-user-picture class="user-picture" [sizePx]="24" [user]="user"></app-user-picture>
+    <span appTextOverflow class="user-name">{{ user | userTextRepresentation }}</span>
+  </ng-container>
+
+  <app-time-indicator
+    class="time-indicator"
+    [minutes]="getPlannedTime(row.data.dates) | async"
+    [maxMinutes]="durationWorkingMinutes$ | async"
+  ></app-time-indicator>
+
+  <pupa-icon-button
+    *appPermissionAccess="['TimeFund.Edit']"
+    matTooltip="Добавить общую задачу"
+    class="add-service-task-button"
+    (click)="addServiceTask()"
+  >
+    <ion-icon name="add-circle"></ion-icon>
+  </pupa-icon-button>
+</ng-container>

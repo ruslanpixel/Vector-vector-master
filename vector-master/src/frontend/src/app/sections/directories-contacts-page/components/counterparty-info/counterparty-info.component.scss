@@ -1,0 +1,35 @@
+@import 'functions';
+
+.counterparty {
+  display: flex;
+  margin: 0 px(16) px(16) px(16);
+
+  .title-wrapper {
+    display: flex;
+    align-items: center;
+  }
+
+  .counterparty-info {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+
+    .counterparty-title {
+      font-weight: 400;
+      font-size: px(32);
+      width: calc(100% - 32px);
+    }
+
+    .counterparty-property {
+      font-weight: 300;
+      font-size: px(16);
+      line-height: 1.5;
+      color: rgba(0, 0, 0, 0.54);
+    }
+  }
+
+  ion-icon {
+    padding-left: px(12);
+    font-size: px(30);
+  }
+}

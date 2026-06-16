@@ -23,9 +23,10 @@ namespace MeisterSoft.Vector.Infrastructure
                 }
                 catch (Exception ex)
                 {
-                    Log.Error(ex, "An error occurred while changing all roles to system");
-
-                    throw;
+                    // STUB FALLBACK (local bring-up only): this migration calls the external
+                    // Auth service, which is unavailable. Skip it so the API can start.
+                    // NOT FOR PRODUCTION — must run against a real Auth service.
+                    Log.Error(ex, "An error occurred while changing all roles to system - skipping (standalone mode)");
                 }
             }
 

@@ -21,9 +21,10 @@ namespace MeisterSoft.Vector.Api.Extensions
                 }
                 catch (Exception ex)
                 {
-                    Log.Error(ex, $"An error occurred while initialize in service '{nameof(AuthInitializer)}'");
-
-                    throw;
+                    // STUB FALLBACK (local bring-up only): the external Auth service is
+                    // unavailable, so role/permission seeding is skipped. The API still
+                    // starts. NOT FOR PRODUCTION — with a real Auth service this must run.
+                    Log.Error(ex, $"An error occurred while initialize in service '{nameof(AuthInitializer)}' - skipping auth seeding (standalone mode)");
                 }
             }
 

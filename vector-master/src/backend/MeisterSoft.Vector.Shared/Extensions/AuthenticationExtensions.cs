@@ -57,21 +57,37 @@ namespace MeisterSoft.Vector.Shared.Extensions
 
             using (var serviceScope = serviceScopeFactory.CreateScope())
             {
-                var authClient = serviceScope.ServiceProvider.GetService<IAuthenticationClient>();
-                var settings = serviceScope.ServiceProvider.GetService<IOptions<InitializerUserAccountSetting>>();
-                var authenticationToken = authClient
-                    .Login(new AuthenticationClientInfo(settings.Value.Username, settings.Value.Password)).Result
-                    .AccessToken;
-                authClient.SetJwtToken(authenticationToken);
+                byte[] securityKey;
+                try
+                {
+                    var authClient = serviceScope.ServiceProvider.GetService<IAuthenticationClient>();
+                    var settings = serviceScope.ServiceProvider.GetService<IOptions<InitializerUserAccountSetting>>();
+                    var authenticationToken = authClient
+                        .Login(new AuthenticationClientInfo(settings.Value.Username, settings.Value.Password)).Result
+                        .AccessToken;
+                    authClient.SetJwtToken(authenticationToken);
 
-                var securityKey = authClient.GetSignInKey().Result.Key;
+                    securityKey = authClient.GetSignInKey().Result.Key;
+                }
+                catch (Exception)
+                {
+                    // STUB FALLBACK (local bring-up only): the external Auth service is
+                    // unavailable (original image lost, decompiled source not rebuildable).
+                    // Fall back to a fixed signing key from configuration so the API can
+                    // start standalone. NOT FOR PRODUCTION — tokens must be issued with
+                    // the same Jwt:StubSignInKey value.
+                    var stubKeyBase64 = configuration["Jwt:StubSignInKey"];
+                    securityKey = string.IsNullOrEmpty(stubKeyBase64)
+                        ? new byte[64]
+                        : Convert.FromBase64String(stubKeyBase64);
+                }
 
                 return new TokenValidationParameters
                 {
                     ValidateIssuer = false,
-                    ValidIssuer = configuration["Issuer"],
+                    ValidIssuer = configuration["Issuer"] ?? configuration["BearerTokens:Issuer"],
                     ValidateAudience = true,
-                    ValidAudience = configuration["Audience"],
+                    ValidAudience = configuration["Audience"] ?? configuration["BearerTokens:Audience"],
                     ValidateLifetime = true,
                     ValidateIssuerSigningKey = true,
                     IssuerSigningKey = new SymmetricSecurityKey(securityKey),

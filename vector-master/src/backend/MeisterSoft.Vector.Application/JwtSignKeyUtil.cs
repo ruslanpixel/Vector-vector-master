@@ -56,5 +56,12 @@ namespace MeisterSoft.Vector.Application
                 }
             }
         }
+
+        // STUB FALLBACK (local bring-up only): self-issue an admin token signed with the
+        // API's own validation key when there is no real Auth service to log in against.
+        public TokensModel MintStubAdminTokens()
+        {
+            return StandaloneStubAuth.MintAdminTokens(_tokenValidationParameters);
+        }
     }
 }

@@ -29,6 +29,9 @@ namespace MeisterSoft.Vector.Application.Queries.Auth
 
         public async Task<CurrentUserModel> ExecuteAsync()
         {
+            if (StandaloneStubAuth.Enabled)
+                return MeisterSoft.Vector.Application.StandaloneStubAuth.BuildCurrentUserModel();
+
             var currentUser = await _currentUserStorage.GetCurrentUserAsync();
 
             var authViewModel = await _userClientFacade.GetCurrentAsync(currentUser.Token);

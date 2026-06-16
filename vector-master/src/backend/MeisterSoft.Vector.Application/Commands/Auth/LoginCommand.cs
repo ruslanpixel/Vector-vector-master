@@ -33,6 +33,9 @@ namespace MeisterSoft.Vector.Application.Commands.Auth
 
         public async Task<TokensModel> ExecuteAsync(LoginModel loginModel)
         {
+            if (StandaloneStubAuth.Enabled)
+                return _jwtSignKeyUtil.MintStubAdminTokens();
+
             string userName = loginModel.Username;
             string password = loginModel.Password;
             Guid? providerId = loginModel.ProviderId;

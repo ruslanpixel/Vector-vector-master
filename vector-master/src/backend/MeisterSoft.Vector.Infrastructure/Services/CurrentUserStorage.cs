@@ -40,6 +40,9 @@ namespace MeisterSoft.Vector.Infrastructure.Services
 
             string token = _bearerTokenHelper.Extract(_httpContextAccessor.HttpContext);
 
+            if (MeisterSoft.Vector.Application.StandaloneStubAuth.Enabled && token != null)
+                return MeisterSoft.Vector.Application.StandaloneStubAuth.BuildCurrentUserInfo(token);
+
             if (token == null)
             {
                 info = new CurrentUserInfo();

@@ -24,6 +24,9 @@ namespace MeisterSoft.Vector.Api.Filters
 
         public async Task OnAuthorizationAsync(AuthorizationFilterContext context)
         {
+            if (MeisterSoft.Vector.Application.StandaloneStubAuth.Enabled)
+                return;
+
             if (IsPermissionBasedAuthorize(context) == false)
                 return;
 
